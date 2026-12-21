@@ -78,16 +78,21 @@ a:hover { color: var(--porcelain); }
 .branch::before { content: ""; position: absolute; left: 0; top: -32px; height: 74px; width: 1px; background: var(--rail); transform-origin: top; }
 .branch h3 { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--titanium); margin: 0 0 18px; }
 .branch ul { margin: 0; padding: 0; list-style: none; }
+/* Dot and connector sit at the middle of the 48 px app icon. */
 .node { position: relative; margin-left: -32px; padding: 0 0 28px var(--s6);
-  background: linear-gradient(var(--rail), var(--rail)) 0 0 / 1px 13px no-repeat; }
+  background: linear-gradient(var(--rail), var(--rail)) 0 0 / 1px 24px no-repeat; }
 .node:not(:last-child) { background-size: 1px 100%; }
-.node::before { content: ""; position: absolute; left: 0; top: 13px; width: var(--s5); height: 1px; background: var(--rail); }
-.node::after { content: ""; position: absolute; left: -4px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px var(--obsidian); }
+.node::before { content: ""; position: absolute; left: 0; top: 24px; width: var(--s5); height: 1px; background: var(--rail); }
+.node::after { content: ""; position: absolute; left: -4px; top: 20px; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px var(--obsidian); }
 .node.testing::after { background: var(--obsidian); box-shadow: 0 0 0 4px var(--obsidian), inset 0 0 0 2px var(--blue-on-dark); }
-.node-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
+.node-head { display: flex; align-items: center; gap: 14px; }
+.node-head > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.node h4 { line-height: 1.15; }
+.app-icon { flex: none; width: 48px; height: 48px; border-radius: 22%; display: block; }
+.app-icon.stamp { border-radius: 0; }
 .node h4 { margin: 0; font-size: 22px; letter-spacing: -0.015em; font-weight: 650; }
 .where { color: var(--titanium); font-family: var(--font-mono); font-size: 13px; }
-.node p { margin: 6px 0 var(--s2); max-width: 46ch; color: var(--body-on-dark); }
+.node p { margin: var(--s3) 0 var(--s2); max-width: 46ch; color: var(--body-on-dark); }
 .links { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 15px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; }
 .status { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--titanium); }
