@@ -204,5 +204,12 @@ footer p a { display: inline; min-height: 0; }
   .facts div { grid-template-columns: 1fr; gap: var(--s1); }
   .product-title img { width: 64px; height: 64px; }
 }
-.page-hero + .section { padding-top: var(--s6); }
+/* App screens */
+.shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); padding-bottom: var(--s4); }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 22px; background: #000; box-shadow: 0 0 0 1px var(--graphite); }
+.shots figcaption { margin-top: var(--s3); font-size: 15px; font-weight: 600; color: var(--porcelain); }
+.shots .fineprint { grid-column: 1 / -1; margin-top: 0; }
+@media (max-width: 760px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s4); } .shots img { border-radius: 16px; } }
+.page-hero + .section, .shots + .section { padding-top: var(--s6); }
 .section.wrap + .contact { padding-top: var(--s4); }
