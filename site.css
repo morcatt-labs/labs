@@ -213,3 +213,38 @@ footer p a { display: inline; min-height: 0; }
 @media (max-width: 760px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s4); } .shots img { border-radius: 16px; } }
 .page-hero + .section, .shots + .section { padding-top: var(--s6); }
 .section.wrap + .contact { padding-top: var(--s4); }
+
+/* Backdrop at the top of every page: a slow blue light and a fine dot grid
+   that fades out. CSS only; the light moves with transform, so it stays on
+   the GPU and costs nothing to load. Still with reduced motion. */
+body { position: relative; z-index: 0; }
+.backdrop { position: absolute; inset: 0 0 auto 0; height: 1000px; overflow: hidden; z-index: -1; pointer-events: none;
+  background: radial-gradient(620px 420px at 8% -8%, rgb(122 167 247 / .10), transparent 70%);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent); }
+.backdrop::before { content: ""; position: absolute; width: 1040px; height: 1040px; right: -160px; top: -440px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(47 111 228 / .55), rgb(47 111 228 / .2) 50%, rgb(122 167 247 / .05) 75%, transparent); }
+.backdrop::after { content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgb(174 180 190 / .24) 1px, transparent 1.6px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 72% 22%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 65% 55% at 72% 22%, #000, transparent 75%); }
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop::before { animation: drift 24s ease-in-out infinite alternate; }
+}
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-180px, 90px, 0) scale(1.12); }
+}
+@media (max-width: 760px) {
+  .backdrop { height: 820px; }
+  .backdrop::before { width: 620px; height: 620px; right: -300px; top: -260px; }
+}
+
+/* Titles: porcelain fading to a cool grey-blue. 9:1 or more at every point. */
+.hero h1, .page-hero h1 { background: linear-gradient(180deg, #fff 0%, var(--porcelain) 40%, #a4b5d0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (forced-colors: active) {
+  .hero h1, .page-hero h1 { background: none; color: CanvasText; }
+  .backdrop { display: none; }
+}
