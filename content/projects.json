@@ -15,10 +15,10 @@
       "area": "nas",
       "kind": "Android and iPhone app",
       "icon": "/img/cattdeck.png",
-      "stage": "testing",
-      "status": "In testing on Android, iPhone next",
+      "status": "Out now on Android, iPhone next",
       "summary": "Manage your NAS from your phone: files, Docker, packages, storage, alerts and a security check. It talks to your NAS directly, with no account and no tracking.",
       "links": [
+        { "label": "Get it on Google Play", "href": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck" },
         { "label": "About Cattdeck", "href": "/cattdeck/" },
         { "label": "Privacy policy", "href": "https://morcatt.com/cattdeck/privacy/" }
       ]
