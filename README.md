@@ -12,6 +12,8 @@ All the texts are in `content/apps.json`. `.github/site/build.py` writes every p
 python3 -I .github/site/build.py
 ```
 
+`cattdeck/security/` (the lists Cattdeck downloads) and `packages/` (the package source for Synology Package Center) are checked and brought here every hour by `.github/feeds/feeds.py`. Don't edit them by hand.
+
 How the site looks and why, and how to add an app: [DESIGN.md](DESIGN.md).
 
 Contact: contact@morcatt.com

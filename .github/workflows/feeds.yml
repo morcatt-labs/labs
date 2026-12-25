@@ -1,0 +1,50 @@
+# Keeps the security lists Cattdeck downloads and the package source for
+# Package Center the same here as on morcatt.com, where they are built.
+# Every hour; new download counts alone are written once a day.
+# When nothing changed, nothing is committed.
+name: Feeds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/feeds/**"
+      - ".github/workflows/feeds.yml"
+  schedule:
+    - cron: "37 * * * *"
+    - cron: "52 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download and check
+        run: python3 -I .github/feeds/feeds.py ${{ github.event.schedule == '52 6 * * *' && '--all' || '' }}
+
+      - name: Publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A cattdeck/security packages
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "Morcatt Labs"
+          git config user.email "contact@morcatt.com"
+          git commit -q -m "Update the security lists and the package source"
+          git pull -q --rebase
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || true

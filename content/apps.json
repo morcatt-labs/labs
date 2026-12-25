@@ -471,7 +471,7 @@
   ],
   "shared_steps": {
     "package": [
-      { "en": "In DSM, open Package Center, Settings, Package Sources, and add this address:", "ro": "În DSM, deschide Package Center, Settings, Package Sources și adaugă adresa:", "ru": "В DSM откройте «Центр пакетов», «Настройки», «Источники пакетов» и добавьте адрес:", "code": "https://morcatt.com/packages/" },
+      { "en": "In DSM, open Package Center, Settings, Package Sources, and add this address:", "ro": "În DSM, deschide Package Center, Settings, Package Sources și adaugă adresa:", "ru": "В DSM откройте «Центр пакетов», «Настройки», «Источники пакетов» и добавьте адрес:", "code": "https://labs.morcatt.com/packages/" },
       { "en": "Open Community, find {name} and choose Install.", "ro": "Deschide Community, găsește {name} și alege Install.", "ru": "Откройте раздел «Сообщество», найдите {name} и нажмите «Установить»." },
       { "en": "DSM warns that the package isn't from Synology. It does that for every package made by someone else.", "ro": "DSM te anunță că pachetul nu e de la Synology. Așa face cu orice pachet făcut de altcineva.", "ru": "DSM предупредит, что пакет не от Synology. Так происходит с любым сторонним пакетом." }
     ]
