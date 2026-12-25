@@ -2,7 +2,9 @@
 """Writes every page of labs.morcatt.com from content/apps.json.
 
 One page with all the apps, one page for each app, in every language, plus the
-404 page, the sitemap and the redirects from old addresses. To launch an app,
+404 page, the sitemap and the redirects from old addresses. The privacy, support
+and documentation pages keep their text in their own index.html, between the two
+"text" comments; this script writes only what is around it. To launch an app,
 add it to content/apps.json with its icon and screenshots and run this.
 
 For apps with a public GitHub repo it reads the latest release and keeps it in
@@ -70,8 +72,8 @@ def load_data():
         if not os.path.isfile(os.path.join(ROOT, "img", name + ".webp")):
             fail(f"app {name}: img/{name}.webp not found")
         for link in [app["get"], *app["links"]]:
-            if link["href"] != "#install" and not link["href"].startswith("https://"):
-                fail(f"app {name}: links must start with https://")
+            if not link["href"].startswith(("https://", "/", "#")):
+                fail(f"app {name}: links must start with https://, / or #")
         for text in [app["kind"], app["what"], app["who"], app["state"], app["get"], *app["links"],
                      *app["shots"], *app["does"], *app["facts"], app["more"]["title"]]:
             for lang in LANGS:
@@ -127,6 +129,14 @@ def releases(apps, offline):
     write("content/releases.json", json.dumps(out, indent=2, sort_keys=True) + "\n")
 
 
+def kept(path):
+    """The text of a page written by hand, from between its two comments."""
+    m = re.search(r"<!-- text -->\n(.*)\n<!-- /text -->", read(os.path.join(ROOT, path, "index.html")), re.S)
+    if not m:
+        fail(f"{path}index.html: the text comments are missing")
+    return m.group(1)
+
+
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -170,6 +180,27 @@ LANG_JS = """<script>
 })();
 </script>
 """
+# For a page that holds all the languages at one address: #ro, then the remembered language, then the browser's.
+PICK_JS = """<script>
+(function () {
+  var d = document.documentElement, have = ['en', 'ro', 'ru'];
+  function show(want) {
+    d.lang = want; d.setAttribute('data-l', want);
+    document.querySelectorAll('.langs a').forEach(function (a) { a.toggleAttribute('aria-current', false); if (a.dataset.lang === want) a.setAttribute('aria-current', 'true'); });
+  }
+  function pick() {
+    var want = location.hash.slice(1), list, i, code;
+    if (have.indexOf(want) < 0) { want = ''; try { want = localStorage.getItem('lang') || ''; } catch (e) {} }
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && have.indexOf(want) < 0; i++) { code = String(list[i]).slice(0, 2).toLowerCase(); want = code === 'mo' ? 'ro' : code; }
+    show(have.indexOf(want) < 0 ? 'en' : want);
+  }
+  d.classList.add('js'); pick();
+  document.addEventListener('DOMContentLoaded', pick);
+  addEventListener('hashchange', function () { if (have.indexOf(location.hash.slice(1)) > -1) pick(); });
+})();
+</script>
+"""
 JS_ON = "<script>document.documentElement.classList.add('js')</script>\n"
 
 MARK = ('<svg width="28" height="23" viewBox="16 22 68 56" aria-hidden="true"><path fill="#eef0f3" d="M16 22h19l28 27H44z"/>'
@@ -210,7 +241,8 @@ class Page:
             text = text.replace("{" + k + "}", str(v))
         return e(text)
 
-    def head(self, title, desc, path, extra="", lost=False, index=True):
+    def head(self, title, desc, path, extra="", lost=False, index=True, only=""):
+        """only: "all" for one address with every language on it, "en" for a page in English alone."""
         lang = self.lang
         url = SITE + self.root + path
         out = f'<!doctype html>\n<html lang="{lang}"{" data-lost" if lost else ""}>\n<head>\n<meta charset="utf-8">\n'
@@ -218,12 +250,13 @@ class Page:
         out += f"<title>{title}</title>\n"
         if index:
             out += f'<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}">\n'
-            for code in LANGS:
+            for code in () if only else LANGS:
                 out += f'<link rel="alternate" hreflang="{code}" href="{SITE}{base(code)}{path}">\n'
-            out += f'<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">\n'
+            if not only:
+                out += f'<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">\n'
         else:
             out += '<meta name="robots" content="noindex">\n'
-        out += LANG_JS if lang == "en" else JS_ON
+        out += PICK_JS if only == "all" else LANG_JS if lang == "en" and not only else JS_ON
         out += '<meta name="color-scheme" content="dark">\n<meta name="theme-color" content="#14161a">\n'
         if index:
             out += f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Morcatt Labs">\n<meta property="og:locale" content="{LOCALES[lang]}">\n'
@@ -232,10 +265,11 @@ class Page:
         out += '<link rel="icon" href="/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
         out += '<link rel="stylesheet" href="/assets/site.css">\n<script src="/assets/site.js" defer></script>\n' + extra
         links = "".join(
-            f'<a href="{base(c)}{path}" hreflang="{c}" lang="{c}" data-lang="{c}"{" aria-current=" + chr(34) + "true" + chr(34) if c == lang else ""}>'
+            f'<a href="{"#" + c if only else base(c) + path}" hreflang="{c}" lang="{c}" data-lang="{c}"{" aria-current=" + chr(34) + "true" + chr(34) if c == lang else ""}>'
             f'<span aria-hidden="true">{c.upper()}</span><span class="sr">{NAMES[c]}</span></a>' for c in LANGS)
+        langs = "" if only == "en" else f'<nav class="langs" aria-label="{self.t("langs")}">{links}</nav>'
         out += f'</head>\n<body>\n<a class="skip" href="#main">{self.t("skip")}</a>\n'
-        out += f'<header class="top"><div class="wrap"><a class="mark" href="{self.root}">{MARK}Morcatt Labs</a><nav class="langs" aria-label="{self.t("langs")}">{links}</nav></div></header>\n'
+        out += f'<header class="top"><div class="wrap"><a class="mark" href="{self.root}">{MARK}Morcatt Labs</a>{langs}</div></header>\n'
         return out
 
     def foot(self):
@@ -302,7 +336,7 @@ class Page:
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Morcatt Labs", "url": SITE + "/"}}
         extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
         out = self.head(f'{e(name)}: {e(a["what"][lang]).rstrip(".")}', f'{e(a["what"][lang])} {e(a["state"][lang])}', a["id"] + "/", extra)
-        links = "".join(f'<a class="lnk" href="{e(l["href"])}">{e(l[lang])}</a>' for l in a["links"])
+        links = "".join(f'<a class="lnk" href="{e(l["href"].replace("{lang}", lang))}">{e(l[lang])}</a>' for l in a["links"])
         out += (f'<main id="main" class="one" style="--glow:{a["glow"]}">\n<section class="intro"><div class="wrap"><div class="panel solo">{self.scene(a, lazy=False)}<div class="txt"><p class="kind">{e(a["kind"][lang])}</p><h1>{e(name)}</h1>'
                 f'<p class="what">{e(a["what"][lang])}</p><p class="who">{e(a["who"][lang])}</p><p class="state">{self.state(a)}</p><p class="go">{self.get(a, here=True)}{links}</p></div></div></div></section>\n')
         more = a["more"]
@@ -315,6 +349,8 @@ class Page:
         else:
             pic = "".join(f'<figure class="shot{" tall" if s.get("translated") else ""}">{self.img(s, "(max-width: 860px) 100vw, 760px")}<figcaption>{e(s[lang])}</figcaption></figure>' for s in more["row"])
         out += f'<section class="does"><div class="wrap"><h2>{e(more["title"][lang])}</h2><div class="split{" slim" if a["screen"] == "phone" else ""}"><div class="pics">{pic}</div><dl>{does}</dl></div></div></section>\n'
+        if "editions" in a:
+            out += self.editions(a["editions"])
         steps = a["steps"] if isinstance(a["steps"], list) else self.data["shared_steps"][a["steps"]]
         items = "".join("<li><p>" + e(s[lang].replace("{name}", name)) + (f' <code>{e(s["code"])}</code>' if "code" in s else "") + "</p></li>" for s in steps)
         facts = "".join(f"<div><dt>{e(f[lang][0])}</dt><dd>{e(f[lang][1])}</dd></div>" for f in a["facts"])
@@ -324,6 +360,38 @@ class Page:
         if others:
             out += f'<nav class="others" aria-labelledby="others"><div class="wrap"><h2 id="others">{self.t("others")}</h2><ul>{others}</ul></div></nav>\n'
         return out + self.foot()
+
+    def editions(self, ed):
+        lang = self.lang
+        mark = lambda yes: f'<td class="{"yes" if yes else "no"}">{e(ed["yes" if yes else "no"][lang])}</td>'
+        head = "".join(f'<th scope="col">{e(h)}</th>' for h in ed["head"][lang])
+        rows = "".join(f'<tr><th scope="row">{e(r[lang])}</th>{mark(r["free"])}{mark(True)}</tr>' for r in ed["rows"])
+        plans = "".join(f'<li><h3>{e(p[lang][0])}</h3><p><b>{e(p[lang][1])}</b>{e(p[lang][2])}</p><a class="btn" href="{e(p["href"])}">{e(p[lang][3])}</a></li>' for p in ed["plans"])
+        ask = "".join(f"<div><dt>{e(q[lang][0])}</dt><dd>{e(q[lang][1])}</dd></div>" for q in ed["ask"])
+        return (f'<section class="editions" id="pricing"><div class="wrap"><h2>{e(ed["title"][lang])}</h2><p class="sub">{e(ed["intro"][lang])}</p>'
+                f'<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table><ul class="plans">{plans}</ul>'
+                f'<p class="sub">{e(ed["terms"][lang])}</p><p class="sub">{e(ed["pay"][lang])} <a href="{e(ed["eula"]["href"])}">{e(ed["eula"][lang])}</a></p><dl>{ask}</dl></div></section>\n')
+
+    def back(self, app):
+        return f'<p class="back"><a href="/{app["id"]}/">{self.icon(app, 40)}{e(app["name"])}</a></p>\n'
+
+    def letter(self, app, slug, title, desc, script=""):
+        """Privacy and support: one address for the stores and for the app, all the languages on it."""
+        path = f'{app["id"]}/{slug}/'
+        out = self.head(e(title), e(desc), path, script, only="all")
+        out += f'<main id="main" class="letter {slug}">\n<div class="wrap">\n{self.back(app)}<div class="multi">\n<!-- text -->\n{kept(path)}\n<!-- /text -->\n</div>\n</div>\n' + self.foot()
+        for key in ("skip", "ask", "foot", "still", "parent"):
+            words = "".join(f'<span lang="{c}">{e(self.data["ui"][key][c])}</span>' for c in LANGS)
+            out = out.replace(self.t(key), f'<span class="multi">{words}</span>')
+        write(path + "index.html", out)
+        return path
+
+    def docs(self, app, title, desc):
+        path = f'{app["id"]}/docs/'
+        out = self.head(e(title), e(desc), path, only="en")
+        out += f'<main id="main" class="manual">\n<div class="wrap">\n{self.back(app)}<div class="cols">\n<!-- text -->\n{kept(path)}\n<!-- /text -->\n</div>\n</div>\n' + self.foot()
+        write(path + "index.html", out)
+        return path
 
     def lost(self):
         out = self.head(f'{self.t("lost")} Morcatt Labs', "", "404/" if self.lang != "en" else "", lost=self.lang == "en", index=False)
@@ -341,10 +409,16 @@ def main():
         for a in data["apps"]:
             write(f'{folder}{a["id"]}/index.html', page.app(a))
         write("404.html" if lang == "en" else folder + "404/index.html", page.lost())
+    page, apps = Page(data, "en"), {a["id"]: a for a in data["apps"]}
+    alone = [
+        page.letter(apps["cattdeck"], "privacy", "Cattdeck: Privacy Policy", "Privacy policy of Cattdeck, an app by Morcatt Labs for managing your own Synology NAS."),
+        page.letter(apps["cattdeck"], "support", "Cattdeck: Be part of the story", "Cattdeck is free. If it helps you, you can support it with a donation.", '<script src="/assets/support.js" defer></script>\n'),
+        page.docs(apps["cattseo"], "CattSEO documentation", "How to install and use CattSEO: languages, translating, addresses, SEO per language, sitemaps and WooCommerce."),
+    ]
     write("services/index.html", '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Morcatt</title>\n<link rel="canonical" href="https://morcatt.com/">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=https://morcatt.com/">\n</head>\n<body><p><a href="https://morcatt.com/">morcatt.com</a></p></body>\n</html>\n')
     urls = "".join(
         f"<url><loc>{SITE}{base(lang)}{p}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{base(c)}{p}"/>' for c in LANGS) + "</url>\n"
-        for p in paths for lang in LANGS)
+        for p in paths for lang in LANGS) + "".join(f"<url><loc>{SITE}/{p}</loc></url>\n" for p in alone)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 

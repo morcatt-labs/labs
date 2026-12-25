@@ -89,6 +89,16 @@ Short and plain, "we" for the lab, no jokes, no exclamation marks, no long dashe
 
 Screenshots are real, with made-up data from the apps themselves. A CattSEO screen that shows the Pro edition says so.
 
+## Pages to read
+
+Privacy, support and documentation are plain pages with the same header and footer, text at most 760px wide and no effects except the cat.
+
+- `cattdeck/privacy/` and `cattdeck/support/` have all three languages at one address, because the stores and the app open a single link. `#en`, `#ro` and `#ru` choose the language. Without JavaScript all three are shown.
+- `cattseo/docs/` is only in English.
+- Their text is in their own `index.html`, between the two `text` comments. Edit it there, then run the script.
+- The names on the receipt come from `morcatt.com/cattdeck/support/`, where the donation server writes them. That page must keep its `supporters` block.
+- Prices and the free and Pro table are in `content/apps.json`, under `editions`.
+
 ## Adding an app
 
 1. Put the icon in `img/<id>.webp` (256×256).

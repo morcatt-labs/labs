@@ -27,8 +27,8 @@
       },
       "get": { "href": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck", "en": "Get it on Google Play", "ro": "Ia-o din Google Play", "ru": "Скачать в Google Play" },
       "links": [
-        { "href": "https://morcatt.com/cattdeck/privacy/", "en": "Privacy policy", "ro": "Politica de confidențialitate", "ru": "Политика конфиденциальности" },
-        { "href": "https://morcatt.com/cattdeck/support/", "en": "Support Cattdeck", "ro": "Susține Cattdeck", "ru": "Поддержать Cattdeck" }
+        { "href": "/cattdeck/privacy/#{lang}", "en": "Privacy policy", "ro": "Politica de confidențialitate", "ru": "Политика конфиденциальности" },
+        { "href": "/cattdeck/support/#{lang}", "en": "Support Cattdeck", "ro": "Susține Cattdeck", "ru": "Поддержать Cattdeck" }
       ],
       "shots": [
         { "file": "cattdeck-3", "translated": true, "en": "Docker containers, with the memory each one uses", "ro": "Containerele Docker, cu memoria folosită de fiecare", "ru": "Контейнеры Docker и память, которую занимает каждый" },
@@ -190,8 +190,8 @@
       "state": { "en": "Free edition on WordPress.org, plus a paid Pro edition.", "ro": "Ediție gratuită pe WordPress.org și o ediție Pro, plătită.", "ru": "Бесплатная версия на WordPress.org и платная Pro." },
       "get": { "href": "https://wordpress.org/plugins/cattseo/", "en": "Get it on WordPress.org", "ro": "Ia-l de pe WordPress.org", "ru": "Скачать на WordPress.org" },
       "links": [
-        { "href": "https://morcatt.com/cattseo/", "en": "Pro features and prices", "ro": "Funcțiile Pro și prețuri", "ru": "Возможности Pro и цены" },
-        { "href": "https://morcatt.com/cattseo/docs/", "en": "Documentation", "ro": "Documentație", "ru": "Документация" }
+        { "href": "#pricing", "en": "Pro features and prices", "ro": "Funcțiile Pro și prețuri", "ru": "Возможности Pro и цены" },
+        { "href": "/cattseo/docs/", "en": "Documentation", "ro": "Documentație (engleză)", "ru": "Документация (на английском)" }
       ],
       "shots": [
         { "file": "cattseo-front-de", "w": 1400, "h": 777, "en": "A page served in German, at its own address", "ro": "O pagină afișată în germană, la adresa ei", "ru": "Страница на немецком по собственному адресу" },
@@ -222,6 +222,250 @@
         { "en": ["Admin screens", "English, Romanian, Russian"], "ro": ["Panoul de administrare", "Engleză, română, rusă"], "ru": ["Панель управления", "Английский, румынский, русский"] },
         { "en": ["Price", "Free edition. Pro costs from $39 a year."], "ro": ["Preț", "Ediție gratuită. Pro costă de la 39 $ pe an."], "ru": ["Цена", "Есть бесплатная версия. Pro от 39 $ в год."] }
       ],
+      "editions": {
+        "title": {
+          "en": "Free and Pro",
+          "ro": "Gratuit și Pro",
+          "ru": "Бесплатно и Pro"
+        },
+        "intro": {
+          "en": "The free edition has nothing locked and no time limit. Moving to Pro keeps your languages and translations.",
+          "ro": "În ediția gratuită nimic nu e blocat sau limitat în timp. Dacă treci la Pro, limbile și traducerile rămân.",
+          "ru": "В бесплатной версии ничего не заблокировано и нет ограничений по времени. При переходе на Pro языки и переводы сохраняются."
+        },
+        "head": {
+          "en": [
+            "Feature",
+            "Free",
+            "Pro"
+          ],
+          "ro": [
+            "Funcție",
+            "Gratuit",
+            "Pro"
+          ],
+          "ru": [
+            "Возможность",
+            "Бесплатно",
+            "Pro"
+          ]
+        },
+        "yes": {
+          "en": "Yes",
+          "ro": "Da",
+          "ru": "Да"
+        },
+        "no": {
+          "en": "No",
+          "ro": "Nu",
+          "ru": "Нет"
+        },
+        "rows": [
+          {
+            "en": "Any number of languages, at /de/ /es/ /ru/ addresses",
+            "ro": "Oricâte limbi, la adrese /de/ /es/ /ru/",
+            "ru": "Любое число языков, по адресам /de/ /es/ /ru/",
+            "free": true
+          },
+          {
+            "en": "hreflang and x-default, translated canonical, meta, Open Graph and structured data",
+            "ro": "hreflang și x-default, canonical, meta, Open Graph și date structurate traduse",
+            "ru": "hreflang и x-default, переведённые canonical, мета-теги, Open Graph и структурированные данные",
+            "free": true
+          },
+          {
+            "en": "Translated sitemaps (WordPress, Yoast SEO, Rank Math)",
+            "ro": "Hărți de site traduse (WordPress, Yoast SEO, Rank Math)",
+            "ru": "Переведённые карты сайта (WordPress, Yoast SEO, Rank Math)",
+            "free": true
+          },
+          {
+            "en": "Translation editor and site scan",
+            "ro": "Editorul de traduceri și scanarea site-ului",
+            "ru": "Редактор переводов и сканирование сайта",
+            "free": true
+          },
+          {
+            "en": "Language switcher: menu item, block, shortcode",
+            "ro": "Selectorul de limbă: element de meniu, bloc, shortcode",
+            "ru": "Переключатель языка: пункт меню, блок, шорткод",
+            "free": true
+          },
+          {
+            "en": "Export and import, Yandex Clean-param",
+            "ro": "Export și import, Clean-param pentru Yandex",
+            "ru": "Экспорт и импорт, Clean-param для Яндекса",
+            "free": true
+          },
+          {
+            "en": "Translated addresses (/de/ueber-uns/) with 301 redirects",
+            "ro": "Adrese traduse (/ru/o-nas/) cu redirecționări 301",
+            "ru": "Переведённые адреса (/ru/o-nas/) с перенаправлением 301",
+            "free": false
+          },
+          {
+            "en": "Title, description and share image per language",
+            "ro": "Titlu, descriere și poză de distribuire pe fiecare limbă",
+            "ru": "Заголовок, описание и картинка для соцсетей на каждом языке",
+            "free": false
+          },
+          {
+            "en": "Overview: every page checked in every language",
+            "ro": "Panoul: fiecare pagină verificată în fiecare limbă",
+            "ru": "Обзор: каждая страница проверяется на каждом языке",
+            "free": false
+          },
+          {
+            "en": "WooCommerce: cart, checkout, payments and order e-mails",
+            "ro": "WooCommerce: coș, finalizarea comenzii, plăți și emailuri",
+            "ru": "WooCommerce: корзина, оформление заказа, оплата и письма",
+            "free": false
+          },
+          {
+            "en": "Automatic translation with your DeepL or Google key",
+            "ro": "Traducere automată cu cheia ta DeepL sau Google",
+            "ru": "Автоматический перевод с вашим ключом DeepL или Google",
+            "free": false
+          },
+          {
+            "en": "Import from TranslatePress",
+            "ro": "Import din TranslatePress",
+            "ru": "Импорт из TranslatePress",
+            "free": false
+          },
+          {
+            "en": "Support by e-mail",
+            "ro": "Suport pe email",
+            "ru": "Поддержка по почте",
+            "free": false
+          }
+        ],
+        "plans": [
+          {
+            "href": "https://checkout.freemius.com/plugin/47261/plan/83225/licenses/1/",
+            "en": [
+              "1 site",
+              "$39",
+              "/year",
+              "Buy for 1 site"
+            ],
+            "ro": [
+              "1 site",
+              "39 $",
+              "/an",
+              "Cumpără pentru 1 site"
+            ],
+            "ru": [
+              "1 сайт",
+              "39 $",
+              "/год",
+              "Купить для 1 сайта"
+            ]
+          },
+          {
+            "href": "https://checkout.freemius.com/plugin/47261/plan/83225/licenses/5/",
+            "en": [
+              "5 sites",
+              "$79",
+              "/year",
+              "Buy for 5 sites"
+            ],
+            "ro": [
+              "5 site-uri",
+              "79 $",
+              "/an",
+              "Cumpără pentru 5 site-uri"
+            ],
+            "ru": [
+              "5 сайтов",
+              "79 $",
+              "/год",
+              "Купить для 5 сайтов"
+            ]
+          },
+          {
+            "href": "https://checkout.freemius.com/plugin/47261/plan/83225/licenses/unlimited/",
+            "en": [
+              "Unlimited sites",
+              "$149",
+              "/year",
+              "Buy unlimited"
+            ],
+            "ro": [
+              "Site-uri nelimitate",
+              "149 $",
+              "/an",
+              "Cumpără nelimitat"
+            ],
+            "ru": [
+              "Без ограничений",
+              "149 $",
+              "/год",
+              "Купить без ограничений"
+            ]
+          }
+        ],
+        "terms": {
+          "en": "You pay per year and can cancel any time. When a licence ends, CattSEO keeps working; only updates and support stop. 14-day money-back guarantee.",
+          "ro": "Plătești pe an și poți renunța oricând. Când licența expiră, CattSEO merge în continuare; se opresc doar actualizările și suportul. Banii înapoi în 14 zile.",
+          "ru": "Оплата раз в год, отменить можно в любой момент. Когда лицензия заканчивается, CattSEO продолжает работать; прекращаются только обновления и поддержка. Возврат денег в течение 14 дней."
+        },
+        "pay": {
+          "en": "Card or PayPal. Payments, VAT and invoices are handled by Freemius, our reseller and merchant of record.",
+          "ro": "Card sau PayPal. Plata, TVA-ul și facturile sunt gestionate de Freemius, revânzătorul nostru oficial. Pagina de plată e în engleză; limba se poate schimba din pagină.",
+          "ru": "Карта или PayPal. Оплату, НДС и счета обрабатывает Freemius, наш официальный реселлер. Страница оплаты на английском; язык можно сменить на самой странице."
+        },
+        "eula": {
+          "href": "https://product.freemius.com/47261/cattseo/legal/eula/",
+          "en": "Licence agreement",
+          "ro": "Acordul de licență",
+          "ru": "Лицензионное соглашение"
+        },
+        "ask": [
+          {
+            "en": [
+              "Does CattSEO translate automatically?",
+              "Only if you connect your own DeepL or Google key and press the button. Otherwise you or your translator write the translations; that is usually best for SEO."
+            ],
+            "ro": [
+              "CattSEO traduce singur?",
+              "Doar dacă legi cheia ta DeepL sau Google și apeși butonul. Altfel, traducerile le scrii tu sau traducătorul tău; de obicei asta e cel mai bine pentru SEO."
+            ],
+            "ru": [
+              "CattSEO переводит сам?",
+              "Только если вы подключите свой ключ DeepL или Google и нажмёте кнопку. Иначе переводы пишете вы или ваш переводчик; для SEO это обычно лучше всего."
+            ]
+          },
+          {
+            "en": [
+              "Can I move from TranslatePress?",
+              "Yes, with Pro. CattSEO imports its languages, translations and menu switchers. Its data is only read, never changed."
+            ],
+            "ro": [
+              "Pot trece de pe TranslatePress?",
+              "Da, cu Pro. CattSEO îi preia limbile, traducerile și selectoarele de limbă din meniu. Datele lui doar se citesc, nu se schimbă."
+            ],
+            "ru": [
+              "Можно перейти с TranslatePress?",
+              "Да, с версией Pro. CattSEO переносит его языки, переводы и переключатели языка в меню. Данные TranslatePress только читаются и не изменяются."
+            ]
+          },
+          {
+            "en": [
+              "How do I get Pro and its updates?",
+              "After payment you receive your licence key and a download link by email. Install the ZIP and enter the key. Updates arrive in Dashboard, Updates."
+            ],
+            "ro": [
+              "Cum primesc Pro și actualizările?",
+              "După plată primești pe email cheia de licență și linkul de descărcare. Instalezi arhiva ZIP și introduci cheia. Actualizările apar în Panou, Actualizări."
+            ],
+            "ru": [
+              "Как получить Pro и обновления?",
+              "После оплаты вы получите на почту лицензионный ключ и ссылку на скачивание. Установите ZIP-архив и введите ключ. Обновления приходят в «Консоль», «Обновления»."
+            ]
+          }
+        ]
+      },
       "legal": "wordpress"
     }
   ],

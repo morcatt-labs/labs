@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cattdeck: Be part of the story</title>
+<meta name="description" content="Cattdeck is free. If it helps you, you can support it with a donation.">
+<link rel="canonical" href="https://labs.morcatt.com/cattdeck/support/">
+<script>
+(function () {
+  var d = document.documentElement, have = ['en', 'ro', 'ru'];
+  function show(want) {
+    d.lang = want; d.setAttribute('data-l', want);
+    document.querySelectorAll('.langs a').forEach(function (a) { a.toggleAttribute('aria-current', false); if (a.dataset.lang === want) a.setAttribute('aria-current', 'true'); });
+  }
+  function pick() {
+    var want = location.hash.slice(1), list, i, code;
+    if (have.indexOf(want) < 0) { want = ''; try { want = localStorage.getItem('lang') || ''; } catch (e) {} }
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && have.indexOf(want) < 0; i++) { code = String(list[i]).slice(0, 2).toLowerCase(); want = code === 'mo' ? 'ro' : code; }
+    show(have.indexOf(want) < 0 ? 'en' : want);
+  }
+  d.classList.add('js'); pick();
+  document.addEventListener('DOMContentLoaded', pick);
+  addEventListener('hashchange', function () { if (have.indexOf(location.hash.slice(1)) > -1) pick(); });
+})();
+</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt Labs">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cattdeck: Be part of the story">
+<meta property="og:description" content="Cattdeck is free. If it helps you, you can support it with a donation.">
+<meta property="og:url" content="https://labs.morcatt.com/cattdeck/support/">
+<meta property="og:image" content="https://labs.morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script src="/assets/support.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main"><span class="multi"><span lang="en">Skip to content</span><span lang="ro">Sari la conținut</span><span lang="ru">К содержанию</span></span></a>
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="28" height="23" viewBox="16 22 68 56" aria-hidden="true"><path fill="#eef0f3" d="M16 22h19l28 27H44z"/><path fill="#eef0f3" opacity=".56" d="M44 51h19L35 78H16z"/><path fill="#3fd08a" d="M57 67h27v11H57z"/></svg>Morcatt Labs</a><nav class="langs" aria-label="Language"><a href="#en" hreflang="en" lang="en" data-lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr">English</span></a><a href="#ro" hreflang="ro" lang="ro" data-lang="ro"><span aria-hidden="true">RO</span><span class="sr">Română</span></a><a href="#ru" hreflang="ru" lang="ru" data-lang="ru"><span aria-hidden="true">RU</span><span class="sr">Русский</span></a></nav></div></header>
+<main id="main" class="letter support">
+<div class="wrap">
+<p class="back"><a href="/cattdeck/"><img class="icon" src="/img/cattdeck.webp" alt="" width="40" height="40">Cattdeck</a></p>
+<div class="multi">
+<!-- text -->
+<section id="en" lang="en">
+<h1>Be part of the story&nbsp;<span class="heart" aria-hidden="true">♥</span></h1>
+<p class="lead">Cattdeck is free. No ads, no subscriptions, nothing locked.</p>
+<div class="bon">
+<p class="head"><b>CATTDECK · RECEIPT</b><br>Morcatt Labs</p>
+<dl>
+<div><dt>Know-how</dt><dd>a few years</dd></div>
+<div><dt>Late nights of coding</dt><dd>too many</dd></div>
+<div><dt>Apple licence</dt><dd>$99 / year</dd></div>
+<div><dt>Google Play account</dt><dd>$25, once</dd></div>
+<div><dt>Alerts server</dt><dd>never sleeps</dd></div>
+<div><dt>Paperwork</dt><dd>endless</dd></div>
+<div><dt>My wife’s patience</dt><dd>priceless, but limited</dd></div>
+</dl>
+<div class="yours" data-yours hidden><p>Lines added by you:</p></div>
+<dl class="sum">
+<div><dt>You pay</dt><dd>0</dd></div>
+<div><dt>Change</dt><dd>an app that works</dd></div>
+</dl>
+</div>
+<p>A donation covers the costs and the work on this receipt.</p>
+<div class="give">
+<a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>one time</span></a>
+<a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>with a message</span></a>
+<a href="https://www.patreon.com/MorcattLabs" rel="noopener"><b>Patreon</b><span>monthly</span></a>
+<a href="https://mia-qr.bnm.md/1/m/BNM/VIC1c7237ec75194cbc83aae90321d2ce11" rel="noopener"><b>MIA</b><span>from Moldova</span></a>
+</div>
+<p class="small">Through Ko-fi, your name shows up on the receipt by itself.</p>
+<p class="small">Not a tax receipt. A donation unlocks nothing.</p>
+<p>Thank you.</p>
+</section>
+
+<section id="ro" lang="ro">
+<h1>Fă parte din poveste&nbsp;<span class="heart" aria-hidden="true">♥</span></h1>
+<p class="lead">Cattdeck e gratuită. Fără reclame, fără abonamente, nimic blocat.</p>
+<div class="bon">
+<p class="head"><b>CATTDECK · BON</b><br>Morcatt Labs</p>
+<dl>
+<div><dt>Cunoștințe</dt><dd>câțiva ani</dd></div>
+<div><dt>Nopți de programare</dt><dd>prea multe</dd></div>
+<div><dt>Licența Apple</dt><dd>99 $ / an</dd></div>
+<div><dt>Contul Google Play</dt><dd>25 $, o dată</dd></div>
+<div><dt>Serverul de alerte</dt><dd>nu doarme</dd></div>
+<div><dt>Acte și formulare</dt><dd>nenumărate</dd></div>
+<div><dt>Răbdarea soției</dt><dd>neprețuită, dar limitată</dd></div>
+</dl>
+<div class="yours" data-yours hidden><p>Rânduri puse de voi:</p></div>
+<dl class="sum">
+<div><dt>De plată pentru tine</dt><dd>0</dd></div>
+<div><dt>Rest</dt><dd>o aplicație care merge</dd></div>
+</dl>
+</div>
+<p>Donația acoperă cheltuielile și munca de pe bon.</p>
+<div class="give">
+<a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>o singură dată</span></a>
+<a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>cu un mesaj</span></a>
+<a href="https://www.patreon.com/MorcattLabs" rel="noopener"><b>Patreon</b><span>lunar</span></a>
+<a href="https://mia-qr.bnm.md/1/m/BNM/VIC1c7237ec75194cbc83aae90321d2ce11" rel="noopener"><b>MIA</b><span>din Moldova</span></a>
+</div>
+<p class="small">Prin Ko-fi, numele tău apare singur pe bon.</p>
+<p class="small">Bon nefiscal. Donația nu deblochează nimic.</p>
+<p>Mulțumim.</p>
+</section>
+
+<section id="ru" lang="ru">
+<h1>Станьте частью истории&nbsp;<span class="heart" aria-hidden="true">♥</span></h1>
+<p class="lead">Cattdeck бесплатна. Без рекламы, без подписок, ничего не закрыто.</p>
+<div class="bon">
+<p class="head"><b>CATTDECK · ЧЕК</b><br>Morcatt Labs</p>
+<dl>
+<div><dt>Знания</dt><dd>несколько лет</dd></div>
+<div><dt>Ночи за кодом</dt><dd>слишком много</dd></div>
+<div><dt>Лицензия Apple</dt><dd>99 $ в год</dd></div>
+<div><dt>Аккаунт Google Play</dt><dd>25 $, разово</dd></div>
+<div><dt>Сервер уведомлений</dt><dd>не спит</dd></div>
+<div><dt>Документы</dt><dd>бесконечно</dd></div>
+<div><dt>Терпение жены</dt><dd>бесценно, но не бесконечно</dd></div>
+</dl>
+<div class="yours" data-yours hidden><p>Строчки от вас:</p></div>
+<dl class="sum">
+<div><dt>К оплате</dt><dd>0</dd></div>
+<div><dt>Сдача</dt><dd>приложение, которое работает</dd></div>
+</dl>
+</div>
+<p>Пожертвование покрывает расходы и работу из этого чека.</p>
+<div class="give">
+<a href="https://paypal.me/morcatt" rel="noopener"><b>PayPal</b><span>один раз</span></a>
+<a href="https://ko-fi.com/morcatt" rel="noopener"><b>Ko-fi</b><span>с сообщением</span></a>
+<a href="https://www.patreon.com/MorcattLabs" rel="noopener"><b>Patreon</b><span>ежемесячно</span></a>
+<a href="https://mia-qr.bnm.md/1/m/BNM/VIC1c7237ec75194cbc83aae90321d2ce11" rel="noopener"><b>MIA</b><span>из Молдовы</span></a>
+</div>
+<p class="small">Через Ko-fi ваше имя само появится в чеке.</p>
+<p class="small">Чек не фискальный. Пожертвование ничего не открывает.</p>
+<p>Спасибо.</p>
+</section>
+<!-- /text -->
+</div>
+</div>
+<section class="end"><div class="wrap"><svg class="cat peek" viewBox="250 160 432 300" aria-hidden="true" focusable="false" data-cat>
+<defs>
+<linearGradient id="pfur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222a33"/><stop offset=".55" stop-color="#0c0f13"/></linearGradient>
+<radialGradient id="piris" cx=".5" cy=".62" r=".62"><stop stop-color="#b9ffdc"/><stop offset=".45" stop-color="#3fd08a"/><stop offset="1" stop-color="#0f6a43"/></radialGradient>
+<clipPath id="pel"><path data-p="lidl" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath><clipPath id="per"><path data-p="lidr" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath>
+</defs>
+
+<g data-p="head">
+<g data-p="earl"><path d="M318 312C298 262 292 200 316 180C352 188 400 214 428 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M332 276C320 244 318 220 326 208C350 216 372 230 388 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<g data-p="earr"><path d="M614 312C634 262 640 200 616 180C580 188 532 214 504 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M600 276C612 244 614 220 606 208C582 216 560 230 544 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330C628 408 578 456 466 456S304 408 314 330Z" fill="url(#pfur)"/>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330" fill="none" stroke="#8df0c1" stroke-opacity=".34" stroke-width="3"/>
+<g data-p="face">
+<g transform="translate(390 330)"><g clip-path="url(#pel)"><circle r="54" fill="url(#piris)"/><g data-p="pupl"><ellipse data-p="pl" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rimt" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(542 330)"><g clip-path="url(#per)"><circle r="54" fill="url(#piris)"/><g data-p="pupr"><ellipse data-p="pr" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rims" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M451 374h30q6 0 2 6l-12 12q-5 4-10 0l-12-12q-4-6 2-6z" fill="#dffbee"/>
+<path data-p="mouth" d="M466 390v8M466 398q-6 8 -18 8t-13.6 -6.4M466 398q6 8 18 8t13.6 -6.4" fill="none" stroke="#dffbee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse data-p="oh" cx="466" cy="414" rx="0" ry="0" fill="#05080a" stroke="#dffbee" stroke-width="5"/>
+<g data-p="whl"><path d="M352 384l-66-12M354 402l-62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+<g data-p="whr"><path d="M580 384l66-12M578 402l62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+</g></g>
+<g fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-width="3"><path d="M296 462c-8-46 74-46 70 0z"/><path d="M566 462c-4-46 78-46 70 0z"/></g>
+</svg>
+<h2><span class="multi"><span lang="en">Found a bug or have a question? Write to us.</span><span lang="ro">Dacă ai o întrebare sau ai găsit un bug, scrie-ne.</span><span lang="ru">Есть вопрос или нашли ошибку? Напишите нам.</span></span></h2><a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>© 2026 Morcatt Labs. <span class="multi"><span lang="en">Based in Europe.</span><span lang="ro">Lucrăm din Europa.</span><span lang="ru">Работаем из Европы.</span></span></p><p><button class="stop" type="button" hidden><span class="multi"><span lang="en">Pause motion</span><span lang="ro">Oprește mișcarea</span><span lang="ru">Остановить движение</span></span></button><a href="https://morcatt.com/"><span class="multi"><span lang="en">Custom software: morcatt.com</span><span lang="ro">Programe la comandă: morcatt.com</span><span lang="ru">Разработка на заказ: morcatt.com</span></span></a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>
+</body>
+</html>
