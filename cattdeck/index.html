@@ -3,119 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cattdeck: your Synology NAS in your pocket | Morcatt Labs</title>
-<meta name="description" content="Cattdeck is an Android and iPhone app for your Synology NAS: files, Docker, packages, storage, settings, alerts and a security check. No account with us, no ads, no tracking.">
+<title>Cattdeck: Your Synology NAS, managed from your phone</title>
+<meta name="description" content="Your Synology NAS, managed from your phone. Free. Out on Android, iPhone comes next.">
 <link rel="canonical" href="https://labs.morcatt.com/cattdeck/">
+<link rel="alternate" hreflang="en" href="https://labs.morcatt.com/cattdeck/">
+<link rel="alternate" hreflang="ro" href="https://labs.morcatt.com/ro/cattdeck/">
+<link rel="alternate" hreflang="ru" href="https://labs.morcatt.com/ru/cattdeck/">
+<link rel="alternate" hreflang="x-default" href="https://labs.morcatt.com/cattdeck/">
+<script>
+/* Language: a first visit goes to the visitor's own language, when the site has it. English is
+   the default. A language picked by hand is remembered and wins. */
+(function () {
+  var d = document.documentElement, have = ['ro', 'ru'], lost = d.hasAttribute('data-lost'), want = '', list, i, code;
+  d.classList.add('js');
+  if (lost) want = (location.pathname.match(/^\/([a-z]{2})\//) || [])[1] || '';
+  if (have.indexOf(want) < 0) {
+    want = '';
+    try { want = localStorage.getItem('lang') || ''; } catch (e) {}
+  }
+  if (!want) {
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && !want; i++) {
+      code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'mo') code = 'ro';
+      if (code === 'en' || have.indexOf(code) > -1) want = code;
+    }
+  }
+  if (have.indexOf(want) > -1) location.replace('/' + want + (lost ? '/404/' : location.pathname + location.search + location.hash));
+})();
+</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#14161a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Morcatt Labs">
-<meta property="og:title" content="Cattdeck: your Synology NAS in your pocket">
-<meta property="og:description" content="An Android and iPhone app for your Synology NAS. No account with us, no ads, no tracking.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cattdeck: Your Synology NAS, managed from your phone">
+<meta property="og:description" content="Your Synology NAS, managed from your phone. Free. Out on Android, iPhone comes next.">
 <meta property="og:url" content="https://labs.morcatt.com/cattdeck/">
-<link rel="icon" href="/favicon.png">
+<meta property="og:image" content="https://labs.morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cattdeck", "description": "Your Synology NAS, managed from your phone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android 8+", "softwareVersion": "1.0.0", "url": "https://labs.morcatt.com/cattdeck/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Morcatt Labs", "url": "https://labs.morcatt.com/"}}</script>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
-<a class="brand" href="/"><img src="/favicon.png" alt="" width="30" height="30">Morcatt Labs</a>
-<nav aria-label="Main">
-<ul>
-<li><a href="/#products">Products</a></li>
-<li><a href="/services/">Services</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</nav>
-</header>
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="28" height="23" viewBox="16 22 68 56" aria-hidden="true"><path fill="#eef0f3" d="M16 22h19l28 27H44z"/><path fill="#eef0f3" opacity=".56" d="M44 51h19L35 78H16z"/><path fill="#3fd08a" d="M57 67h27v11H57z"/></svg>Morcatt Labs</a><nav class="langs" aria-label="Language"><a href="/cattdeck/" hreflang="en" lang="en" data-lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr">English</span></a><a href="/ro/cattdeck/" hreflang="ro" lang="ro" data-lang="ro"><span aria-hidden="true">RO</span><span class="sr">Română</span></a><a href="/ru/cattdeck/" hreflang="ru" lang="ru" data-lang="ru"><span aria-hidden="true">RU</span><span class="sr">Русский</span></a></nav></div></header>
+<main id="main" class="one" style="--glow:#3f8cff">
+<section class="intro"><div class="wrap"><div class="panel solo"><div class="scene phones" data-front="Bring to the front"><div class="world"><div class="lean"><ul class="slabs"><li class="slab" data-slot="0"><span class="plate"></span><img src="/img/shots/cattdeck-3-en-420.webp" srcset="/img/shots/cattdeck-3-en-420.webp 420w, /img/shots/cattdeck-3-en-720.webp 720w" sizes="(max-width: 860px) 46vw, 230px" width="720" height="1280" alt="Docker containers, with the memory each one uses" decoding="async"></li><li class="slab" data-slot="1"><span class="plate"></span><img src="/img/shots/cattdeck-2-en-420.webp" srcset="/img/shots/cattdeck-2-en-420.webp 420w, /img/shots/cattdeck-2-en-720.webp 720w" sizes="(max-width: 860px) 46vw, 230px" width="720" height="1280" alt="Files on the NAS, with search and sorting" decoding="async"></li><li class="slab" data-slot="2"><span class="plate"></span><img src="/img/shots/cattdeck-4-en-420.webp" srcset="/img/shots/cattdeck-4-en-420.webp 420w, /img/shots/cattdeck-4-en-720.webp 720w" sizes="(max-width: 860px) 46vw, 230px" width="720" height="1280" alt="Control, with what needs your attention first" decoding="async"></li></ul><div class="tile" aria-hidden="true"><i></i><i></i><i></i><img src="/img/cattdeck.webp" alt="" width="128" height="128"></div></div></div><p class="cap" aria-hidden="true">Docker containers, with the memory each one uses</p></div><div class="txt"><p class="kind">Android app</p><h1>Cattdeck</h1><p class="what">Your Synology NAS, managed from your phone.</p><p class="who">For anyone with a Synology NAS at home. The app talks to your NAS directly. You don&#x27;t create an account with us, and we don&#x27;t track you.</p><p class="state">Version 1.0.0, December 25, 2026. Free. Out on Android, iPhone comes next.</p><p class="go"><a class="btn" href="https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck">Get it on Google Play</a><a class="lnk" href="https://morcatt.com/cattdeck/privacy/">Privacy policy</a><a class="lnk" href="https://morcatt.com/cattdeck/support/">Support Cattdeck</a></p></div></div></div></section>
+<section class="does"><div class="wrap"><h2>The things you&#x27;d open DSM for</h2><div class="split slim"><div class="pics"><figure class="shot tall"><img src="/img/shots/cattdeck-6-en-420.webp" srcset="/img/shots/cattdeck-6-en-420.webp 420w, /img/shots/cattdeck-6-en-720.webp 720w" sizes="(max-width: 860px) 100vw, 760px" width="720" height="1280" alt="Disk health, with temperature and SMART tests" loading="lazy" decoding="async"><figcaption>Disk health, with temperature and SMART tests</figcaption></figure></div><dl><div><dt>Files</dt><dd>Browse, search, open and send files. Upload photos and make sharing links.</dd></div><div><dt>Docker and packages</dt><dd>Start, stop and restart containers, read logs, pull newer images. Install and update DSM packages.</dd></div><div><dt>Security check</dt><dd>Shows how your NAS is exposed, who signs in and what needs updating. The check runs on your phone.</dd></div><div><dt>Alerts and widgets</dt><dd>NAS status on your home screen, and alerts from DSM on your phone.</dd></div><div><dt>It asks first</dt><dd>Every action that changes the NAS asks you before it runs. Network, ports, SSH and firewall ask twice.</dd></div></dl></div></div></section>
+<section class="how"><div class="wrap"><div id="install"><h2>How to install it</h2><ol class="steps"><li><p>Install Cattdeck from Google Play.</p></li><li><p>Enter your NAS address and sign in with your DSM account.</p></li><li><p>No NAS at hand? The app has a sample one, with made-up data, where you can press anything.</p></li></ol></div><div><h2>Good to know</h2><dl class="facts"><div><dt>Needs</dt><dd>Android 8 or newer, and a NAS with DSM 7 or newer</dd></div><div><dt>Connects through</dt><dd>Your home network, QuickConnect, a VPN such as Tailscale, or your own domain</dd></div><div><dt>Alerts</dt><dd>Go from your NAS through a small Morcatt Labs relay and Google&#x27;s notification service. The relay keeps nothing.</dd></div><div><dt>Languages</dt><dd>English, German, Romanian, Russian</dd></div><div><dt>Price</dt><dd>Free, no ads</dd></div></dl></div><p class="legal">Synology and DSM are trademarks of Synology Inc. Android and Google Play are trademarks of Google LLC. Cattdeck is an independent app.</p></div></section>
+<nav class="others" aria-labelledby="others"><div class="wrap"><h2 id="others">See the others too</h2><ul><li><a href="/cattport/"><img class="icon" src="/img/cattport.webp" alt="" width="56" height="56"><span><b>Cattport</b>Synology package</span></a></li><li><a href="/perestroika/"><img class="icon square" src="/img/perestroika.webp" alt="" width="56" height="56"><span><b>Perestroika</b>Synology package</span></a></li><li><a href="/cattseo/"><img class="icon" src="/img/cattseo.webp" alt="" width="56" height="56"><span><b>CattSEO</b>WordPress plugin</span></a></li></ul></div></nav>
+<section class="end"><div class="wrap"><svg class="cat peek" viewBox="250 160 432 300" aria-hidden="true" focusable="false" data-cat>
+<defs>
+<linearGradient id="pfur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222a33"/><stop offset=".55" stop-color="#0c0f13"/></linearGradient>
+<radialGradient id="piris" cx=".5" cy=".62" r=".62"><stop stop-color="#b9ffdc"/><stop offset=".45" stop-color="#3fd08a"/><stop offset="1" stop-color="#0f6a43"/></radialGradient>
+<clipPath id="pel"><path data-p="lidl" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath><clipPath id="per"><path data-p="lidr" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath>
+</defs>
 
-<main id="main">
-<section class="wrap page-hero" aria-labelledby="page-title">
-<div class="product-title">
-<img src="/img/cattdeck.png" alt="" width="80" height="80">
-<h1 id="page-title">Cattdeck</h1>
-</div>
-<p class="lead">Your Synology NAS in your pocket. An app for Android and iPhone that talks to DSM on your own NAS. You sign in with your NAS account; there's nothing to sign up for with us.</p>
-<p class="state">Out now on Android. iPhone comes next.</p>
-<div class="actions">
-<a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck">Get it on Google Play</a>
-<a class="btn btn-quiet" href="https://morcatt.com/cattdeck/privacy/">Privacy policy</a>
-</div>
-<p class="note">Free, for Android 8 or later. No NAS at hand? Try the sample mode.</p>
-</section>
-
-<section class="wrap shots" aria-label="Screens from the sample mode">
-<figure><img src="/img/cattdeck/home.webp" alt="Home screen: NAS health with CPU, memory and uptime, network traffic, and a NAS security summary." width="500" height="1021"><figcaption>Home</figcaption></figure>
-<figure><img src="/img/cattdeck/security.webp" alt="NAS security: what changed on the NAS, such as a new scheduled task or user, each with Was this you? Yes or No." width="500" height="1021" loading="lazy"><figcaption>NAS security</figcaption></figure>
-<figure><img src="/img/cattdeck/docker.webp" alt="Docker: total CPU and memory, and each container with its image, CPU and memory, one marked unhealthy." width="500" height="1021" loading="lazy"><figcaption>Docker</figcaption></figure>
-<figure><img src="/img/cattdeck/control.webp" alt="Control: settings search, items that need attention such as a blocked address and a DSM update, and settings groups." width="500" height="1021" loading="lazy"><figcaption>Control</figcaption></figure>
-<p class="fineprint">Screens from the sample mode on an iPhone, with made-up data.</p>
-</section>
-
-<section class="wrap section" aria-labelledby="does-title">
-<h2 id="does-title">What it does</h2>
-<dl class="features">
-<div><dt>Home</dt><dd>Health at a glance: CPU, memory, network, temperature, volumes and UPS, on a dashboard you arrange yourself.</dd></div>
-<div><dt>Files</dt><dd>Browse, search, open, send and save files. Upload photos, rename, delete and make sharing links.</dd></div>
-<div><dt>Docker</dt><dd>Start, stop and restart containers and projects, read logs, watch live CPU and memory, pull newer images.</dd></div>
-<div><dt>Packages</dt><dd>Install, update, start, stop and remove DSM packages, with the same questions DSM asks.</dd></div>
-<div><dt>Control Panel</dt><dd>The DSM settings you actually use, grouped the way DSM groups them: users, network, storage, backup, notifications.</dd></div>
-<div><dt>NAS security</dt><dd>A check of how your NAS is exposed, who signs in and what needs updating, with Synology's security advisories. It runs on your phone.</dd></div>
-<div><dt>Downloads</dt><dd>Download Station and torrents: add links and files, pick what to download, set speed limits.</dd></div>
-<div><dt>SSH terminal and Console</dt><dd>A full terminal with the keys a phone keyboard lacks, and direct calls to any DSM function.</dd></div>
-<div><dt>Widgets and alerts</dt><dd>NAS status on the home screen. Alerts from DSM within seconds on Android; lock screen widgets and Siri shortcuts on iPhone.</dd></div>
-</dl>
-</section>
-
-<section class="work section" aria-labelledby="safe-title">
-<div class="wrap">
-<h2 id="safe-title">Built to be safe</h2>
-<p class="intro">A phone app that can change your NAS has to be careful. These are the rules Cattdeck follows.</p>
-<dl class="features">
-<div><dt>It asks before it changes anything</dt><dd>Every action that changes the NAS asks you first. Network, ports, SSH and firewall ask twice.</dd></div>
-<div><dt>Your password stays on your phone</dt><dd>Kept in the iPhone Keychain or encrypted with the Android Keystore. A saved password is never shown again.</dd></div>
-<div><dt>Locked when you leave</dt><dd>Face ID, Touch ID or fingerprint. Saved NAS devices open only after you unlock.</dd></div>
-<div><dt>Encrypted connections only</dt><dd>HTTPS only. A certificate made by DSM is remembered once you trust it, and the app stops you if it changes.</dd></div>
-<div><dt>No lockouts</dt><dd>If DSM refuses a sign-in, the app doesn't retry on its own, so DSM won't block your phone.</dd></div>
-<div><dt>No ads, no tracking</dt><dd>No analytics and no tracking libraries in the app. Your files go between your phone and your NAS.</dd></div>
-</dl>
-</div>
-</section>
-
-<section class="wrap section" aria-labelledby="know-title">
-<h2 id="know-title">Good to know</h2>
-<dl class="facts">
-<div><dt>You need</dt><dd>A Synology NAS with DSM 7 or later.</dd></div>
-<div><dt>Connects through</dt><dd>Your home network, QuickConnect, Tailscale or another VPN, or your own domain and reverse proxy.</dd></div>
-<div><dt>Phones</dt><dd>Android 8 or later, on Google Play. iPhone after that, through the App Store.</dd></div>
-<div><dt>Languages</dt><dd>English, German, Romanian and Russian. You can switch inside the app.</dd></div>
-<div><dt>Try it first</dt><dd>Sample mode shows every screen on a sample NAS with made-up data.</dd></div>
-<div><dt>Price</dt><dd>Free. If it helps you, you can <a href="https://morcatt.com/cattdeck/support/">support Cattdeck</a>.</dd></div>
-<div><dt>Alerts</dt><dd>Go from your NAS through a small Morcatt Labs relay and Google's notification service to your phone. The relay keeps nothing. Details in the <a href="https://morcatt.com/cattdeck/privacy/">privacy policy</a>.</dd></div>
-</dl>
-<p class="fineprint">Cattdeck is an independent app by Morcatt Labs. It is not made, endorsed or supported by Synology Inc. Synology and DSM are trademarks of Synology Inc.</p>
-</section>
-
-<section class="wrap contact" id="contact" aria-labelledby="contact-title">
-<h2 id="contact-title">Questions about Cattdeck?</h2>
-<p>Ask anything, report a bug or tell us what your NAS needs next. You'll get a straight answer.</p>
-<a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a>
-</section>
+<g data-p="head">
+<g data-p="earl"><path d="M318 312C298 262 292 200 316 180C352 188 400 214 428 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M332 276C320 244 318 220 326 208C350 216 372 230 388 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<g data-p="earr"><path d="M614 312C634 262 640 200 616 180C580 188 532 214 504 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M600 276C612 244 614 220 606 208C582 216 560 230 544 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330C628 408 578 456 466 456S304 408 314 330Z" fill="url(#pfur)"/>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330" fill="none" stroke="#8df0c1" stroke-opacity=".34" stroke-width="3"/>
+<g data-p="face">
+<g transform="translate(390 330)"><g clip-path="url(#pel)"><circle r="54" fill="url(#piris)"/><g data-p="pupl"><ellipse data-p="pl" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rimt" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(542 330)"><g clip-path="url(#per)"><circle r="54" fill="url(#piris)"/><g data-p="pupr"><ellipse data-p="pr" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rims" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M451 374h30q6 0 2 6l-12 12q-5 4-10 0l-12-12q-4-6 2-6z" fill="#dffbee"/>
+<path data-p="mouth" d="M466 390v8M466 398q-6 8 -18 8t-13.6 -6.4M466 398q6 8 18 8t13.6 -6.4" fill="none" stroke="#dffbee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse data-p="oh" cx="466" cy="414" rx="0" ry="0" fill="#05080a" stroke="#dffbee" stroke-width="5"/>
+<g data-p="whl"><path d="M352 384l-66-12M354 402l-62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+<g data-p="whr"><path d="M580 384l66-12M578 402l62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+</g></g>
+<g fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-width="3"><path d="M296 462c-8-46 74-46 70 0z"/><path d="M566 462c-4-46 78-46 70 0z"/></g>
+</svg>
+<h2>Found a bug or have a question? Write to us.</h2><a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a></div></section>
 </main>
-
-<footer>
-<div class="wrap">
-<p>© 2026 Morcatt Labs, Moldova. A <a href="https://morcatt.com/">Morcatt</a> company.</p>
-<nav aria-label="Footer">
-<ul>
-<li><a href="https://morcatt.com/cattdeck/privacy/">Cattdeck privacy</a></li>
-<li><a href="https://morcatt.com/cattdeck/support/">Support Cattdeck</a></li>
-<li><a href="https://github.com/morcatt-labs">GitHub</a></li>
-</ul>
-</nav>
-</div>
-</footer>
+<footer class="foot"><div class="wrap"><p>© 2026 Morcatt Labs. Based in Europe.</p><p><button class="stop" type="button" hidden>Pause motion</button><a href="https://morcatt.com/">Custom software: morcatt.com</a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>
 </body>
 </html>

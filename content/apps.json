@@ -1,0 +1,278 @@
+{
+  "apps": [
+    {
+      "id": "cattdeck",
+      "name": "Cattdeck",
+      "glow": "#3f8cff",
+      "category": "UtilitiesApplication",
+      "os": "Android 8+",
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "screen": "phone",
+      "kind": { "en": "Android app", "ro": "Aplicație Android", "ru": "Приложение для Android" },
+      "what": {
+        "en": "Your Synology NAS, managed from your phone.",
+        "ro": "NAS-ul tău Synology, administrat de pe telefon.",
+        "ru": "Ваш Synology NAS под управлением телефона."
+      },
+      "who": {
+        "en": "For anyone with a Synology NAS at home. The app talks to your NAS directly. You don't create an account with us, and we don't track you.",
+        "ro": "Pentru oricine are acasă un NAS Synology. Aplicația vorbește direct cu NAS-ul. Nu îți faci cont la noi și nu te urmărim.",
+        "ru": "Для всех, у кого дома стоит Synology NAS. Приложение общается с NAS напрямую. Регистрироваться у нас не нужно, и мы не следим за вами."
+      },
+      "state": {
+        "en": "Free. Out on Android, iPhone comes next.",
+        "ro": "Gratuit. Disponibil pe Android, urmează iPhone.",
+        "ru": "Бесплатно. Уже на Android, следующим будет iPhone."
+      },
+      "get": { "href": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck", "en": "Get it on Google Play", "ro": "Ia-o din Google Play", "ru": "Скачать в Google Play" },
+      "links": [
+        { "href": "https://morcatt.com/cattdeck/privacy/", "en": "Privacy policy", "ro": "Politica de confidențialitate", "ru": "Политика конфиденциальности" },
+        { "href": "https://morcatt.com/cattdeck/support/", "en": "Support Cattdeck", "ro": "Susține Cattdeck", "ru": "Поддержать Cattdeck" }
+      ],
+      "shots": [
+        { "file": "cattdeck-3", "translated": true, "en": "Docker containers, with the memory each one uses", "ro": "Containerele Docker, cu memoria folosită de fiecare", "ru": "Контейнеры Docker и память, которую занимает каждый" },
+        { "file": "cattdeck-2", "translated": true, "en": "Files on the NAS, with search and sorting", "ro": "Fișierele de pe NAS, cu căutare și sortare", "ru": "Файлы на NAS с поиском и сортировкой" },
+        { "file": "cattdeck-4", "translated": true, "en": "Control, with what needs your attention first", "ro": "Control, cu ce cere atenție pus primul", "ru": "Раздел управления: сначала то, что требует внимания" }
+      ],
+      "more": {
+        "title": { "en": "The things you'd open DSM for", "ro": "Lucrurile pentru care ai deschide DSM", "ru": "То, ради чего вы открываете DSM" },
+        "row": [
+          { "file": "cattdeck-6", "translated": true, "en": "Disk health, with temperature and SMART tests", "ro": "Sănătatea discurilor, cu temperatură și teste SMART", "ru": "Состояние дисков: температура и тесты SMART" }
+        ]
+      },
+      "does": [
+        { "en": ["Files", "Browse, search, open and send files. Upload photos and make sharing links."], "ro": ["Fișiere", "Răsfoiești, cauți, deschizi și trimiți fișiere. Încarci poze și faci linkuri de partajare."], "ru": ["Файлы", "Просмотр, поиск, открытие и отправка файлов. Загрузка фотографий и ссылки для общего доступа."] },
+        { "en": ["Docker and packages", "Start, stop and restart containers, read logs, pull newer images. Install and update DSM packages."], "ro": ["Docker și pachete", "Pornești, oprești și repornești containere, citești jurnale, aduci imagini mai noi. Instalezi și actualizezi pachete DSM."], "ru": ["Docker и пакеты", "Запуск, остановка и перезапуск контейнеров, журналы, обновление образов. Установка и обновление пакетов DSM."] },
+        { "en": ["Security check", "Shows how your NAS is exposed, who signs in and what needs updating. The check runs on your phone."], "ro": ["Verificare de securitate", "Arată cât de expus e NAS-ul, cine se conectează și ce trebuie actualizat. Verificarea rulează pe telefon."], "ru": ["Проверка безопасности", "Показывает, насколько NAS открыт извне, кто в него входит и что пора обновить. Проверка идёт на телефоне."] },
+        { "en": ["Alerts and widgets", "NAS status on your home screen, and alerts from DSM on your phone."], "ro": ["Alerte și widgeturi", "Starea NAS-ului pe ecranul principal și alertele din DSM pe telefon."], "ru": ["Уведомления и виджеты", "Состояние NAS на главном экране и уведомления DSM на телефоне."] },
+        { "en": ["It asks first", "Every action that changes the NAS asks you before it runs. Network, ports, SSH and firewall ask twice."], "ro": ["Întreabă întâi", "Orice acțiune care schimbă ceva pe NAS îți cere acordul. Rețeaua, porturile, SSH și firewallul întreabă de două ori."], "ru": ["Сначала спрашивает", "Любое действие, которое меняет что-то на NAS, требует подтверждения. Сеть, порты, SSH и брандмауэр спрашивают дважды."] }
+      ],
+      "steps": [
+        { "en": "Install Cattdeck from Google Play.", "ro": "Instalează Cattdeck din Google Play.", "ru": "Установите Cattdeck из Google Play." },
+        { "en": "Enter your NAS address and sign in with your DSM account.", "ro": "Scrie adresa NAS-ului și conectează-te cu contul tău din DSM.", "ru": "Введите адрес NAS и войдите с учётной записью DSM." },
+        { "en": "No NAS at hand? The app has a sample one, with made-up data, where you can press anything.", "ro": "Nu ai un NAS la îndemână? Aplicația are unul de probă, cu date inventate, unde poți apăsa orice.", "ru": "Нет NAS под рукой? В приложении есть пробный, с вымышленными данными: можно нажимать что угодно." }
+      ],
+      "facts": [
+        { "en": ["Needs", "Android 8 or newer, and a NAS with DSM 7 or newer"], "ro": ["Are nevoie de", "Android 8 sau mai nou și un NAS cu DSM 7 sau mai nou"], "ru": ["Требования", "Android 8 или новее и NAS с DSM 7 или новее"] },
+        { "en": ["Connects through", "Your home network, QuickConnect, a VPN such as Tailscale, or your own domain"], "ro": ["Se conectează prin", "Rețeaua de acasă, QuickConnect, un VPN precum Tailscale sau domeniul tău"], "ru": ["Подключение", "Домашняя сеть, QuickConnect, VPN (например, Tailscale) или собственный домен"] },
+        { "en": ["Alerts", "Go from your NAS through a small Morcatt Labs relay and Google's notification service. The relay keeps nothing."], "ro": ["Alerte", "Merg de la NAS printr-un releu mic al Morcatt Labs și prin serviciul de notificări Google. Releul nu păstrează nimic."], "ru": ["Уведомления", "Идут от NAS через небольшой ретранслятор Morcatt Labs и службу уведомлений Google. Ретранслятор ничего не хранит."] },
+        { "en": ["Languages", "English, German, Romanian, Russian"], "ro": ["Limbi", "Engleză, germană, română, rusă"], "ru": ["Языки", "Английский, немецкий, румынский, русский"] },
+        { "en": ["Price", "Free, no ads"], "ro": ["Preț", "Gratuit, fără reclame"], "ru": ["Цена", "Бесплатно, без рекламы"] }
+      ],
+      "legal": "synology"
+    },
+    {
+      "id": "cattport",
+      "name": "Cattport",
+      "glow": "#38a5e0",
+      "category": "UtilitiesApplication",
+      "os": "Synology DSM 7.0+",
+      "repo": "morcatt-labs/cattport",
+      "screen": "window",
+      "kind": { "en": "Synology package", "ro": "Pachet Synology", "ru": "Пакет для Synology" },
+      "what": {
+        "en": "Your Docker services and links, right in the DSM menu.",
+        "ro": "Serviciile Docker și linkurile tale, direct în meniul DSM.",
+        "ru": "Ваши сервисы Docker и ссылки прямо в меню DSM."
+      },
+      "who": {
+        "en": "For people who run Docker on a Synology NAS and are tired of remembering ports. It doesn't change Docker or your services.",
+        "ro": "Pentru cine ține Docker pe un NAS Synology și s-a săturat să țină minte porturi. Nu schimbă nimic în Docker sau în servicii.",
+        "ru": "Для тех, кто держит Docker на Synology NAS и устал запоминать порты. Ничего не меняет ни в Docker, ни в ваших сервисах."
+      },
+      "state": { "en": "Free, source on GitHub.", "ro": "Gratuit, cu codul pe GitHub.", "ru": "Бесплатно, исходный код на GitHub." },
+      "get": { "href": "#install", "en": "See how to install it", "ro": "Vezi cum se instalează", "ru": "Как установить" },
+      "links": [
+        { "href": "https://github.com/morcatt-labs/cattport/releases/latest", "en": "Download the package", "ro": "Descarcă pachetul", "ru": "Скачать пакет" },
+        { "href": "https://github.com/morcatt-labs/cattport", "en": "Source on GitHub", "ro": "Codul pe GitHub", "ru": "Код на GitHub" }
+      ],
+      "shots": [
+        { "file": "cattport-light", "w": 1400, "h": 808, "en": "Your services as tiles, with who can see each one", "ro": "Serviciile ca plăci, cu cine o vede pe fiecare", "ru": "Сервисы в виде плиток с указанием, кому они видны" },
+        { "file": "cattport-editor", "w": 1400, "h": 1050, "en": "Editing a tile: name, icon, addresses and who sees it", "ro": "Editarea unei plăci: nume, pictogramă, adrese și cine o vede", "ru": "Настройка плитки: имя, значок, адреса и кому она видна" },
+        { "file": "cattport-menu", "w": 1400, "h": 574, "en": "The DSM menu, with the tiles added by Cattport", "ro": "Meniul DSM, cu plăcile adăugate de Cattport", "ru": "Меню DSM с плитками, которые добавил Cattport" }
+      ],
+      "more": {
+        "title": { "en": "One place to open everything", "ro": "Un singur loc din care deschizi tot", "ru": "Одно место, откуда открывается всё" },
+        "pair": ["cattport-light", "cattport-dark"],
+        "w": 1400, "h": 808,
+        "caption": { "en": "The same screen, in the light and the dark theme.", "ro": "Același ecran, în tema luminoasă și în cea întunecată.", "ru": "Один и тот же экран в светлой и тёмной теме." }
+      },
+      "does": [
+        { "en": ["Adds services in a few clicks", "Pick a running container or type any link. Icons are found for you, or you use your own."], "ro": ["Adaugă servicii din câteva clicuri", "Alegi un container pornit sau scrii orice link. Pictogramele le găsește singur sau le pui pe ale tale."], "ru": ["Добавляет сервисы за пару кликов", "Выберите работающий контейнер или введите любую ссылку. Значки найдутся сами, или поставьте свои."] },
+        { "en": ["You choose who sees what", "Only admins, everyone, or just the users and groups you pick."], "ro": ["Tu alegi cine ce vede", "Doar administratorii, toată lumea sau numai utilizatorii și grupurile alese de tine."], "ru": ["Вы решаете, кто что видит", "Только администраторы, все или лишь выбранные пользователи и группы."] },
+        { "en": ["Shows what's online", "A green or red dot on each tile, checked while Cattport is open."], "ro": ["Arată ce e pornit", "Un punct verde sau roșu pe fiecare placă, verificat cât timp Cattport e deschis."], "ru": ["Показывает, что в сети", "Зелёная или красная точка на каждой плитке, проверка идёт, пока Cattport открыт."] },
+        { "en": ["Works at home and from outside", "Each tile can have a local address and a domain address."], "ro": ["Merge acasă și din afară", "Fiecare placă poate avea o adresă locală și una de domeniu."], "ru": ["Работает дома и снаружи", "У каждой плитки может быть локальный адрес и адрес домена."] },
+        { "en": ["Brings your links along", "Imports them from Homepage, Homarr, Dashy, Homer or your browser bookmarks."], "ro": ["Îți aduce linkurile", "Le importă din Homepage, Homarr, Dashy, Homer sau din marcajele browserului."], "ru": ["Переносит ваши ссылки", "Импорт из Homepage, Homarr, Dashy, Homer или закладок браузера."] }
+      ],
+      "steps": "package",
+      "facts": [
+        { "en": ["Needs", "DSM 7.0 or newer and an administrator account"], "ro": ["Are nevoie de", "DSM 7.0 sau mai nou și un cont de administrator"], "ru": ["Требования", "DSM 7.0 или новее и учётная запись администратора"] },
+        { "en": ["Languages", "Every language DSM offers, plus Romanian"], "ro": ["Limbi", "Toate limbile din DSM, plus româna"], "ru": ["Языки", "Все языки DSM и румынский"] },
+        { "en": ["Licence", "GNU GPL version 3"], "ro": ["Licență", "GNU GPL versiunea 3"], "ru": ["Лицензия", "GNU GPL версии 3"] },
+        { "en": ["Price", "Free"], "ro": ["Preț", "Gratuit"], "ru": ["Цена", "Бесплатно"] }
+      ],
+      "legal": "docker"
+    },
+    {
+      "id": "perestroika",
+      "name": "Perestroika",
+      "glow": "#e0483c",
+      "square": true,
+      "category": "DeveloperApplication",
+      "os": "Synology DSM 7.2+",
+      "repo": "morcatt-labs/perestroika",
+      "screen": "window",
+      "kind": { "en": "Synology package", "ro": "Pachet Synology", "ru": "Пакет для Synology" },
+      "what": {
+        "en": "A docker-compose.yml for every container, even the ones you made by hand.",
+        "ro": "Un docker-compose.yml pentru fiecare container, chiar și pentru cele făcute de mână.",
+        "ru": "Файл docker-compose.yml для каждого контейнера, даже созданного вручную."
+      },
+      "who": {
+        "en": "For the day you move to a new NAS, or when you no longer remember how a container was set up. It reads your containers and doesn't change them.",
+        "ro": "Pentru ziua în care te muți pe un NAS nou sau când nu mai știi cum ai configurat un container. Citește containerele și nu le schimbă.",
+        "ru": "На случай переезда на новый NAS или когда уже не помните, как настроен контейнер. Только читает контейнеры и не меняет их."
+      },
+      "state": { "en": "Free, source on GitHub.", "ro": "Gratuit, cu codul pe GitHub.", "ru": "Бесплатно, исходный код на GitHub." },
+      "get": { "href": "#install", "en": "See how to install it", "ro": "Vezi cum se instalează", "ru": "Как установить" },
+      "links": [
+        { "href": "https://github.com/morcatt-labs/perestroika/releases/latest", "en": "Download the package", "ro": "Descarcă pachetul", "ru": "Скачать пакет" },
+        { "href": "https://github.com/morcatt-labs/perestroika", "en": "Source on GitHub", "ro": "Codul pe GitHub", "ru": "Код на GitHub" }
+      ],
+      "shots": [
+        { "file": "perestroika-list", "w": 1400, "h": 887, "en": "The container list, with three chosen", "ro": "Lista de containere, cu trei alese", "ru": "Список контейнеров, три из них выбраны" },
+        { "file": "perestroika-file", "w": 1400, "h": 887, "en": "The file for one container, before you save it", "ro": "Fișierul unui container, înainte să îl salvezi", "ru": "Файл одного контейнера перед сохранением" },
+        { "file": "perestroika-dark", "w": 1400, "h": 887, "en": "The same containers as a grid, in the dark theme", "ro": "Aceleași containere în grilă, în tema întunecată", "ru": "Те же контейнеры сеткой в тёмной теме" }
+      ],
+      "more": {
+        "title": { "en": "From a running container to a file you keep", "ro": "De la un container pornit la un fișier care îți rămâne", "ru": "От работающего контейнера к файлу, который останется у вас" },
+        "pair": ["perestroika-light", "perestroika-dark"],
+        "w": 1400, "h": 887,
+        "caption": { "en": "The same screen, in the light and the dark theme.", "ro": "Același ecran, în tema luminoasă și în cea întunecată.", "ru": "Один и тот же экран в светлой и тёмной теме." }
+      },
+      "does": [
+        { "en": ["Short, readable files", "It writes the settings you chose and leaves out what comes from the image."], "ro": ["Fișiere scurte, ușor de citit", "Scrie setările alese de tine și lasă deoparte ce vine din imagine."], "ru": ["Короткие, понятные файлы", "Записывает выбранные вами настройки и пропускает то, что идёт из образа."] },
+        { "en": ["Hides passwords", "Passwords, tokens and keys go to a separate .env file, with empty values unless you ask for them."], "ro": ["Ascunde parolele", "Parolele, tokenurile și cheile merg într-un fișier .env separat, cu valori goale dacă nu le ceri tu."], "ru": ["Скрывает пароли", "Пароли, токены и ключи попадают в отдельный файл .env, значения пустые, если вы не попросите иначе."] },
+        { "en": ["One file or many", "A file for each container, or several containers in one, such as an app and its database."], "ro": ["Un fișier sau mai multe", "Câte un fișier pentru fiecare container sau mai multe într-unul, de pildă o aplicație și baza ei de date."], "ru": ["Один файл или несколько", "По файлу на контейнер или несколько контейнеров в одном, например приложение и его база данных."] },
+        { "en": ["Tells you what's left to do", "Notes at the top of the file say what to create first on the other NAS."], "ro": ["Îți spune ce mai ai de făcut", "Notele din capul fișierului spun ce trebuie creat întâi pe celălalt NAS."], "ru": ["Подсказывает, что ещё сделать", "Заметки в начале файла говорят, что сначала создать на другом NAS."] },
+        { "en": ["What it doesn't save", "The data in your folders and volumes, and the images. You move the data yourself."], "ro": ["Ce nu salvează", "Datele din foldere și volume și imaginile. Datele le muți tu."], "ru": ["Чего он не сохраняет", "Данные в папках и томах, а также образы. Данные вы переносите сами."] }
+      ],
+      "steps": "package",
+      "facts": [
+        { "en": ["Needs", "DSM 7.2 or newer with Container Manager, and an administrator account"], "ro": ["Are nevoie de", "DSM 7.2 sau mai nou cu Container Manager și un cont de administrator"], "ru": ["Требования", "DSM 7.2 или новее с Container Manager и учётная запись администратора"] },
+        { "en": ["Languages", "Every language DSM offers, plus Romanian"], "ro": ["Limbi", "Toate limbile din DSM, plus româna"], "ru": ["Языки", "Все языки DSM и румынский"] },
+        { "en": ["Licence", "GNU GPL version 3"], "ro": ["Licență", "GNU GPL versiunea 3"], "ru": ["Лицензия", "GNU GPL версии 3"] },
+        { "en": ["Price", "Free"], "ro": ["Preț", "Gratuit"], "ru": ["Цена", "Бесплатно"] }
+      ],
+      "legal": "docker"
+    },
+    {
+      "id": "cattseo",
+      "name": "CattSEO",
+      "glow": "#22b8a6",
+      "category": "BusinessApplication",
+      "os": "WordPress 6.9+",
+      "version": "1.0.8",
+      "date": "2026-12-23",
+      "screen": "window",
+      "kind": { "en": "WordPress plugin", "ro": "Plugin WordPress", "ru": "Плагин для WordPress" },
+      "what": {
+        "en": "Your WordPress site in several languages, translated on your own server.",
+        "ro": "Site-ul tău WordPress în mai multe limbi, tradus pe serverul tău.",
+        "ru": "Ваш сайт на WordPress на нескольких языках, перевод на вашем сервере."
+      },
+      "who": {
+        "en": "For sites with visitors in more than one language. The translations stay with you, and by default nothing extra loads for your visitors.",
+        "ro": "Pentru site-uri cu vizitatori în mai multe limbi. Traducerile rămân la tine, iar vizitatorilor nu li se încarcă nimic în plus, dacă nu alegi tu altfel.",
+        "ru": "Для сайтов с посетителями на разных языках. Переводы остаются у вас, и по умолчанию у посетителей не загружается ничего лишнего."
+      },
+      "state": { "en": "Free edition on WordPress.org, plus a paid Pro edition.", "ro": "Ediție gratuită pe WordPress.org și o ediție Pro, plătită.", "ru": "Бесплатная версия на WordPress.org и платная Pro." },
+      "get": { "href": "https://wordpress.org/plugins/cattseo/", "en": "Get it on WordPress.org", "ro": "Ia-l de pe WordPress.org", "ru": "Скачать на WordPress.org" },
+      "links": [
+        { "href": "https://morcatt.com/cattseo/", "en": "Pro features and prices", "ro": "Funcțiile Pro și prețuri", "ru": "Возможности Pro и цены" },
+        { "href": "https://morcatt.com/cattseo/docs/", "en": "Documentation", "ro": "Documentație", "ru": "Документация" }
+      ],
+      "shots": [
+        { "file": "cattseo-front-de", "w": 1400, "h": 777, "en": "A page served in German, at its own address", "ro": "O pagină afișată în germană, la adresa ei", "ru": "Страница на немецком по собственному адресу" },
+        { "file": "cattseo-translations", "w": 1400, "h": 777, "en": "Original and translation, side by side (Pro edition)", "ro": "Originalul și traducerea, alături (ediția Pro)", "ru": "Оригинал и перевод рядом (версия Pro)" },
+        { "file": "cattseo-languages", "w": 1400, "h": 777, "en": "The site's languages and their addresses (Pro edition)", "ro": "Limbile site-ului și adresele lor (ediția Pro)", "ru": "Языки сайта и их адреса (версия Pro)" }
+      ],
+      "more": {
+        "title": { "en": "Every language at its own address", "ro": "Fiecare limbă la adresa ei", "ru": "У каждого языка свой адрес" },
+        "row": [
+          { "file": "cattseo-tools", "w": 1400, "h": 777, "en": "Export and import of languages, settings and translations (Pro edition)", "ro": "Exportul și importul limbilor, setărilor și traducerilor (ediția Pro)", "ru": "Экспорт и импорт языков, настроек и переводов (версия Pro)" }
+        ]
+      },
+      "does": [
+        { "en": ["Real language addresses", "/page/ for the main language, /de/page/ for German. Links, menus and feeds follow the language."], "ro": ["Adrese adevărate pentru limbi", "/page/ pentru limba principală, /de/page/ pentru germană. Linkurile, meniurile și fluxurile urmează limba."], "ru": ["Настоящие адреса для языков", "/page/ для основного языка, /de/page/ для немецкого. Ссылки, меню и ленты следуют за языком."] },
+        { "en": ["Your own dictionary", "Scan the site, then translate each text next to the original. The translations stay in your database."], "ro": ["Dicționarul tău", "Scanezi site-ul, apoi traduci fiecare text lângă original. Traducerile rămân în baza ta de date."], "ru": ["Собственный словарь", "Просканируйте сайт и переведите каждый текст рядом с оригиналом. Переводы хранятся в вашей базе данных."] },
+        { "en": ["Search engines understand it", "hreflang, translated titles, descriptions and sitemaps. Works with Yoast SEO and Rank Math."], "ro": ["Motoarele de căutare îl înțeleg", "hreflang, titluri, descrieri și sitemap-uri traduse. Merge cu Yoast SEO și Rank Math."], "ru": ["Понятен поисковикам", "hreflang, переведённые заголовки, описания и карты сайта. Работает с Yoast SEO и Rank Math."] },
+        { "en": ["Light by default", "The page is translated on the server. Visitors get plain HTML, and page caches keep working."], "ro": ["Ușor din fire", "Pagina se traduce pe server. Vizitatorii primesc HTML simplu, iar cache-ul de pagini merge mai departe."], "ru": ["Лёгкий по умолчанию", "Страница переводится на сервере. Посетители получают обычный HTML, кеш страниц продолжает работать."] },
+        { "en": ["Pro adds more", "Translated addresses, SEO texts per language, WooCommerce, and automatic translation with your own DeepL or Google key."], "ro": ["Pro adaugă", "Adrese traduse, texte SEO pe limbi, WooCommerce și traducere automată cu cheia ta DeepL sau Google."], "ru": ["Что добавляет Pro", "Переведённые адреса, тексты SEO для каждого языка, WooCommerce и автоперевод с вашим ключом DeepL или Google."] }
+      ],
+      "steps": [
+        { "en": "In WordPress, open Plugins, Add New, and search for CattSEO.", "ro": "În WordPress, deschide Module, Adaugă nou și caută CattSEO.", "ru": "В WordPress откройте «Плагины», «Добавить» и найдите CattSEO." },
+        { "en": "In CattSEO, Languages, add a language.", "ro": "În CattSEO, la limbi, adaugă o limbă.", "ru": "В CattSEO, в разделе языков, добавьте язык." },
+        { "en": "Scan the whole site and translate the texts it finds.", "ro": "Scanează tot site-ul și tradu textele găsite.", "ru": "Просканируйте весь сайт и переведите найденные тексты." }
+      ],
+      "facts": [
+        { "en": ["Needs", "WordPress 6.9 or newer and PHP 7.4 or newer"], "ro": ["Are nevoie de", "WordPress 6.9 sau mai nou și PHP 7.4 sau mai nou"], "ru": ["Требования", "WordPress 6.9 или новее и PHP 7.4 или новее"] },
+        { "en": ["Not alongside", "WPML, Polylang, TranslatePress or Weglot. While one of them is active, CattSEO waits."], "ro": ["Nu merge împreună cu", "WPML, Polylang, TranslatePress sau Weglot. Cât timp unul e activ, CattSEO așteaptă."], "ru": ["Несовместим с", "WPML, Polylang, TranslatePress и Weglot. Пока один из них активен, CattSEO ждёт."] },
+        { "en": ["Admin screens", "English, Romanian, Russian"], "ro": ["Panoul de administrare", "Engleză, română, rusă"], "ru": ["Панель управления", "Английский, румынский, русский"] },
+        { "en": ["Price", "Free edition. Pro costs from $39 a year."], "ro": ["Preț", "Ediție gratuită. Pro costă de la 39 $ pe an."], "ru": ["Цена", "Есть бесплатная версия. Pro от 39 $ в год."] }
+      ],
+      "legal": "wordpress"
+    }
+  ],
+  "shared_steps": {
+    "package": [
+      { "en": "In DSM, open Package Center, Settings, Package Sources, and add this address:", "ro": "În DSM, deschide Package Center, Settings, Package Sources și adaugă adresa:", "ru": "В DSM откройте «Центр пакетов», «Настройки», «Источники пакетов» и добавьте адрес:", "code": "https://morcatt.com/packages/" },
+      { "en": "Open Community, find {name} and choose Install.", "ro": "Deschide Community, găsește {name} și alege Install.", "ru": "Откройте раздел «Сообщество», найдите {name} и нажмите «Установить»." },
+      { "en": "DSM warns that the package isn't from Synology. It does that for every package made by someone else.", "ro": "DSM te anunță că pachetul nu e de la Synology. Așa face cu orice pachet făcut de altcineva.", "ru": "DSM предупредит, что пакет не от Synology. Так происходит с любым сторонним пакетом." }
+    ]
+  },
+  "legal": {
+    "synology": {
+      "en": "Synology and DSM are trademarks of Synology Inc. Android and Google Play are trademarks of Google LLC. Cattdeck is an independent app.",
+      "ro": "Synology și DSM sunt mărci ale Synology Inc. Android și Google Play sunt mărci ale Google LLC. Cattdeck e o aplicație independentă.",
+      "ru": "Synology и DSM являются товарными знаками Synology Inc. Android и Google Play являются товарными знаками Google LLC. Cattdeck: независимое приложение."
+    },
+    "docker": {
+      "en": "Synology and DSM are trademarks of Synology Inc. Docker is a trademark of Docker, Inc. {name} is an independent project.",
+      "ro": "Synology și DSM sunt mărci ale Synology Inc. Docker este o marcă a Docker, Inc. {name} e un proiect independent.",
+      "ru": "Synology и DSM являются товарными знаками Synology Inc. Docker является товарным знаком Docker, Inc. {name}: независимый проект."
+    },
+    "wordpress": {
+      "en": "WordPress and WooCommerce are trademarks of their owners. CattSEO is an independent plugin.",
+      "ro": "WordPress și WooCommerce sunt mărci ale proprietarilor lor. CattSEO e un plugin independent.",
+      "ru": "WordPress и WooCommerce являются товарными знаками их владельцев. CattSEO: независимый плагин."
+    }
+  },
+  "ui": {
+    "title": { "en": "Morcatt Labs: apps for your phone, NAS and website", "ro": "Morcatt Labs: aplicații pentru telefon, NAS și site", "ru": "Morcatt Labs: приложения для телефона, NAS и сайта" },
+    "description": { "en": "Look what we made: apps for your phone, your Synology NAS and your WordPress site. See what each one does and where to get it.", "ro": "Uite ce am creat: aplicații pentru telefon, pentru NAS-ul Synology și pentru site-ul WordPress. Vezi ce face fiecare și de unde o iei.", "ru": "Смотрите, что мы сделали: приложения для телефона, Synology NAS и сайта на WordPress. Что умеет каждое и где его взять." },
+    "h1": { "en": "Look what we made.", "ro": "Uite ce am creat.", "ru": "Смотрите, что мы сделали." },
+    "lead": { "en": "Apps for your phone, your Synology NAS and your WordPress site.", "ro": "Aplicații pentru telefon, pentru NAS-ul Synology și pentru site-ul WordPress.", "ru": "Приложения для телефона, Synology NAS и сайта на WordPress." },
+    "drops": { "en": "Our apps", "ro": "Aplicațiile noastre", "ru": "Наши приложения" },
+    "shelf": { "en": "Take a closer look", "ro": "Privește-le de aproape", "ru": "Рассмотрите поближе" },
+    "prev": { "en": "Previous app", "ro": "Aplicația dinainte", "ru": "Предыдущее приложение" },
+    "next": { "en": "Next app", "ro": "Aplicația următoare", "ru": "Следующее приложение" },
+    "front": { "en": "Bring to the front", "ro": "Adu în față", "ru": "На передний план" },
+    "about": { "en": "More about {name}", "ro": "Mai multe despre {name}", "ru": "Подробнее о {name}" },
+    "version": { "en": "Version {v}, {d}.", "ro": "Versiunea {v}, {d}.", "ru": "Версия {v}, {d}." },
+    "install": { "en": "How to install it", "ro": "Cum se instalează", "ru": "Как установить" },
+    "facts": { "en": "Good to know", "ro": "Bine de știut", "ru": "Полезно знать" },
+    "all": { "en": "All apps", "ro": "Toate aplicațiile", "ru": "Все приложения" },
+    "others": { "en": "See the others too", "ro": "Vezi-le și pe celelalte", "ru": "Посмотрите и остальные" },
+    "ask": { "en": "Found a bug or have a question? Write to us.", "ro": "Dacă ai o întrebare sau ai găsit un bug, scrie-ne.", "ru": "Есть вопрос или нашли ошибку? Напишите нам." },
+    "foot": { "en": "Based in Europe.", "ro": "Lucrăm din Europa.", "ru": "Работаем из Европы." },
+    "still": { "en": "Pause motion", "ro": "Oprește mișcarea", "ru": "Остановить движение" },
+    "parent": { "en": "Custom software: morcatt.com", "ro": "Programe la comandă: morcatt.com", "ru": "Разработка на заказ: morcatt.com" },
+    "skip": { "en": "Skip to content", "ro": "Sari la conținut", "ru": "К содержанию" },
+    "langs": { "en": "Language", "ro": "Limba", "ru": "Язык" },
+    "lost": { "en": "This page isn't here.", "ro": "Pagina asta nu există.", "ru": "Такой страницы нет." },
+    "lost_text": { "en": "The address may be old or mistyped. The apps are all on the first page.", "ro": "Adresa poate fi veche sau scrisă greșit. Aplicațiile sunt toate pe prima pagină.", "ru": "Возможно, адрес устарел или введён с ошибкой. Все приложения есть на главной странице." },
+    "home": { "en": "Go to the apps", "ro": "Mergi la aplicații", "ru": "К приложениям" }
+  }
+}

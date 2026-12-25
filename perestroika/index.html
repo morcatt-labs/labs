@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perestroika: A docker-compose.yml for every container, even the ones you made by hand</title>
+<meta name="description" content="A docker-compose.yml for every container, even the ones you made by hand. Free, source on GitHub.">
+<link rel="canonical" href="https://labs.morcatt.com/perestroika/">
+<link rel="alternate" hreflang="en" href="https://labs.morcatt.com/perestroika/">
+<link rel="alternate" hreflang="ro" href="https://labs.morcatt.com/ro/perestroika/">
+<link rel="alternate" hreflang="ru" href="https://labs.morcatt.com/ru/perestroika/">
+<link rel="alternate" hreflang="x-default" href="https://labs.morcatt.com/perestroika/">
+<script>
+/* Language: a first visit goes to the visitor's own language, when the site has it. English is
+   the default. A language picked by hand is remembered and wins. */
+(function () {
+  var d = document.documentElement, have = ['ro', 'ru'], lost = d.hasAttribute('data-lost'), want = '', list, i, code;
+  d.classList.add('js');
+  if (lost) want = (location.pathname.match(/^\/([a-z]{2})\//) || [])[1] || '';
+  if (have.indexOf(want) < 0) {
+    want = '';
+    try { want = localStorage.getItem('lang') || ''; } catch (e) {}
+  }
+  if (!want) {
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && !want; i++) {
+      code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'mo') code = 'ro';
+      if (code === 'en' || have.indexOf(code) > -1) want = code;
+    }
+  }
+  if (have.indexOf(want) > -1) location.replace('/' + want + (lost ? '/404/' : location.pathname + location.search + location.hash));
+})();
+</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt Labs">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Perestroika: A docker-compose.yml for every container, even the ones you made by hand">
+<meta property="og:description" content="A docker-compose.yml for every container, even the ones you made by hand. Free, source on GitHub.">
+<meta property="og:url" content="https://labs.morcatt.com/perestroika/">
+<meta property="og:image" content="https://labs.morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Perestroika", "description": "A docker-compose.yml for every container, even the ones you made by hand.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Synology DSM 7.2+", "softwareVersion": "1.0.0", "url": "https://labs.morcatt.com/perestroika/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Morcatt Labs", "url": "https://labs.morcatt.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="28" height="23" viewBox="16 22 68 56" aria-hidden="true"><path fill="#eef0f3" d="M16 22h19l28 27H44z"/><path fill="#eef0f3" opacity=".56" d="M44 51h19L35 78H16z"/><path fill="#3fd08a" d="M57 67h27v11H57z"/></svg>Morcatt Labs</a><nav class="langs" aria-label="Language"><a href="/perestroika/" hreflang="en" lang="en" data-lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr">English</span></a><a href="/ro/perestroika/" hreflang="ro" lang="ro" data-lang="ro"><span aria-hidden="true">RO</span><span class="sr">Română</span></a><a href="/ru/perestroika/" hreflang="ru" lang="ru" data-lang="ru"><span aria-hidden="true">RU</span><span class="sr">Русский</span></a></nav></div></header>
+<main id="main" class="one" style="--glow:#e0483c">
+<section class="intro"><div class="wrap"><div class="panel solo"><div class="scene windows" data-front="Bring to the front"><div class="world"><div class="lean"><ul class="slabs"><li class="slab" data-slot="0"><span class="plate"></span><img src="/img/shots/perestroika-list-800.webp" srcset="/img/shots/perestroika-list-800.webp 800w, /img/shots/perestroika-list-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="887" alt="The container list, with three chosen" decoding="async"></li><li class="slab" data-slot="1"><span class="plate"></span><img src="/img/shots/perestroika-file-800.webp" srcset="/img/shots/perestroika-file-800.webp 800w, /img/shots/perestroika-file-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="887" alt="The file for one container, before you save it" decoding="async"></li><li class="slab" data-slot="2"><span class="plate"></span><img src="/img/shots/perestroika-dark-800.webp" srcset="/img/shots/perestroika-dark-800.webp 800w, /img/shots/perestroika-dark-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="887" alt="The same containers as a grid, in the dark theme" decoding="async"></li></ul><div class="tile square" aria-hidden="true"><i></i><i></i><i></i><img src="/img/perestroika.webp" alt="" width="128" height="128"></div></div></div><p class="cap" aria-hidden="true">The container list, with three chosen</p></div><div class="txt"><p class="kind">Synology package</p><h1>Perestroika</h1><p class="what">A docker-compose.yml for every container, even the ones you made by hand.</p><p class="who">For the day you move to a new NAS, or when you no longer remember how a container was set up. It reads your containers and doesn&#x27;t change them.</p><p class="state">Version 1.0.0, December 14, 2026. Free, source on GitHub.</p><p class="go"><a class="btn" href="#install">See how to install it</a><a class="lnk" href="https://github.com/morcatt-labs/perestroika/releases/latest">Download the package</a><a class="lnk" href="https://github.com/morcatt-labs/perestroika">Source on GitHub</a></p></div></div></div></section>
+<section class="does"><div class="wrap"><h2>From a running container to a file you keep</h2><div class="split"><div class="pics"><figure class="pour" data-a="/img/shots/perestroika-light-1400.webp" data-b="/img/shots/perestroika-dark-1400.webp"><img src="/img/shots/perestroika-light-800.webp" srcset="/img/shots/perestroika-light-800.webp 800w, /img/shots/perestroika-light-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 760px" width="1400" height="887" alt="The same screen, in the light and the dark theme." loading="lazy" decoding="async"><figcaption>The same screen, in the light and the dark theme.</figcaption></figure></div><dl><div><dt>Short, readable files</dt><dd>It writes the settings you chose and leaves out what comes from the image.</dd></div><div><dt>Hides passwords</dt><dd>Passwords, tokens and keys go to a separate .env file, with empty values unless you ask for them.</dd></div><div><dt>One file or many</dt><dd>A file for each container, or several containers in one, such as an app and its database.</dd></div><div><dt>Tells you what&#x27;s left to do</dt><dd>Notes at the top of the file say what to create first on the other NAS.</dd></div><div><dt>What it doesn&#x27;t save</dt><dd>The data in your folders and volumes, and the images. You move the data yourself.</dd></div></dl></div></div></section>
+<section class="how"><div class="wrap"><div id="install"><h2>How to install it</h2><ol class="steps"><li><p>In DSM, open Package Center, Settings, Package Sources, and add this address: <code>https://morcatt.com/packages/</code></p></li><li><p>Open Community, find Perestroika and choose Install.</p></li><li><p>DSM warns that the package isn&#x27;t from Synology. It does that for every package made by someone else.</p></li></ol></div><div><h2>Good to know</h2><dl class="facts"><div><dt>Needs</dt><dd>DSM 7.2 or newer with Container Manager, and an administrator account</dd></div><div><dt>Languages</dt><dd>Every language DSM offers, plus Romanian</dd></div><div><dt>Licence</dt><dd>GNU GPL version 3</dd></div><div><dt>Price</dt><dd>Free</dd></div></dl></div><p class="legal">Synology and DSM are trademarks of Synology Inc. Docker is a trademark of Docker, Inc. Perestroika is an independent project.</p></div></section>
+<nav class="others" aria-labelledby="others"><div class="wrap"><h2 id="others">See the others too</h2><ul><li><a href="/cattdeck/"><img class="icon" src="/img/cattdeck.webp" alt="" width="56" height="56"><span><b>Cattdeck</b>Android app</span></a></li><li><a href="/cattport/"><img class="icon" src="/img/cattport.webp" alt="" width="56" height="56"><span><b>Cattport</b>Synology package</span></a></li><li><a href="/cattseo/"><img class="icon" src="/img/cattseo.webp" alt="" width="56" height="56"><span><b>CattSEO</b>WordPress plugin</span></a></li></ul></div></nav>
+<section class="end"><div class="wrap"><svg class="cat peek" viewBox="250 160 432 300" aria-hidden="true" focusable="false" data-cat>
+<defs>
+<linearGradient id="pfur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222a33"/><stop offset=".55" stop-color="#0c0f13"/></linearGradient>
+<radialGradient id="piris" cx=".5" cy=".62" r=".62"><stop stop-color="#b9ffdc"/><stop offset=".45" stop-color="#3fd08a"/><stop offset="1" stop-color="#0f6a43"/></radialGradient>
+<clipPath id="pel"><path data-p="lidl" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath><clipPath id="per"><path data-p="lidr" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath>
+</defs>
+
+<g data-p="head">
+<g data-p="earl"><path d="M318 312C298 262 292 200 316 180C352 188 400 214 428 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M332 276C320 244 318 220 326 208C350 216 372 230 388 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<g data-p="earr"><path d="M614 312C634 262 640 200 616 180C580 188 532 214 504 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M600 276C612 244 614 220 606 208C582 216 560 230 544 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330C628 408 578 456 466 456S304 408 314 330Z" fill="url(#pfur)"/>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330" fill="none" stroke="#8df0c1" stroke-opacity=".34" stroke-width="3"/>
+<g data-p="face">
+<g transform="translate(390 330)"><g clip-path="url(#pel)"><circle r="54" fill="url(#piris)"/><g data-p="pupl"><ellipse data-p="pl" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rimt" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(542 330)"><g clip-path="url(#per)"><circle r="54" fill="url(#piris)"/><g data-p="pupr"><ellipse data-p="pr" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rims" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M451 374h30q6 0 2 6l-12 12q-5 4-10 0l-12-12q-4-6 2-6z" fill="#dffbee"/>
+<path data-p="mouth" d="M466 390v8M466 398q-6 8 -18 8t-13.6 -6.4M466 398q6 8 18 8t13.6 -6.4" fill="none" stroke="#dffbee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse data-p="oh" cx="466" cy="414" rx="0" ry="0" fill="#05080a" stroke="#dffbee" stroke-width="5"/>
+<g data-p="whl"><path d="M352 384l-66-12M354 402l-62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+<g data-p="whr"><path d="M580 384l66-12M578 402l62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+</g></g>
+<g fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-width="3"><path d="M296 462c-8-46 74-46 70 0z"/><path d="M566 462c-4-46 78-46 70 0z"/></g>
+</svg>
+<h2>Found a bug or have a question? Write to us.</h2><a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>© 2026 Morcatt Labs. Based in Europe.</p><p><button class="stop" type="button" hidden>Pause motion</button><a href="https://morcatt.com/">Custom software: morcatt.com</a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>
+</body>
+</html>

@@ -3,127 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morcatt Labs: software for the hardware you own</title>
-<meta name="description" content="Morcatt Labs makes apps for people who run their own NAS, home servers and websites: Cattdeck, Cattport, Perestroika and CattSEO. Custom work in apps, websites, smart home, Synology and data extraction.">
+<title>Morcatt Labs: apps for your phone, NAS and website</title>
+<meta name="description" content="Look what we made: apps for your phone, your Synology NAS and your WordPress site. See what each one does and where to get it.">
 <link rel="canonical" href="https://labs.morcatt.com/">
+<link rel="alternate" hreflang="en" href="https://labs.morcatt.com/">
+<link rel="alternate" hreflang="ro" href="https://labs.morcatt.com/ro/">
+<link rel="alternate" hreflang="ru" href="https://labs.morcatt.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://labs.morcatt.com/">
+<script>
+/* Language: a first visit goes to the visitor's own language, when the site has it. English is
+   the default. A language picked by hand is remembered and wins. */
+(function () {
+  var d = document.documentElement, have = ['ro', 'ru'], lost = d.hasAttribute('data-lost'), want = '', list, i, code;
+  d.classList.add('js');
+  if (lost) want = (location.pathname.match(/^\/([a-z]{2})\//) || [])[1] || '';
+  if (have.indexOf(want) < 0) {
+    want = '';
+    try { want = localStorage.getItem('lang') || ''; } catch (e) {}
+  }
+  if (!want) {
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && !want; i++) {
+      code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'mo') code = 'ro';
+      if (code === 'en' || have.indexOf(code) > -1) want = code;
+    }
+  }
+  if (have.indexOf(want) > -1) location.replace('/' + want + (lost ? '/404/' : location.pathname + location.search + location.hash));
+})();
+</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#14161a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Morcatt Labs">
-<meta property="og:title" content="Morcatt Labs: software for the hardware you own">
-<meta property="og:description" content="Apps for people who run their own NAS, home servers and websites. Custom work in apps, websites, smart home, Synology and data extraction.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Morcatt Labs: apps for your phone, NAS and website">
+<meta property="og:description" content="Look what we made: apps for your phone, your Synology NAS and your WordPress site. See what each one does and where to get it.">
 <meta property="og:url" content="https://labs.morcatt.com/">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="site.css">
+<meta property="og:image" content="https://labs.morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top">
-<a class="brand" href="/"><img src="favicon.png" alt="" width="30" height="30">Morcatt Labs</a>
-<nav aria-label="Main">
-<ul>
-<li><a href="#products">Products</a></li>
-<li><a href="/services/">Services</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-</nav>
-</header>
-
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="28" height="23" viewBox="16 22 68 56" aria-hidden="true"><path fill="#eef0f3" d="M16 22h19l28 27H44z"/><path fill="#eef0f3" opacity=".56" d="M44 51h19L35 78H16z"/><path fill="#3fd08a" d="M57 67h27v11H57z"/></svg>Morcatt Labs</a><nav class="langs" aria-label="Language"><a href="/" hreflang="en" lang="en" data-lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr">English</span></a><a href="/ro/" hreflang="ro" lang="ro" data-lang="ro"><span aria-hidden="true">RO</span><span class="sr">Română</span></a><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru"><span aria-hidden="true">RU</span><span class="sr">Русский</span></a></nav></div></header>
+<canvas id="sea" aria-hidden="true"></canvas>
 <main id="main">
-<section class="wrap hero" aria-labelledby="hero-title">
-<h1 id="hero-title">Software for the hardware you own.</h1>
-<p>Morcatt Labs makes apps for people who run their own NAS, home servers and websites. We also build apps, smart home setups and data tools for clients. Made in Moldova.</p>
-<div class="actions">
-<a class="btn btn-primary" href="#products">See the products</a>
-<a class="btn btn-quiet" href="#contact">Start a project</a>
-</div>
-</section>
+<section class="hero"><div class="wrap"><div class="say"><h1>Look what we made.</h1><p>Apps for your phone, your Synology NAS and your WordPress site.</p></div></div>
+<div class="stage" style="--rows:2"><svg class="cat" viewBox="130 90 630 700" aria-hidden="true" focusable="false" data-cat>
+<defs>
+<linearGradient id="cfur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222a33"/><stop offset=".55" stop-color="#0c0f13"/></linearGradient>
+<radialGradient id="ciris" cx=".5" cy=".62" r=".62"><stop stop-color="#b9ffdc"/><stop offset=".45" stop-color="#3fd08a"/><stop offset="1" stop-color="#0f6a43"/></radialGradient>
+<clipPath id="cel"><path data-p="lidl" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath><clipPath id="cer"><path data-p="lidr" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath>
+</defs>
+<defs><radialGradient id="halo"><stop stop-color="#3fd08a" stop-opacity=".62"/><stop offset=".5" stop-color="#3fd08a" stop-opacity=".2"/><stop offset="1" stop-color="#3fd08a" stop-opacity="0"/></radialGradient>
+<linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6ff0b2"/><stop offset=".55" stop-color="#2fbf7b"/><stop offset="1" stop-color="#12633f"/></linearGradient>
+<clipPath id="in"><path d="M414 462h90v62l88 156q20 52-32 52H358q-52 0-32-52l88-156z"/></clipPath></defs>
+<ellipse cx="455" cy="470" rx="320" ry="330" fill="url(#halo)"/>
+<path data-p="tail" d="M330 640C170 650 140 470 246 438" fill="none" stroke="url(#cfur)" stroke-width="66" stroke-linecap="round"/>
+<g data-p="head">
+<g data-p="earl"><path d="M318 312C298 262 292 200 316 180C352 188 400 214 428 248Z" fill="url(#cfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M332 276C320 244 318 220 326 208C350 216 372 230 388 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<g data-p="earr"><path d="M614 312C634 262 640 200 616 180C580 188 532 214 504 248Z" fill="url(#cfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M600 276C612 244 614 220 606 208C582 216 560 230 544 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330C628 408 578 456 466 456S304 408 314 330Z" fill="url(#cfur)"/>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330" fill="none" stroke="#8df0c1" stroke-opacity=".34" stroke-width="3"/>
+<g data-p="face">
+<g transform="translate(390 330)"><g clip-path="url(#cel)"><circle r="54" fill="url(#ciris)"/><g data-p="pupl"><ellipse data-p="pl" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rimt" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(542 330)"><g clip-path="url(#cer)"><circle r="54" fill="url(#ciris)"/><g data-p="pupr"><ellipse data-p="pr" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rims" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M451 374h30q6 0 2 6l-12 12q-5 4-10 0l-12-12q-4-6 2-6z" fill="#dffbee"/>
+<path data-p="mouth" d="M466 390v8M466 398q-6 8 -18 8t-13.6 -6.4M466 398q6 8 18 8t13.6 -6.4" fill="none" stroke="#dffbee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse data-p="oh" cx="466" cy="414" rx="0" ry="0" fill="#05080a" stroke="#dffbee" stroke-width="5"/>
+<g data-p="whl"><path d="M352 384l-66-12M354 402l-62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+<g data-p="whr"><path d="M580 384l66-12M578 402l62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+</g></g>
+<path d="M398 452h122v66l94 164q34 78-46 78H350q-80 0-46-78l94-164z" fill="#0b1512" fill-opacity=".72"/>
+<g clip-path="url(#in)"><path data-p="fluid" d="M280 760L300 560L620 560L640 760Z" fill="url(#liq)"/><g data-p="bubbles" fill="#eafff5" fill-opacity=".85"><circle cx="420" cy="690" r="11"/><circle cx="482" cy="640" r="8"/><circle cx="452" cy="600" r="6"/><circle cx="510" cy="670" r="9"/></g></g>
+<path d="M396 632l42 34-42 34M462 700h56" fill="none" stroke="#f2fff8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M398 452h122v66l94 164q34 78-46 78H350q-80 0-46-78l94-164z" fill="none" stroke="#dffbee" stroke-width="9" stroke-linejoin="round"/>
+<path d="M424 540l-78 138" stroke="#fff" stroke-opacity=".6" stroke-width="9" stroke-linecap="round"/>
+<rect x="384" y="438" width="150" height="24" rx="12" fill="#dffbee"/>
+<g fill="url(#cfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-width="3"><path d="M352 470c-20-44 24-78 58-62 32 16 26 58-4 62-18 3-30-4-34 2-4 8-14 8-20-2z"/><path d="M566 470c20-44-24-78-58-62-32 16-26 58 4 62 18 3 30-4 34 2 4 8 14 8 20-2z"/></g>
+</svg>
+<ul class="drops" aria-label="Our apps"><li class="drop"><a href="#cattdeck"><i><img class="icon" src="/img/cattdeck.webp" alt="" width="64" height="64"></i><b>Cattdeck</b><span>Android app</span></a></li><li class="drop"><a href="#cattport"><i><img class="icon" src="/img/cattport.webp" alt="" width="64" height="64"></i><b>Cattport</b><span>Synology package</span></a></li><li class="drop"><a href="#perestroika"><i><img class="icon square" src="/img/perestroika.webp" alt="" width="64" height="64"></i><b>Perestroika</b><span>Synology package</span></a></li><li class="drop"><a href="#cattseo"><i><img class="icon" src="/img/cattseo.webp" alt="" width="64" height="64"></i><b>CattSEO</b><span>WordPress plugin</span></a></li></ul></div></section>
+<section class="shelf" id="apps"><div class="wrap"><h2>Take a closer look</h2>
+<div class="tabs" aria-label="Our apps" data-prev="Previous app" data-next="Next app"><a class="tab" id="tab-cattdeck" href="#cattdeck"><img class="icon" src="/img/cattdeck.webp" alt="" width="40" height="40">Cattdeck</a><a class="tab" id="tab-cattport" href="#cattport"><img class="icon" src="/img/cattport.webp" alt="" width="40" height="40">Cattport</a><a class="tab" id="tab-perestroika" href="#perestroika"><img class="icon square" src="/img/perestroika.webp" alt="" width="40" height="40">Perestroika</a><a class="tab" id="tab-cattseo" href="#cattseo"><img class="icon" src="/img/cattseo.webp" alt="" width="40" height="40">CattSEO</a></div>
+<div class="panels">
+<section class="panel" id="cattdeck" style="--glow:#3f8cff"><div class="scene phones" data-front="Bring to the front"><div class="world"><div class="lean"><ul class="slabs"><li class="slab" data-slot="0"><span class="plate"></span><img src="/img/shots/cattdeck-3-en-420.webp" srcset="/img/shots/cattdeck-3-en-420.webp 420w, /img/shots/cattdeck-3-en-720.webp 720w" sizes="(max-width: 860px) 46vw, 230px" width="720" height="1280" alt="Docker containers, with the memory each one uses" loading="lazy" decoding="async"></li><li class="slab" data-slot="1"><span class="plate"></span><img src="/img/shots/cattdeck-2-en-420.webp" srcset="/img/shots/cattdeck-2-en-420.webp 420w, /img/shots/cattdeck-2-en-720.webp 720w" sizes="(max-width: 860px) 46vw, 230px" width="720" height="1280" alt="Files on the NAS, with search and sorting" loading="lazy" decoding="async"></li><li class="slab" data-slot="2"><span class="plate"></span><img src="/img/shots/cattdeck-4-en-420.webp" srcset="/img/shots/cattdeck-4-en-420.webp 420w, /img/shots/cattdeck-4-en-720.webp 720w" sizes="(max-width: 860px) 46vw, 230px" width="720" height="1280" alt="Control, with what needs your attention first" loading="lazy" decoding="async"></li></ul><div class="tile" aria-hidden="true"><i></i><i></i><i></i><img src="/img/cattdeck.webp" alt="" width="128" height="128"></div></div></div><p class="cap" aria-hidden="true">Docker containers, with the memory each one uses</p></div><div class="txt"><p class="kind">Android app</p><h3>Cattdeck</h3><p class="what">Your Synology NAS, managed from your phone.</p><p class="who">For anyone with a Synology NAS at home. The app talks to your NAS directly. You don&#x27;t create an account with us, and we don&#x27;t track you.</p><p class="state">Version 1.0.0, December 25, 2026. Free. Out on Android, iPhone comes next.</p><p class="go"><a class="btn" href="https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck">Get it on Google Play</a><a class="lnk" href="/cattdeck/">More about Cattdeck</a></p></div></section>
+<section class="panel" id="cattport" style="--glow:#38a5e0"><div class="scene windows" data-front="Bring to the front"><div class="world"><div class="lean"><ul class="slabs"><li class="slab" data-slot="0"><span class="plate"></span><img src="/img/shots/cattport-light-800.webp" srcset="/img/shots/cattport-light-800.webp 800w, /img/shots/cattport-light-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="808" alt="Your services as tiles, with who can see each one" loading="lazy" decoding="async"></li><li class="slab" data-slot="1"><span class="plate"></span><img src="/img/shots/cattport-editor-800.webp" srcset="/img/shots/cattport-editor-800.webp 800w, /img/shots/cattport-editor-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="1050" alt="Editing a tile: name, icon, addresses and who sees it" loading="lazy" decoding="async"></li><li class="slab" data-slot="2"><span class="plate"></span><img src="/img/shots/cattport-menu-800.webp" srcset="/img/shots/cattport-menu-800.webp 800w, /img/shots/cattport-menu-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="574" alt="The DSM menu, with the tiles added by Cattport" loading="lazy" decoding="async"></li></ul><div class="tile" aria-hidden="true"><i></i><i></i><i></i><img src="/img/cattport.webp" alt="" width="128" height="128"></div></div></div><p class="cap" aria-hidden="true">Your services as tiles, with who can see each one</p></div><div class="txt"><p class="kind">Synology package</p><h3>Cattport</h3><p class="what">Your Docker services and links, right in the DSM menu.</p><p class="who">For people who run Docker on a Synology NAS and are tired of remembering ports. It doesn&#x27;t change Docker or your services.</p><p class="state">Version 1.0.0, December 11, 2026. Free, source on GitHub.</p><p class="go"><a class="btn" href="/cattport/#install">See how to install it</a><a class="lnk" href="/cattport/">More about Cattport</a></p></div></section>
+<section class="panel" id="perestroika" style="--glow:#e0483c"><div class="scene windows" data-front="Bring to the front"><div class="world"><div class="lean"><ul class="slabs"><li class="slab" data-slot="0"><span class="plate"></span><img src="/img/shots/perestroika-list-800.webp" srcset="/img/shots/perestroika-list-800.webp 800w, /img/shots/perestroika-list-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="887" alt="The container list, with three chosen" loading="lazy" decoding="async"></li><li class="slab" data-slot="1"><span class="plate"></span><img src="/img/shots/perestroika-file-800.webp" srcset="/img/shots/perestroika-file-800.webp 800w, /img/shots/perestroika-file-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="887" alt="The file for one container, before you save it" loading="lazy" decoding="async"></li><li class="slab" data-slot="2"><span class="plate"></span><img src="/img/shots/perestroika-dark-800.webp" srcset="/img/shots/perestroika-dark-800.webp 800w, /img/shots/perestroika-dark-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="887" alt="The same containers as a grid, in the dark theme" loading="lazy" decoding="async"></li></ul><div class="tile square" aria-hidden="true"><i></i><i></i><i></i><img src="/img/perestroika.webp" alt="" width="128" height="128"></div></div></div><p class="cap" aria-hidden="true">The container list, with three chosen</p></div><div class="txt"><p class="kind">Synology package</p><h3>Perestroika</h3><p class="what">A docker-compose.yml for every container, even the ones you made by hand.</p><p class="who">For the day you move to a new NAS, or when you no longer remember how a container was set up. It reads your containers and doesn&#x27;t change them.</p><p class="state">Version 1.0.0, December 14, 2026. Free, source on GitHub.</p><p class="go"><a class="btn" href="/perestroika/#install">See how to install it</a><a class="lnk" href="/perestroika/">More about Perestroika</a></p></div></section>
+<section class="panel" id="cattseo" style="--glow:#22b8a6"><div class="scene windows" data-front="Bring to the front"><div class="world"><div class="lean"><ul class="slabs"><li class="slab" data-slot="0"><span class="plate"></span><img src="/img/shots/cattseo-front-de-800.webp" srcset="/img/shots/cattseo-front-de-800.webp 800w, /img/shots/cattseo-front-de-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="777" alt="A page served in German, at its own address" loading="lazy" decoding="async"></li><li class="slab" data-slot="1"><span class="plate"></span><img src="/img/shots/cattseo-translations-800.webp" srcset="/img/shots/cattseo-translations-800.webp 800w, /img/shots/cattseo-translations-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="777" alt="Original and translation, side by side (Pro edition)" loading="lazy" decoding="async"></li><li class="slab" data-slot="2"><span class="plate"></span><img src="/img/shots/cattseo-languages-800.webp" srcset="/img/shots/cattseo-languages-800.webp 800w, /img/shots/cattseo-languages-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="777" alt="The site&#x27;s languages and their addresses (Pro edition)" loading="lazy" decoding="async"></li></ul><div class="tile" aria-hidden="true"><i></i><i></i><i></i><img src="/img/cattseo.webp" alt="" width="128" height="128"></div></div></div><p class="cap" aria-hidden="true">A page served in German, at its own address</p></div><div class="txt"><p class="kind">WordPress plugin</p><h3>CattSEO</h3><p class="what">Your WordPress site in several languages, translated on your own server.</p><p class="who">For sites with visitors in more than one language. The translations stay with you, and by default nothing extra loads for your visitors.</p><p class="state">Version 1.0.8, December 23, 2026. Free edition on WordPress.org, plus a paid Pro edition.</p><p class="go"><a class="btn" href="https://wordpress.org/plugins/cattseo/">Get it on WordPress.org</a><a class="lnk" href="/cattseo/">More about CattSEO</a></p></div></section>
+</div></div></section>
+<section class="end"><div class="wrap"><svg class="cat peek" viewBox="250 160 432 300" aria-hidden="true" focusable="false" data-cat>
+<defs>
+<linearGradient id="pfur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222a33"/><stop offset=".55" stop-color="#0c0f13"/></linearGradient>
+<radialGradient id="piris" cx=".5" cy=".62" r=".62"><stop stop-color="#b9ffdc"/><stop offset=".45" stop-color="#3fd08a"/><stop offset="1" stop-color="#0f6a43"/></radialGradient>
+<clipPath id="pel"><path data-p="lidl" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath><clipPath id="per"><path data-p="lidr" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath>
+</defs>
 
-<section class="wrap map" id="products" aria-labelledby="map-title">
-<h2 id="map-title">Products</h2>
-<!-- map:start -->
-<div class="hub">
-<div class="hub-node">
-<img src="/apple-touch-icon.png" alt="" width="52" height="52">
-<div><strong>Morcatt Labs</strong><span>Apps for your NAS and your website</span></div>
-</div>
-</div>
-<div class="branches">
-<div class="branch">
-<h3>For your Synology NAS</h3>
-<ul>
-<li class="node">
-<div class="node-head"><img class="app-icon" src="/img/cattdeck.png" alt="" width="48" height="48"><div><h4>Cattdeck</h4><span class="where">Android and iPhone app</span></div></div>
-<p>Manage your NAS from your phone: files, Docker, packages, storage, alerts and a security check. It talks to your NAS directly, with no account and no tracking.</p>
-<div class="links"><span class="status">Out now on Android, iPhone next</span><a href="https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck">Get it on Google Play</a><a href="/cattdeck/">About Cattdeck</a><a href="https://morcatt.com/cattdeck/privacy/">Privacy policy</a></div>
-</li>
-<li class="node">
-<div class="node-head"><img class="app-icon" src="/img/cattport.png" alt="" width="48" height="48"><div><h4>Cattport</h4><span class="where">DSM package · <span title="Released 2026-12-11">1.0.0</span></span></div></div>
-<p>Your Docker services and links as tiles in the DSM menu.</p>
-<div class="links"><a href="https://morcatt.com/packages/">Install from Package Center</a><a href="https://github.com/morcatt-labs/cattport">Source on GitHub</a></div>
-</li>
-<li class="node">
-<div class="node-head"><img class="app-icon stamp" src="/img/perestroika.png" alt="" width="48" height="48"><div><h4>Perestroika</h4><span class="where">DSM package · <span title="Released 2026-12-14">1.0.0</span></span></div></div>
-<p>A docker-compose.yml for every container, even the ones you made by hand. It only reads your containers and never changes them.</p>
-<div class="links"><a href="https://morcatt.com/packages/">Install from Package Center</a><a href="https://github.com/morcatt-labs/perestroika">Source on GitHub</a></div>
-</li>
-</ul>
-</div>
-<div class="branch">
-<h3>For your WordPress site</h3>
-<ul>
-<li class="node">
-<div class="node-head"><img class="app-icon" src="/img/cattseo.png" alt="" width="48" height="48"><div><h4>CattSEO</h4><span class="where">WordPress plugin</span></div></div>
-<p>Your site in several languages, translated on the server from your own dictionary, with language addresses, hreflang, translated SEO and WooCommerce. Nothing extra loads for your visitors.</p>
-<div class="links"><a href="https://morcatt.com/cattseo/">Features and pricing</a><a href="https://morcatt.com/cattseo/docs/">Documentation</a></div>
-</li>
-</ul>
-</div>
-</div>
-<!-- map:end -->
-</section>
-
-<section class="work" id="work" aria-labelledby="work-title">
-<div class="wrap">
-<h2 id="work-title">Custom work</h2>
-<p class="intro">The same skills that build our apps, for your project. Tell us what you need, and we'll say plainly what we can do and what we can't.</p>
-<dl class="services">
-<div><dt>iPhone and Android apps</dt><dd>Native apps in SwiftUI and Kotlin, from the first screen to the store listing.</dd></div>
-<div><dt>Websites and WordPress</dt><dd>Fast sites in several languages, multilingual SEO, and plugins made for your shop or business.</dd></div>
-<div><dt>Smart home and IoT</dt><dd>Home Assistant, cameras, sensors and small computers like Orange Pi, set up to work together and stay on your network.</dd></div>
-<div><dt>Synology and home servers</dt><dd>NAS setup, Docker, backups, remote access and a security check, so your data stays safe at home.</dd></div>
-<div><dt>Data extraction and ETL</dt><dd>Turning invoices and other documents into clean, structured data, including e-invoicing formats like ZUGFeRD and XML.</dd></div>
-<div><dt>Automation</dt><dd>Python tools that take repetitive work off your hands, from data pipelines to small internal apps.</dd></div>
-</dl>
-<a class="more" href="/services/">See all services and how we work</a>
-<div class="promise">
-<div><h3>Your data stays yours</h3><p>Our apps talk to your own hardware. No account with us, no ads, no analytics.</p></div>
-<div><h3>Plain and honest</h3><p>We say what an app does and where its limits are. No invented reviews or numbers.</p></div>
-<div><h3>Built to last</h3><p>Careful work that stays easy to update years later.</p></div>
-</div>
-</div>
-</section>
-
-<section class="wrap contact" id="contact" aria-labelledby="contact-title">
-<h2 id="contact-title">Have a project in mind?</h2>
-<p>Write what you need, your deadline and anything already in place. You'll get a straight answer.</p>
-<a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a>
-</section>
+<g data-p="head">
+<g data-p="earl"><path d="M318 312C298 262 292 200 316 180C352 188 400 214 428 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M332 276C320 244 318 220 326 208C350 216 372 230 388 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<g data-p="earr"><path d="M614 312C634 262 640 200 616 180C580 188 532 214 504 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M600 276C612 244 614 220 606 208C582 216 560 230 544 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330C628 408 578 456 466 456S304 408 314 330Z" fill="url(#pfur)"/>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330" fill="none" stroke="#8df0c1" stroke-opacity=".34" stroke-width="3"/>
+<g data-p="face">
+<g transform="translate(390 330)"><g clip-path="url(#pel)"><circle r="54" fill="url(#piris)"/><g data-p="pupl"><ellipse data-p="pl" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rimt" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(542 330)"><g clip-path="url(#per)"><circle r="54" fill="url(#piris)"/><g data-p="pupr"><ellipse data-p="pr" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rims" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M451 374h30q6 0 2 6l-12 12q-5 4-10 0l-12-12q-4-6 2-6z" fill="#dffbee"/>
+<path data-p="mouth" d="M466 390v8M466 398q-6 8 -18 8t-13.6 -6.4M466 398q6 8 18 8t13.6 -6.4" fill="none" stroke="#dffbee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse data-p="oh" cx="466" cy="414" rx="0" ry="0" fill="#05080a" stroke="#dffbee" stroke-width="5"/>
+<g data-p="whl"><path d="M352 384l-66-12M354 402l-62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+<g data-p="whr"><path d="M580 384l66-12M578 402l62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+</g></g>
+<g fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-width="3"><path d="M296 462c-8-46 74-46 70 0z"/><path d="M566 462c-4-46 78-46 70 0z"/></g>
+</svg>
+<h2>Found a bug or have a question? Write to us.</h2><a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a></div></section>
 </main>
-
-<footer>
-<div class="wrap">
-<p>© 2026 Morcatt Labs, Moldova. A <a href="https://morcatt.com/">Morcatt</a> company.</p>
-<nav aria-label="Footer">
-<ul>
-<li><a href="https://morcatt.com/cattdeck/privacy/">Cattdeck privacy</a></li>
-<li><a href="https://morcatt.com/cattdeck/support/">Support Cattdeck</a></li>
-<li><a href="https://github.com/morcatt-labs">GitHub</a></li>
-</ul>
-</nav>
-</div>
-</footer>
+<footer class="foot"><div class="wrap"><p>© 2026 Morcatt Labs. Based in Europe.</p><p><button class="stop" type="button" hidden>Pause motion</button><a href="https://morcatt.com/">Custom software: morcatt.com</a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>
 </body>
 </html>

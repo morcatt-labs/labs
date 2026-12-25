@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Draws the product map on the home page from content/projects.json.
+"""Writes every page of labs.morcatt.com from content/apps.json.
 
-For projects with a public GitHub repo it also shows the latest published
-release. Releases are kept in content/releases.json, so the page still builds
-when GitHub can't be reached (or with --offline).
+One page with all the apps, one page for each app, in every language, plus the
+404 page, the sitemap and the redirects from old addresses. To launch an app,
+add it to content/apps.json with its icon and screenshots and run this.
+
+For apps with a public GitHub repo it reads the latest release and keeps it in
+content/releases.json, so the site still builds when GitHub can't be reached
+(or with --offline).
 
 Run from anywhere: python3 -I .github/site/build.py [--offline]
 Standard library only.
@@ -16,15 +20,26 @@ import sys
 import urllib.error
 import urllib.request
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PROJECTS = os.path.join(ROOT, "content", "projects.json")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+DATA = os.path.join(ROOT, "content", "apps.json")
 RELEASES = os.path.join(ROOT, "content", "releases.json")
-PAGE = os.path.join(ROOT, "index.html")
-START, END = "<!-- map:start -->", "<!-- map:end -->"
+SITE = "https://labs.morcatt.com"
+MAIL = "contact@morcatt.com"
+LANGS = ("en", "ro", "ru")
+NAMES = {"en": "English", "ro": "Română", "ru": "Русский"}
+LOCALES = {"en": "en_US", "ro": "ro_RO", "ru": "ru_RU"}
+MONTHS = {
+    "en": "January February March April May June July August September October November December".split(),
+    "ro": "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie".split(),
+    "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(),
+}
 
 REPO_RE = re.compile(r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
 VERSION_RE = re.compile(r"^[0-9][0-9A-Za-z.+-]{0,31}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ID_RE = re.compile(r"^[a-z][a-z0-9-]*$")
+COLOR_RE = re.compile(r"^#[0-9a-f]{6}$")
 
 
 def fail(message):
@@ -35,43 +50,34 @@ def e(text):
     return html.escape(str(text), quote=True)
 
 
-def safe_href(href, where):
-    if href.startswith("/") and not href.startswith("//"):
-        return href
-    if href.startswith("https://"):
-        return href
-    fail(f"{where}: link must start with / or https:// ({href!r})")
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
 
 
-def load_projects():
-    with open(PROJECTS, encoding="utf-8") as f:
-        data = json.load(f)
-    areas = {a["id"] for a in data["areas"]}
+def load_data():
+    data = json.loads(read(DATA))
     seen = set()
-    for p in data["projects"]:
-        for key in ("id", "name", "area", "kind", "icon", "summary", "links"):
-            if not p.get(key):
-                fail(f"project {p.get('id', '?')}: missing {key}")
-        if p["id"] in seen:
-            fail(f"project {p['id']}: listed twice")
-        seen.add(p["id"])
-        if p["area"] not in areas:
-            fail(f"project {p['id']}: unknown area {p['area']!r}")
-        if not os.path.isfile(os.path.join(ROOT, p["icon"].lstrip("/"))):
-            fail(f"project {p['id']}: icon {p['icon']} not found")
-        if "repo" in p and not REPO_RE.match(p["repo"]):
-            fail(f"project {p['id']}: bad repo {p['repo']!r}")
-        for link in p["links"]:
-            safe_href(link["href"], f"project {p['id']}")
+    for app in data["apps"]:
+        name = app.get("id", "?")
+        if not ID_RE.match(name) or name in LANGS or name in seen:
+            fail(f"app {name}: bad or repeated id")
+        seen.add(name)
+        if not COLOR_RE.match(app["glow"]):
+            fail(f"app {name}: glow must be a color like #3f8cff")
+        if "repo" in app and not REPO_RE.match(app["repo"]):
+            fail(f"app {name}: bad repo")
+        if not os.path.isfile(os.path.join(ROOT, "img", name + ".webp")):
+            fail(f"app {name}: img/{name}.webp not found")
+        for link in [app["get"], *app["links"]]:
+            if link["href"] != "#install" and not link["href"].startswith("https://"):
+                fail(f"app {name}: links must start with https://")
+        for text in [app["kind"], app["what"], app["who"], app["state"], app["get"], *app["links"],
+                     *app["shots"], *app["does"], *app["facts"], app["more"]["title"]]:
+            for lang in LANGS:
+                if not text.get(lang):
+                    fail(f"app {name}: a text is missing in {lang}")
     return data
-
-
-def load_releases():
-    try:
-        with open(RELEASES, encoding="utf-8") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {}
 
 
 def latest_release(repo):
@@ -97,85 +103,250 @@ def latest_release(repo):
     return {"version": version, "date": date}
 
 
-def refresh_releases(projects, cached, offline):
-    releases = {}
-    for p in projects:
-        repo = p.get("repo")
+def releases(apps, offline):
+    try:
+        saved = json.loads(read(RELEASES))
+    except FileNotFoundError:
+        saved = {}
+    out = {}
+    for app in apps:
+        repo = app.get("repo")
         if not repo:
             continue
-        found = cached.get(repo)
+        found = saved.get(repo)
         if not offline:
             try:
-                found = latest_release(repo)
+                found = latest_release(repo) or found
             except (urllib.error.URLError, TimeoutError, ValueError) as err:
                 print(f"{repo}: kept the saved release ({err})", file=sys.stderr)
         if found:
-            releases[repo] = found
-    return releases
+            out[repo] = found
+            app["version"], app["date"] = found["version"], found["date"]
+        elif not app.get("version"):
+            fail(f"app {app['id']}: no version known")
+    write("content/releases.json", json.dumps(out, indent=2, sort_keys=True) + "\n")
 
 
-def render(data, releases):
-    hub = data["hub"]
-    out = [
-        START,
-        '<div class="hub">',
-        '<div class="hub-node">',
-        f'<img src="{e(hub["icon"])}" alt="" width="52" height="52">',
-        f'<div><strong>{e(hub["title"])}</strong><span>{e(hub["subtitle"])}</span></div>',
-        "</div>",
-        "</div>",
-        '<div class="branches">',
-    ]
-    for area in data["areas"]:
-        items = [p for p in data["projects"] if p["area"] == area["id"]]
-        if not items:
-            continue
-        out += ['<div class="branch">', f'<h3>{e(area["title"])}</h3>', "<ul>"]
-        for p in items:
-            node = "node testing" if p.get("stage") == "testing" else "node"
-            icon = "app-icon stamp" if p.get("icon_shape") == "stamp" else "app-icon"
-            where = e(p["kind"])
-            release = releases.get(p.get("repo", ""))
-            if release:
-                where += f' · <span title="Released {e(release["date"])}">{e(release["version"])}</span>'
-            links = "".join(
-                f'<a href="{e(safe_href(link["href"], p["id"]))}">{e(link["label"])}</a>' for link in p["links"]
-            )
-            if p.get("status"):
-                links = f'<span class="status">{e(p["status"])}</span>' + links
-            out += [
-                f'<li class="{node}">',
-                f'<div class="node-head"><img class="{icon}" src="{e(p["icon"])}" alt="" width="48" height="48">'
-                f'<div><h4>{e(p["name"])}</h4><span class="where">{where}</span></div></div>',
-                f'<p>{e(p["summary"])}</p>',
-                f'<div class="links">{links}</div>',
-                "</li>",
-            ]
-        out += ["</ul>", "</div>"]
-    out += ["</div>", END]
-    return "\n".join(out)
+def write(path, text):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    if os.path.isfile(full) and read(full) == text:
+        return
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(text)
+    print("wrote", path)
+
+
+def day(date, lang):
+    y, m, d = date.split("-")
+    month = MONTHS[lang][int(m) - 1]
+    return f"{month} {int(d)}, {y}" if lang == "en" else f"{int(d)} {month} {y}"
+
+
+def base(lang):
+    return "/" if lang == "en" else f"/{lang}/"
+
+
+LANG_JS = """<script>
+/* Language: a first visit goes to the visitor's own language, when the site has it. English is
+   the default. A language picked by hand is remembered and wins. */
+(function () {
+  var d = document.documentElement, have = ['ro', 'ru'], lost = d.hasAttribute('data-lost'), want = '', list, i, code;
+  d.classList.add('js');
+  if (lost) want = (location.pathname.match(/^\\/([a-z]{2})\\//) || [])[1] || '';
+  if (have.indexOf(want) < 0) {
+    want = '';
+    try { want = localStorage.getItem('lang') || ''; } catch (e) {}
+  }
+  if (!want) {
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && !want; i++) {
+      code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'mo') code = 'ro';
+      if (code === 'en' || have.indexOf(code) > -1) want = code;
+    }
+  }
+  if (have.indexOf(want) > -1) location.replace('/' + want + (lost ? '/404/' : location.pathname + location.search + location.hash));
+})();
+</script>
+"""
+JS_ON = "<script>document.documentElement.classList.add('js')</script>\n"
+
+MARK = ('<svg width="28" height="23" viewBox="16 22 68 56" aria-hidden="true"><path fill="#eef0f3" d="M16 22h19l28 27H44z"/>'
+        '<path fill="#eef0f3" opacity=".56" d="M44 51h19L35 78H16z"/><path fill="#3fd08a" d="M57 67h27v11H57z"/></svg>')
+
+FLASK_BACK = """<defs><radialGradient id="halo"><stop stop-color="#3fd08a" stop-opacity=".62"/><stop offset=".5" stop-color="#3fd08a" stop-opacity=".2"/><stop offset="1" stop-color="#3fd08a" stop-opacity="0"/></radialGradient>
+<linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6ff0b2"/><stop offset=".55" stop-color="#2fbf7b"/><stop offset="1" stop-color="#12633f"/></linearGradient>
+<clipPath id="in"><path d="M414 462h90v62l88 156q20 52-32 52H358q-52 0-32-52l88-156z"/></clipPath></defs>
+<ellipse cx="455" cy="470" rx="320" ry="330" fill="url(#halo)"/>
+<path data-p="tail" d="M330 640C170 650 140 470 246 438" fill="none" stroke="url(#cfur)" stroke-width="66" stroke-linecap="round"/>"""
+FLASK_FRONT = """<path d="M398 452h122v66l94 164q34 78-46 78H350q-80 0-46-78l94-164z" fill="#0b1512" fill-opacity=".72"/>
+<g clip-path="url(#in)"><path data-p="fluid" d="M280 760L300 560L620 560L640 760Z" fill="url(#liq)"/><g data-p="bubbles" fill="#eafff5" fill-opacity=".85"><circle cx="420" cy="690" r="11"/><circle cx="482" cy="640" r="8"/><circle cx="452" cy="600" r="6"/><circle cx="510" cy="670" r="9"/></g></g>
+<path d="M396 632l42 34-42 34M462 700h56" fill="none" stroke="#f2fff8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M398 452h122v66l94 164q34 78-46 78H350q-80 0-46-78l94-164z" fill="none" stroke="#dffbee" stroke-width="9" stroke-linejoin="round"/>
+<path d="M424 540l-78 138" stroke="#fff" stroke-opacity=".6" stroke-width="9" stroke-linecap="round"/>
+<rect x="384" y="438" width="150" height="24" rx="12" fill="#dffbee"/>
+<g fill="url(#cfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-width="3"><path d="M352 470c-20-44 24-78 58-62 32 16 26 58-4 62-18 3-30-4-34 2-4 8-14 8-20-2z"/><path d="M566 470c20-44-24-78-58-62-32 16-26 58 4 62 18 3 30-4 34 2 4 8 14 8 20-2z"/></g>"""
+PEEK_FRONT = '<g fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-width="3"><path d="M296 462c-8-46 74-46 70 0z"/><path d="M566 462c-4-46 78-46 70 0z"/></g>'
+CAT = read(os.path.join(HERE, "cat.svg"))
+
+
+def cat(peek=False):
+    parts = {"cls": " peek", "box": "250 160 432 300", "k": "p", "back": "", "front": PEEK_FRONT} if peek else \
+            {"cls": "", "box": "130 90 630 700", "k": "c", "back": FLASK_BACK, "front": FLASK_FRONT}
+    out = CAT
+    for key, value in parts.items():
+        out = out.replace("{" + key + "}", value)
+    return out
+
+
+class Page:
+    def __init__(self, data, lang):
+        self.data, self.lang, self.root = data, lang, base(lang)
+
+    def t(self, key, **values):
+        text = self.data["ui"][key][self.lang]
+        for k, v in values.items():
+            text = text.replace("{" + k + "}", str(v))
+        return e(text)
+
+    def head(self, title, desc, path, extra="", lost=False, index=True):
+        lang = self.lang
+        url = SITE + self.root + path
+        out = f'<!doctype html>\n<html lang="{lang}"{" data-lost" if lost else ""}>\n<head>\n<meta charset="utf-8">\n'
+        out += '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        out += f"<title>{title}</title>\n"
+        if index:
+            out += f'<meta name="description" content="{desc}">\n<link rel="canonical" href="{url}">\n'
+            for code in LANGS:
+                out += f'<link rel="alternate" hreflang="{code}" href="{SITE}{base(code)}{path}">\n'
+            out += f'<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">\n'
+        else:
+            out += '<meta name="robots" content="noindex">\n'
+        out += LANG_JS if lang == "en" else JS_ON
+        out += '<meta name="color-scheme" content="dark">\n<meta name="theme-color" content="#14161a">\n'
+        if index:
+            out += f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Morcatt Labs">\n<meta property="og:locale" content="{LOCALES[lang]}">\n'
+            out += f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{url}">\n'
+            out += f'<meta property="og:image" content="{SITE}/assets/og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
+        out += '<link rel="icon" href="/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
+        out += '<link rel="stylesheet" href="/assets/site.css">\n<script src="/assets/site.js" defer></script>\n' + extra
+        links = "".join(
+            f'<a href="{base(c)}{path}" hreflang="{c}" lang="{c}" data-lang="{c}"{" aria-current=" + chr(34) + "true" + chr(34) if c == lang else ""}>'
+            f'<span aria-hidden="true">{c.upper()}</span><span class="sr">{NAMES[c]}</span></a>' for c in LANGS)
+        out += f'</head>\n<body>\n<a class="skip" href="#main">{self.t("skip")}</a>\n'
+        out += f'<header class="top"><div class="wrap"><a class="mark" href="{self.root}">{MARK}Morcatt Labs</a><nav class="langs" aria-label="{self.t("langs")}">{links}</nav></div></header>\n'
+        return out
+
+    def foot(self):
+        return (f'<section class="end"><div class="wrap">{cat(peek=True)}<h2>{self.t("ask")}</h2><a class="mail" href="mailto:{MAIL}">{MAIL}</a></div></section>\n</main>\n'
+                f'<footer class="foot"><div class="wrap"><p>© {self.year} Morcatt Labs. {self.t("foot")}</p><p><button class="stop" type="button" hidden>{self.t("still")}</button><a href="https://morcatt.com/">{self.t("parent")}</a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>\n</body>\n</html>\n')
+
+    @property
+    def year(self):
+        return max(a["date"] for a in self.data["apps"])[:4]
+
+    def img(self, shot, sizes, lazy=True, alt=True):
+        phone = shot.get("translated")
+        stem = f'/img/shots/{shot["file"]}' + (f"-{self.lang}" if phone else "")
+        small, big = (420, 720) if phone else (800, 1400)
+        w, h = (720, 1280) if phone else (shot["w"], shot["h"])
+        for size in (small, big):
+            if not os.path.isfile(ROOT + f"{stem}-{size}.webp"):
+                fail(f"{stem}-{size}.webp not found")
+        return (f'<img src="{stem}-{small}.webp" srcset="{stem}-{small}.webp {small}w, {stem}-{big}.webp {big}w" sizes="{sizes}" width="{w}" height="{h}" '
+                f'alt="{e(shot[self.lang]) if alt else ""}"{" loading=" + chr(34) + "lazy" + chr(34) if lazy else ""} decoding="async">')
+
+    def icon(self, app, size):
+        return f'<img class="icon{" square" if app.get("square") else ""}" src="/img/{app["id"]}.webp" alt="" width="{size}" height="{size}">'
+
+    def scene(self, app, lazy=True):
+        phone = app["screen"] == "phone"
+        sizes = "(max-width: 860px) 46vw, 230px" if phone else "(max-width: 860px) 88vw, 620px"
+        slabs = "".join(
+            f'<li class="slab" data-slot="{i}"><span class="plate"></span>{self.img(s, sizes, lazy)}</li>'
+            for i, s in enumerate(app["shots"]))
+        return (f'<div class="scene {app["screen"]}s" data-front="{self.t("front")}"><div class="world"><div class="lean"><ul class="slabs">{slabs}</ul>'
+                f'<div class="tile{" square" if app.get("square") else ""}" aria-hidden="true"><i></i><i></i><i></i><img src="/img/{app["id"]}.webp" alt="" width="128" height="128"></div></div></div>'
+                f'<p class="cap" aria-hidden="true">{e(app["shots"][0][self.lang])}</p></div>')
+
+    def state(self, app):
+        return f'{self.t("version", v=app["version"], d=day(app["date"], self.lang))} {e(app["state"][self.lang])}'
+
+    def get(self, app, here=False):
+        href = app["get"]["href"]
+        if href.startswith("#") and not here:
+            href = f'{self.root}{app["id"]}/{href}'
+        return f'<a class="btn" href="{e(href)}">{e(app["get"][self.lang])}</a>'
+
+    def home(self):
+        apps = self.data["apps"]
+        rows = -(-len(apps) // 2)
+        out = self.head(self.t("title"), self.t("description"), "")
+        drops = "".join(f'<li class="drop"><a href="#{a["id"]}"><i>{self.icon(a, 64)}</i><b>{e(a["name"])}</b><span>{e(a["kind"][self.lang])}</span></a></li>' for a in apps)
+        out += (f'<canvas id="sea" aria-hidden="true"></canvas>\n<main id="main">\n<section class="hero"><div class="wrap"><div class="say"><h1>{self.t("h1")}</h1><p>{self.t("lead")}</p></div></div>\n'
+                f'<div class="stage" style="--rows:{rows}">{cat()}<ul class="drops" aria-label="{self.t("drops")}">{drops}</ul></div></section>\n')
+        tabs = "".join(f'<a class="tab" id="tab-{a["id"]}" href="#{a["id"]}">{self.icon(a, 40)}{e(a["name"])}</a>' for a in apps)
+        out += (f'<section class="shelf" id="apps"><div class="wrap"><h2>{self.t("shelf")}</h2>\n'
+                f'<div class="tabs" aria-label="{self.t("drops")}" data-prev="{self.t("prev")}" data-next="{self.t("next")}">{tabs}</div>\n<div class="panels">\n')
+        for a in apps:
+            out += (f'<section class="panel" id="{a["id"]}" style="--glow:{a["glow"]}">{self.scene(a)}<div class="txt"><p class="kind">{e(a["kind"][self.lang])}</p><h3>{e(a["name"])}</h3>'
+                    f'<p class="what">{e(a["what"][self.lang])}</p><p class="who">{e(a["who"][self.lang])}</p><p class="state">{self.state(a)}</p>'
+                    f'<p class="go">{self.get(a)}<a class="lnk" href="{self.root}{a["id"]}/">{self.t("about", name=a["name"])}</a></p></div></section>\n')
+        return out + "</div></div></section>\n" + self.foot()
+
+    def app(self, a):
+        lang, name = self.lang, a["name"]
+        ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "description": a["what"][lang],
+              "applicationCategory": a["category"], "operatingSystem": a["os"], "softwareVersion": a["version"], "url": f'{SITE}{self.root}{a["id"]}/',
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Morcatt Labs", "url": SITE + "/"}}
+        extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
+        out = self.head(f'{e(name)}: {e(a["what"][lang]).rstrip(".")}', f'{e(a["what"][lang])} {e(a["state"][lang])}', a["id"] + "/", extra)
+        links = "".join(f'<a class="lnk" href="{e(l["href"])}">{e(l[lang])}</a>' for l in a["links"])
+        out += (f'<main id="main" class="one" style="--glow:{a["glow"]}">\n<section class="intro"><div class="wrap"><div class="panel solo">{self.scene(a, lazy=False)}<div class="txt"><p class="kind">{e(a["kind"][lang])}</p><h1>{e(name)}</h1>'
+                f'<p class="what">{e(a["what"][lang])}</p><p class="who">{e(a["who"][lang])}</p><p class="state">{self.state(a)}</p><p class="go">{self.get(a, here=True)}{links}</p></div></div></div></section>\n')
+        more = a["more"]
+        does = "".join(f"<div><dt>{e(d[lang][0])}</dt><dd>{e(d[lang][1])}</dd></div>" for d in a["does"])
+        if "pair" in more:
+            one, two = more["pair"]
+            shot = {"file": one, "w": more["w"], "h": more["h"], lang: more["caption"][lang]}
+            pic = (f'<figure class="pour" data-a="/img/shots/{one}-1400.webp" data-b="/img/shots/{two}-1400.webp">{self.img(shot, "(max-width: 860px) 100vw, 760px")}'
+                   f'<figcaption>{e(more["caption"][lang])}</figcaption></figure>')
+        else:
+            pic = "".join(f'<figure class="shot{" tall" if s.get("translated") else ""}">{self.img(s, "(max-width: 860px) 100vw, 760px")}<figcaption>{e(s[lang])}</figcaption></figure>' for s in more["row"])
+        out += f'<section class="does"><div class="wrap"><h2>{e(more["title"][lang])}</h2><div class="split{" slim" if a["screen"] == "phone" else ""}"><div class="pics">{pic}</div><dl>{does}</dl></div></div></section>\n'
+        steps = a["steps"] if isinstance(a["steps"], list) else self.data["shared_steps"][a["steps"]]
+        items = "".join("<li><p>" + e(s[lang].replace("{name}", name)) + (f' <code>{e(s["code"])}</code>' if "code" in s else "") + "</p></li>" for s in steps)
+        facts = "".join(f"<div><dt>{e(f[lang][0])}</dt><dd>{e(f[lang][1])}</dd></div>" for f in a["facts"])
+        out += (f'<section class="how"><div class="wrap"><div id="install"><h2>{self.t("install")}</h2><ol class="steps">{items}</ol></div><div><h2>{self.t("facts")}</h2><dl class="facts">{facts}</dl></div>'
+                f'<p class="legal">{e(self.data["legal"][a["legal"]][lang].replace("{name}", name))}</p></div></section>\n')
+        others = "".join(f'<li><a href="{self.root}{o["id"]}/">{self.icon(o, 56)}<span><b>{e(o["name"])}</b>{e(o["kind"][lang])}</span></a></li>' for o in self.data["apps"] if o is not a)
+        if others:
+            out += f'<nav class="others" aria-labelledby="others"><div class="wrap"><h2 id="others">{self.t("others")}</h2><ul>{others}</ul></div></nav>\n'
+        return out + self.foot()
+
+    def lost(self):
+        out = self.head(f'{self.t("lost")} Morcatt Labs', "", "404/" if self.lang != "en" else "", lost=self.lang == "en", index=False)
+        out += f'<main id="main" class="lost"><section class="wrap"><h1>{self.t("lost")}</h1><p>{self.t("lost_text")}</p><p class="go"><a class="btn" href="{self.root}#apps">{self.t("home")}</a></p></section>\n'
+        return out + self.foot()
 
 
 def main():
-    offline = "--offline" in sys.argv[1:]
-    data = load_projects()
-    releases = refresh_releases(data["projects"], load_releases(), offline)
-
-    with open(PAGE, encoding="utf-8") as f:
-        page = f.read()
-    if page.count(START) != 1 or page.count(END) != 1:
-        fail(f"index.html needs exactly one {START} and one {END}")
-    head, rest = page.split(START)
-    _, tail = rest.split(END)
-    new_page = head + render(data, releases) + tail
-
-    if new_page != page:
-        with open(PAGE, "w", encoding="utf-8") as f:
-            f.write(new_page)
-        print("index.html: map updated")
-    with open(RELEASES, "w", encoding="utf-8") as f:
-        json.dump(releases, f, indent=2, sort_keys=True)
-        f.write("\n")
+    data = load_data()
+    releases(data["apps"], "--offline" in sys.argv[1:])
+    paths = [""] + [a["id"] + "/" for a in data["apps"]]
+    for lang in LANGS:
+        page, folder = Page(data, lang), "" if lang == "en" else lang + "/"
+        write(folder + "index.html", page.home())
+        for a in data["apps"]:
+            write(f'{folder}{a["id"]}/index.html', page.app(a))
+        write("404.html" if lang == "en" else folder + "404/index.html", page.lost())
+    write("services/index.html", '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Morcatt</title>\n<link rel="canonical" href="https://morcatt.com/">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=https://morcatt.com/">\n</head>\n<body><p><a href="https://morcatt.com/">morcatt.com</a></p></body>\n</html>\n')
+    urls = "".join(
+        f"<url><loc>{SITE}{base(lang)}{p}</loc>" + "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE}{base(c)}{p}"/>' for c in LANGS) + "</url>\n"
+        for p in paths for lang in LANGS)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
 
 if __name__ == "__main__":

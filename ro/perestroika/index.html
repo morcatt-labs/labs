@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perestroika: Un docker-compose.yml pentru fiecare container, chiar și pentru cele făcute de mână</title>
+<meta name="description" content="Un docker-compose.yml pentru fiecare container, chiar și pentru cele făcute de mână. Gratuit, cu codul pe GitHub.">
+<link rel="canonical" href="https://labs.morcatt.com/ro/perestroika/">
+<link rel="alternate" hreflang="en" href="https://labs.morcatt.com/perestroika/">
+<link rel="alternate" hreflang="ro" href="https://labs.morcatt.com/ro/perestroika/">
+<link rel="alternate" hreflang="ru" href="https://labs.morcatt.com/ru/perestroika/">
+<link rel="alternate" hreflang="x-default" href="https://labs.morcatt.com/perestroika/">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt Labs">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="Perestroika: Un docker-compose.yml pentru fiecare container, chiar și pentru cele făcute de mână">
+<meta property="og:description" content="Un docker-compose.yml pentru fiecare container, chiar și pentru cele făcute de mână. Gratuit, cu codul pe GitHub.">
+<meta property="og:url" content="https://labs.morcatt.com/ro/perestroika/">
+<meta property="og:image" content="https://labs.morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Perestroika", "description": "Un docker-compose.yml pentru fiecare container, chiar și pentru cele făcute de mână.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Synology DSM 7.2+", "softwareVersion": "1.0.0", "url": "https://labs.morcatt.com/ro/perestroika/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Morcatt Labs", "url": "https://labs.morcatt.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Sari la conținut</a>
+<header class="top"><div class="wrap"><a class="mark" href="/ro/"><svg width="28" height="23" viewBox="16 22 68 56" aria-hidden="true"><path fill="#eef0f3" d="M16 22h19l28 27H44z"/><path fill="#eef0f3" opacity=".56" d="M44 51h19L35 78H16z"/><path fill="#3fd08a" d="M57 67h27v11H57z"/></svg>Morcatt Labs</a><nav class="langs" aria-label="Limba"><a href="/perestroika/" hreflang="en" lang="en" data-lang="en"><span aria-hidden="true">EN</span><span class="sr">English</span></a><a href="/ro/perestroika/" hreflang="ro" lang="ro" data-lang="ro" aria-current="true"><span aria-hidden="true">RO</span><span class="sr">Română</span></a><a href="/ru/perestroika/" hreflang="ru" lang="ru" data-lang="ru"><span aria-hidden="true">RU</span><span class="sr">Русский</span></a></nav></div></header>
+<main id="main" class="one" style="--glow:#e0483c">
+<section class="intro"><div class="wrap"><div class="panel solo"><div class="scene windows" data-front="Adu în față"><div class="world"><div class="lean"><ul class="slabs"><li class="slab" data-slot="0"><span class="plate"></span><img src="/img/shots/perestroika-list-800.webp" srcset="/img/shots/perestroika-list-800.webp 800w, /img/shots/perestroika-list-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="887" alt="Lista de containere, cu trei alese" decoding="async"></li><li class="slab" data-slot="1"><span class="plate"></span><img src="/img/shots/perestroika-file-800.webp" srcset="/img/shots/perestroika-file-800.webp 800w, /img/shots/perestroika-file-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="887" alt="Fișierul unui container, înainte să îl salvezi" decoding="async"></li><li class="slab" data-slot="2"><span class="plate"></span><img src="/img/shots/perestroika-dark-800.webp" srcset="/img/shots/perestroika-dark-800.webp 800w, /img/shots/perestroika-dark-1400.webp 1400w" sizes="(max-width: 860px) 88vw, 620px" width="1400" height="887" alt="Aceleași containere în grilă, în tema întunecată" decoding="async"></li></ul><div class="tile square" aria-hidden="true"><i></i><i></i><i></i><img src="/img/perestroika.webp" alt="" width="128" height="128"></div></div></div><p class="cap" aria-hidden="true">Lista de containere, cu trei alese</p></div><div class="txt"><p class="kind">Pachet Synology</p><h1>Perestroika</h1><p class="what">Un docker-compose.yml pentru fiecare container, chiar și pentru cele făcute de mână.</p><p class="who">Pentru ziua în care te muți pe un NAS nou sau când nu mai știi cum ai configurat un container. Citește containerele și nu le schimbă.</p><p class="state">Versiunea 1.0.0, 14 decembrie 2026. Gratuit, cu codul pe GitHub.</p><p class="go"><a class="btn" href="#install">Vezi cum se instalează</a><a class="lnk" href="https://github.com/morcatt-labs/perestroika/releases/latest">Descarcă pachetul</a><a class="lnk" href="https://github.com/morcatt-labs/perestroika">Codul pe GitHub</a></p></div></div></div></section>
+<section class="does"><div class="wrap"><h2>De la un container pornit la un fișier care îți rămâne</h2><div class="split"><div class="pics"><figure class="pour" data-a="/img/shots/perestroika-light-1400.webp" data-b="/img/shots/perestroika-dark-1400.webp"><img src="/img/shots/perestroika-light-800.webp" srcset="/img/shots/perestroika-light-800.webp 800w, /img/shots/perestroika-light-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 760px" width="1400" height="887" alt="Același ecran, în tema luminoasă și în cea întunecată." loading="lazy" decoding="async"><figcaption>Același ecran, în tema luminoasă și în cea întunecată.</figcaption></figure></div><dl><div><dt>Fișiere scurte, ușor de citit</dt><dd>Scrie setările alese de tine și lasă deoparte ce vine din imagine.</dd></div><div><dt>Ascunde parolele</dt><dd>Parolele, tokenurile și cheile merg într-un fișier .env separat, cu valori goale dacă nu le ceri tu.</dd></div><div><dt>Un fișier sau mai multe</dt><dd>Câte un fișier pentru fiecare container sau mai multe într-unul, de pildă o aplicație și baza ei de date.</dd></div><div><dt>Îți spune ce mai ai de făcut</dt><dd>Notele din capul fișierului spun ce trebuie creat întâi pe celălalt NAS.</dd></div><div><dt>Ce nu salvează</dt><dd>Datele din foldere și volume și imaginile. Datele le muți tu.</dd></div></dl></div></div></section>
+<section class="how"><div class="wrap"><div id="install"><h2>Cum se instalează</h2><ol class="steps"><li><p>În DSM, deschide Package Center, Settings, Package Sources și adaugă adresa: <code>https://morcatt.com/packages/</code></p></li><li><p>Deschide Community, găsește Perestroika și alege Install.</p></li><li><p>DSM te anunță că pachetul nu e de la Synology. Așa face cu orice pachet făcut de altcineva.</p></li></ol></div><div><h2>Bine de știut</h2><dl class="facts"><div><dt>Are nevoie de</dt><dd>DSM 7.2 sau mai nou cu Container Manager și un cont de administrator</dd></div><div><dt>Limbi</dt><dd>Toate limbile din DSM, plus româna</dd></div><div><dt>Licență</dt><dd>GNU GPL versiunea 3</dd></div><div><dt>Preț</dt><dd>Gratuit</dd></div></dl></div><p class="legal">Synology și DSM sunt mărci ale Synology Inc. Docker este o marcă a Docker, Inc. Perestroika e un proiect independent.</p></div></section>
+<nav class="others" aria-labelledby="others"><div class="wrap"><h2 id="others">Vezi-le și pe celelalte</h2><ul><li><a href="/ro/cattdeck/"><img class="icon" src="/img/cattdeck.webp" alt="" width="56" height="56"><span><b>Cattdeck</b>Aplicație Android</span></a></li><li><a href="/ro/cattport/"><img class="icon" src="/img/cattport.webp" alt="" width="56" height="56"><span><b>Cattport</b>Pachet Synology</span></a></li><li><a href="/ro/cattseo/"><img class="icon" src="/img/cattseo.webp" alt="" width="56" height="56"><span><b>CattSEO</b>Plugin WordPress</span></a></li></ul></div></nav>
+<section class="end"><div class="wrap"><svg class="cat peek" viewBox="250 160 432 300" aria-hidden="true" focusable="false" data-cat>
+<defs>
+<linearGradient id="pfur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222a33"/><stop offset=".55" stop-color="#0c0f13"/></linearGradient>
+<radialGradient id="piris" cx=".5" cy=".62" r=".62"><stop stop-color="#b9ffdc"/><stop offset=".45" stop-color="#3fd08a"/><stop offset="1" stop-color="#0f6a43"/></radialGradient>
+<clipPath id="pel"><path data-p="lidl" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath><clipPath id="per"><path data-p="lidr" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath>
+</defs>
+
+<g data-p="head">
+<g data-p="earl"><path d="M318 312C298 262 292 200 316 180C352 188 400 214 428 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M332 276C320 244 318 220 326 208C350 216 372 230 388 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<g data-p="earr"><path d="M614 312C634 262 640 200 616 180C580 188 532 214 504 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M600 276C612 244 614 220 606 208C582 216 560 230 544 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330C628 408 578 456 466 456S304 408 314 330Z" fill="url(#pfur)"/>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330" fill="none" stroke="#8df0c1" stroke-opacity=".34" stroke-width="3"/>
+<g data-p="face">
+<g transform="translate(390 330)"><g clip-path="url(#pel)"><circle r="54" fill="url(#piris)"/><g data-p="pupl"><ellipse data-p="pl" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rimt" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(542 330)"><g clip-path="url(#per)"><circle r="54" fill="url(#piris)"/><g data-p="pupr"><ellipse data-p="pr" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rims" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M451 374h30q6 0 2 6l-12 12q-5 4-10 0l-12-12q-4-6 2-6z" fill="#dffbee"/>
+<path data-p="mouth" d="M466 390v8M466 398q-6 8 -18 8t-13.6 -6.4M466 398q6 8 18 8t13.6 -6.4" fill="none" stroke="#dffbee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse data-p="oh" cx="466" cy="414" rx="0" ry="0" fill="#05080a" stroke="#dffbee" stroke-width="5"/>
+<g data-p="whl"><path d="M352 384l-66-12M354 402l-62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+<g data-p="whr"><path d="M580 384l66-12M578 402l62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+</g></g>
+<g fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-width="3"><path d="M296 462c-8-46 74-46 70 0z"/><path d="M566 462c-4-46 78-46 70 0z"/></g>
+</svg>
+<h2>Dacă ai o întrebare sau ai găsit un bug, scrie-ne.</h2><a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>© 2026 Morcatt Labs. Lucrăm din Europa.</p><p><button class="stop" type="button" hidden>Oprește mișcarea</button><a href="https://morcatt.com/">Programe la comandă: morcatt.com</a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>
+</body>
+</html>

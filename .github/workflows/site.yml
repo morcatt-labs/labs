@@ -1,5 +1,5 @@
-# Redraws the product map on the home page from content/projects.json,
-# with the latest release of each public repo. Runs when the data or the
+# Writes the pages from content/apps.json, with the latest release of each
+# public repo. Runs when the data or the
 # script changes, once a day for new releases, and by hand.
 # When nothing changed, nothing is committed.
 name: Site
@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "content/projects.json"
+      - "content/apps.json"
       - ".github/site/**"
       - ".github/workflows/site.yml"
   schedule:
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Draw the map
+      - name: Write the pages
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 -I .github/site/build.py
@@ -39,14 +39,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add index.html content/releases.json
+          git add -A
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
           fi
           git config user.name "Morcatt Labs"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Update the product map"
+          git config user.email "contact@morcatt.com"
+          git commit -q -m "Update app versions"
           git pull -q --rebase
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || true
