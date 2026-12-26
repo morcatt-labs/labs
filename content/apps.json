@@ -1836,9 +1836,9 @@
   },
   "legal": {
     "synology": {
-      "en": "Synology and DSM are trademarks of Synology Inc. Android and Google Play are trademarks of Google LLC. Cattdeck is an independent app.",
-      "ro": "Synology și DSM sunt mărci ale Synology Inc. Android și Google Play sunt mărci ale Google LLC. Cattdeck e o aplicație independentă.",
-      "ru": "Synology и DSM являются товарными знаками Synology Inc. Android и Google Play являются товарными знаками Google LLC. Cattdeck: независимое приложение."
+      "en": "Synology and DSM are trademarks of Synology Inc. Android and Google Play are trademarks of Google LLC. Docker is a trademark of Docker, Inc. Cattdeck is an independent app.",
+      "ro": "Synology și DSM sunt mărci ale Synology Inc. Android și Google Play sunt mărci ale Google LLC. Docker e o marcă a Docker, Inc. Cattdeck e o aplicație independentă.",
+      "ru": "Synology и DSM являются товарными знаками Synology Inc. Android и Google Play являются товарными знаками Google LLC. Docker является товарным знаком Docker, Inc. Cattdeck: независимое приложение."
     },
     "docker": {
       "en": "Synology and DSM are trademarks of Synology Inc. Docker is a trademark of Docker, Inc. {name} is an independent project.",
