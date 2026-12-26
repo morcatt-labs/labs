@@ -1470,6 +1470,20 @@
         { "en": ["Licence", "GNU GPL version 3"], "ro": ["Licență", "GNU GPL versiunea 3"], "ru": ["Лицензия", "GNU GPL версии 3"] },
         { "en": ["Price", "Free"], "ro": ["Preț", "Gratuit"], "ru": ["Цена", "Бесплатно"] }
       ],
+      "seo": {
+        "en": [
+          "Cattport: Docker services in your Synology DSM menu",
+          "A free Synology package that puts your Docker services and links in the DSM menu, with icons, online status and access per user. Source on GitHub."
+        ],
+        "ro": [
+          "Cattport: serviciile Docker în meniul Synology DSM",
+          "Pachet Synology gratuit care pune serviciile Docker și linkurile tale în meniul DSM, cu pictograme, stare și acces pe utilizatori. Codul e pe GitHub."
+        ],
+        "ru": [
+          "Cattport: сервисы Docker в меню Synology DSM",
+          "Бесплатный пакет для Synology: сервисы Docker и ссылки прямо в меню DSM, со значками, состоянием и доступом по пользователям. Код на GitHub."
+        ]
+      },
       "legal": "docker"
     },
     {
@@ -1523,6 +1537,20 @@
         { "en": ["Licence", "GNU GPL version 3"], "ro": ["Licență", "GNU GPL versiunea 3"], "ru": ["Лицензия", "GNU GPL версии 3"] },
         { "en": ["Price", "Free"], "ro": ["Preț", "Gratuit"], "ru": ["Цена", "Бесплатно"] }
       ],
+      "seo": {
+        "en": [
+          "Perestroika: docker-compose from your Synology containers",
+          "Get a docker-compose.yml for every container on your Synology NAS, even the ones made by hand. Passwords go to a separate .env file. Free, on GitHub."
+        ],
+        "ro": [
+          "Perestroika: docker-compose din containerele Synology",
+          "Un docker-compose.yml pentru fiecare container de pe NAS-ul Synology, chiar și cele făcute de mână. Parolele merg în fișierul .env. Gratuit, pe GitHub."
+        ],
+        "ru": [
+          "Perestroika: docker-compose из контейнеров Synology",
+          "Файл docker-compose.yml для каждого контейнера на Synology NAS, даже созданного вручную. Пароли попадают в отдельный файл .env. Бесплатно, на GitHub."
+        ]
+      },
       "legal": "docker"
     },
     {
@@ -1822,6 +1850,20 @@
               "После оплаты вы получите на почту лицензионный ключ и ссылку на скачивание. Установите ZIP-архив и введите ключ. Обновления приходят в «Консоль», «Обновления»."
             ]
           }
+        ]
+      },
+      "seo": {
+        "en": [
+          "CattSEO: multilingual WordPress on your own server",
+          "WordPress plugin for a site in several languages, with real language addresses and hreflang. Translations stay on your server. Free edition and paid Pro."
+        ],
+        "ro": [
+          "CattSEO: site WordPress în mai multe limbi",
+          "Plugin WordPress pentru un site în mai multe limbi, cu adrese adevărate și hreflang. Traducerile rămân pe serverul tău. Ediție gratuită și Pro, plătită."
+        ],
+        "ru": [
+          "CattSEO: сайт на WordPress на нескольких языках",
+          "Плагин WordPress для сайта на нескольких языках, с отдельными адресами и hreflang. Переводы хранятся на вашем сервере. Бесплатная версия и платная Pro."
         ]
       },
       "legal": "wordpress"
