@@ -6,8 +6,8 @@
       "glow": "#3f8cff",
       "category": "UtilitiesApplication",
       "os": "Android 8+",
-      "version": "1.0.0",
-      "date": "2026-12-25",
+      "version": "1.0.1",
+      "date": "2026-12-26",
       "screen": "phone",
       "kind": { "en": "Android app", "ro": "Aplicație Android", "ru": "Приложение для Android" },
       "what": {
@@ -27,18 +27,19 @@
       },
       "get": { "href": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck", "en": "Get it on Google Play", "ro": "Ia-o din Google Play", "ru": "Скачать в Google Play" },
       "links": [
+        { "href": "https://github.com/morcatt-labs/cattdeck-releases/releases/latest", "en": "APK on GitHub", "ro": "APK pe GitHub", "ru": "APK на GitHub" },
         { "href": "/cattdeck/privacy/#{lang}", "en": "Privacy policy", "ro": "Politica de confidențialitate", "ru": "Политика конфиденциальности" },
         { "href": "/cattdeck/support/#{lang}", "en": "Support Cattdeck", "ro": "Susține Cattdeck", "ru": "Поддержать Cattdeck" }
       ],
       "shots": [
-        { "file": "cattdeck-home", "phone": true, "en": "The NAS at a glance: health, network, storage", "ro": "NAS-ul dintr-o privire: stare, rețea, spațiu", "ru": "NAS с первого взгляда: состояние, сеть, место" },
+        { "file": "cattdeck-home", "phone": true, "en": "The NAS at a glance: temperature, storage, network", "ro": "NAS-ul dintr-o privire: temperatură, spațiu, rețea", "ru": "NAS с первого взгляда: температура, место, сеть" },
         { "file": "cattdeck-files", "phone": true, "dark": true, "en": "Files on the NAS, with search and sorting", "ro": "Fișierele de pe NAS, cu căutare și sortare", "ru": "Файлы на NAS с поиском и сортировкой" },
         { "file": "cattdeck-docker", "phone": true, "dark": true, "en": "Docker containers, with the memory each one uses", "ro": "Containerele Docker, cu memoria folosită de fiecare", "ru": "Контейнеры Docker и память, которую занимает каждый" }
       ],
       "more": {
         "title": { "en": "The things you'd open DSM for", "ro": "Lucrurile pentru care ai deschide DSM", "ru": "То, ради чего вы открываете DSM" },
         "row": [
-          { "file": "cattdeck-drives", "phone": true, "en": "Storage and drives, with temperature and health", "ro": "Spațiul și discurile, cu temperatură și stare", "ru": "Место и диски: температура и состояние" }
+          { "file": "cattdeck-drives", "phone": true, "en": "Storage pools and volumes, with the state of each drive", "ro": "Grupurile de stocare și volumele, cu starea fiecărui disc", "ru": "Пулы хранения и тома с состоянием каждого диска" }
         ]
       },
       "does": [
@@ -367,7 +368,7 @@
         {
           "id": "synology-nas-monitoring",
           "shot": {
-            "file": "cattdeck-drives",
+            "file": "cattdeck-home",
             "phone": true
           },
           "en": {
@@ -377,7 +378,7 @@
             "desc": "See your Synology NAS temperature, drive health, processor, memory and storage on your Android phone, with a home screen widget and DSM alerts.",
             "h1": "Know how your Synology NAS is doing",
             "lead": "Temperature, drives, processor, memory and free space on one screen. If DSM has something to say, your phone tells you.",
-            "shot": "Storage, drive temperature and UPS on the Home screen",
+            "shot": "Temperature, UPS, storage and network on the Home screen",
             "sections": [
               {
                 "h": "What you see",
@@ -454,7 +455,7 @@
             "desc": "Vezi pe telefonul Android temperatura NAS-ului Synology, starea discurilor, procesorul, memoria și spațiul, cu widget și alerte din DSM.",
             "h1": "Știi mereu cum stă NAS-ul tău Synology",
             "lead": "Temperatura, discurile, procesorul, memoria și spațiul liber, pe un singur ecran. Iar când DSM are ceva de spus, afli pe telefon.",
-            "shot": "Spațiul, temperatura discurilor și UPS-ul pe ecranul Acasă",
+            "shot": "Temperatura, UPS-ul, spațiul și rețeaua pe ecranul Acasă",
             "sections": [
               {
                 "h": "Ce vezi",
@@ -531,7 +532,7 @@
             "desc": "Температура Synology NAS, состояние дисков, процессор, память и место на телефоне Android. Виджет на главном экране и уведомления DSM.",
             "h1": "Всегда видно, как дела у вашего Synology NAS",
             "lead": "Температура, диски, процессор, память и свободное место на одном экране. А если DSM есть что сообщить, вы узнаете об этом с телефона.",
-            "shot": "Место, температура дисков и ИБП на главном экране приложения",
+            "shot": "Температура, ИБП, место и сеть на главном экране приложения",
             "sections": [
               {
                 "h": "Что видно",
@@ -616,7 +617,7 @@
             "desc": "DS finder sets up a Synology NAS and shows its status. Cattdeck adds Docker, files, packages, a security check and an SSH terminal. A fair comparison.",
             "h1": "Looking for a DS finder alternative?",
             "lead": "DS finder is Synology's own app for setting up a NAS and checking on it. Cattdeck is for the work that comes after: Docker, files, packages, security and settings, in one place.",
-            "shot": "Control in Cattdeck: storage, backups, packages, logs and the terminal",
+            "shot": "Control in Cattdeck: what needs attention, pinned screens and file sharing",
             "sections": [
               {
                 "h": "The two apps side by side",
@@ -728,7 +729,7 @@
             "desc": "DS finder instalează un NAS Synology și îi arată starea. Cattdeck adaugă Docker, fișiere, pachete, verificare de securitate și terminal SSH.",
             "h1": "Cauți o alternativă la DS finder?",
             "lead": "DS finder e aplicația Synology cu care instalezi un NAS și vezi cum stă. Cattdeck e pentru ce urmează: Docker, fișiere, pachete, securitate și setări, într-un singur loc.",
-            "shot": "Control în Cattdeck: spațiu, copii de siguranță, pachete, jurnale și terminal",
+            "shot": "Control în Cattdeck: ce cere atenție, ecranele fixate și partajarea fișierelor",
             "sections": [
               {
                 "h": "Cele două aplicații, alături",
@@ -840,7 +841,7 @@
             "desc": "DS finder настраивает Synology NAS и показывает его состояние. Cattdeck добавляет Docker, файлы, пакеты, проверку безопасности и терминал SSH.",
             "h1": "Ищете альтернативу DS finder?",
             "lead": "DS finder: приложение самой Synology, чтобы настроить NAS и следить за ним. Cattdeck нужен для того, что идёт дальше: Docker, файлы, пакеты, безопасность и настройки в одном месте.",
-            "shot": "Управление в Cattdeck: хранилище, резервные копии, пакеты, журналы и терминал",
+            "shot": "Управление в Cattdeck: что требует внимания, закреплённые экраны и общий доступ",
             "sections": [
               {
                 "h": "Два приложения рядом",
@@ -959,7 +960,7 @@
             "desc": "See what your Synology NAS shows to the internet, which accounts are weak and who tries your password. The check runs on your Android phone. Free.",
             "h1": "Check how exposed your Synology NAS is",
             "lead": "An open port, an administrator without two-step sign-in, a forgotten sharing link. Cattdeck looks for them from your phone and tells you what to do about each one.",
-            "shot": "The security check in Cattdeck, with what it found and why it matters",
+            "shot": "The security check in Cattdeck: what it found and how serious each issue is",
             "sections": [
               {
                 "h": "What it looks at",
@@ -1042,7 +1043,7 @@
             "desc": "Vezi ce arată NAS-ul Synology spre internet, ce conturi sunt slabe și cine îți încearcă parola. Verificarea rulează pe telefonul Android. Gratuit.",
             "h1": "Verifică cât de expus e NAS-ul tău Synology",
             "lead": "Un port deschis, un administrator fără verificare în doi pași, un link de partajare uitat. Cattdeck le caută de pe telefon și îți spune ce să faci cu fiecare.",
-            "shot": "Verificarea de securitate din Cattdeck, cu ce a găsit și de ce contează",
+            "shot": "Verificarea de securitate din Cattdeck: ce a găsit și cât de grav e",
             "sections": [
               {
                 "h": "La ce se uită",
@@ -1125,7 +1126,7 @@
             "desc": "Узнайте, что Synology NAS показывает в интернет, какие учётные записи слабые и кто подбирает пароль. Проверка идёт на телефоне Android. Бесплатно.",
             "h1": "Проверьте, насколько открыт ваш Synology NAS",
             "lead": "Открытый порт, администратор без двухэтапной проверки, забытая ссылка общего доступа. Cattdeck ищет их с телефона и подсказывает, что делать с каждой находкой.",
-            "shot": "Проверка безопасности в Cattdeck: что найдено и почему это важно",
+            "shot": "Проверка безопасности в Cattdeck: что найдено и насколько это серьёзно",
             "sections": [
               {
                 "h": "Что она проверяет",
