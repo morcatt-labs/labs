@@ -222,6 +222,10 @@ PEEK_FRONT = '<g fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-w
 CAT = read(os.path.join(HERE, "cat.svg"))
 
 
+# The button that stops the motion: a glass ball with liquid, which freezes. Styled under .stop.
+BALL = '<span class="ball" aria-hidden="true"><svg viewBox="0 0 64 64"><g class="liq"><path class="w1" d="M-64 20q16 -7 32 0t32 0t32 0t32 0t32 0t32 0V110H-64Z"/><path class="w2" d="M-64 24q16 -7 32 0t32 0t32 0t32 0t32 0t32 0V110H-64Z"/><circle class="b1" cx="22" cy="58" r="2.6"/><circle class="b2" cx="42" cy="60" r="1.9"/></g><g class="ice"><path fill="#b9ecd2" d="M0 22L13 17L27 24L41 16L64 23V64H0Z"/><path fill="#e2f9ee" d="M13 17L27 24L18 40L0 34V22Z"/><path fill="#8fdcb8" d="M41 16L64 23V44L46 38Z"/><path fill="#d2f4e3" d="M27 24L41 16L46 38L32 50L18 40Z"/><path fill="#7fcfa9" d="M18 40L32 50L28 64H0V34Z"/><path fill="#a5e4c6" d="M32 50L46 38L64 44V64H28Z"/></g><path class="stopsign" d="M26 27v14M38 27v14"/><path class="gosign" d="M27 26L41 34L27 42Z"/><path class="shine" d="M12 24A24 24 0 0 1 26 10"/></svg></span>'
+
+
 def cat(peek=False):
     parts = {"cls": " peek", "box": "250 160 432 300", "k": "p", "back": "", "front": PEEK_FRONT} if peek else \
             {"cls": "", "box": "130 90 630 700", "k": "c", "back": FLASK_BACK, "front": FLASK_FRONT}
@@ -274,7 +278,7 @@ class Page:
 
     def foot(self):
         return (f'<section class="end"><div class="wrap">{cat(peek=True)}<h2>{self.t("ask")}</h2><a class="mail" href="mailto:{MAIL}">{MAIL}</a></div></section>\n</main>\n'
-                f'<footer class="foot"><div class="wrap"><p>© {self.year} Morcatt Labs. {self.t("foot")}</p><p><button class="stop" type="button" hidden>{self.t("still")}</button><a href="https://morcatt.com/">{self.t("parent")}</a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>\n</body>\n</html>\n')
+                f'<footer class="foot"><div class="wrap"><p>© {self.year} Morcatt Labs</p><p><button class="stop" type="button" hidden>{BALL}<span class="says"><span class="flows">{self.t("still")}</span><span class="frozen">{self.t("resume")}</span></span></button><a href="https://morcatt.com/">{self.t("parent")}</a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>\n</body>\n</html>\n')
 
     @property
     def year(self):
@@ -387,7 +391,7 @@ class Page:
         path = f'{app["id"]}/{slug}/'
         out = self.head(e(title), e(desc), path, script, only="all")
         out += f'<main id="main" class="letter {slug}">\n<div class="wrap">\n{self.back(app)}<div class="multi">\n<!-- text -->\n{kept(path)}\n<!-- /text -->\n</div>\n</div>\n' + self.foot()
-        for key in ("skip", "ask", "foot", "still", "parent"):
+        for key in ("skip", "ask", "still", "resume", "parent"):
             words = "".join(f'<span lang="{c}">{e(self.data["ui"][key][c])}</span>' for c in LANGS)
             out = out.replace(self.t(key), f'<span class="multi">{words}</span>')
         write(path + "index.html", out)

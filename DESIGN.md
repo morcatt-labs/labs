@@ -79,7 +79,7 @@ Rules for all of them:
 
 - The normal cursor stays.
 - The page is complete without them. Without JavaScript all the apps are shown one under the other. Without WebGL the drops are drawn with CSS.
-- With "reduce motion" nothing moves by itself and apps change at once. The footer has a "Pause motion" button for everyone else, and the choice is remembered.
+- With "reduce motion" nothing moves by itself and apps change at once. The footer has a "Pause motion" button for everyone else, and the choice is remembered. It is a glass ball with liquid: pressed, the liquid turns to ice, the page stops and the cat falls asleep; pressed again, it thaws and the cat wakes up.
 - The tilt and the turn are on separate elements (`.lean` and `.world`). Put together, the tilt restarts the turn at every frame.
 - `.world`, `.lean` and `.slabs` don't take the pointer. If they did, the screens behind them couldn't be pressed.
 

@@ -158,8 +158,9 @@ const cats = $$('[data-cat]').map(svg => {
     if (mouse.on && idle > 16) mood = 'asleep'; else if (mouse.on && idle > 8) mood = 'sleepy';
     else if (t < shock) mood = 'surprised'; else if (mouse.on && inside(h)) mood = 'happy';
     else if (mouse.over) mood = 'curious';
+    if (paused) { mood = 'asleep'; look.x = look.y = look.near = 0; }      /* the page is frozen: the cat sleeps, and wakes up when it thaws */
     svg.dataset.mood = mood;
-    const to = MOODS[mood], k = mood === 'surprised' ? .3 : mood === 'sleepy' || mood === 'asleep' ? .04 : .13;
+    const to = MOODS[mood], k = paused ? 1 : mood === 'surprised' ? .3 : mood === 'sleepy' || mood === 'asleep' ? .04 : .13;
     for (const key in to) s[key] += (to[key] - s[key]) * k;
     if (t > nextBlink) { blink = t; nextBlink = t + 2.4 + Math.random() * 3.6; }
     const b = t - blink, shut = b < .2 && mood !== 'happy' && mood !== 'asleep' ? Math.sin(b / .2 * Math.PI) : 0;
@@ -336,9 +337,11 @@ const run = () => { if (calm.matches) paint(); else if (!running) { running = tr
 wish.addEventListener('change', run);
 const stop = $('.stop');
 if (stop) {
-  const show = () => { stop.setAttribute('aria-pressed', paused); root.classList.toggle('calm', paused); };
+  const show = () => { root.classList.toggle('calm', paused); };
   stop.hidden = wish.matches; show();
   stop.addEventListener('click', () => { paused = !paused; try { localStorage.setItem('still', paused ? '1' : '0'); } catch (e) {} show(); run(); });
+  stop.addEventListener('pointermove', e => { const r = stop.getBoundingClientRect(); stop.style.setProperty('--lean', ((e.clientX - r.left) / r.width - .5) * -44 + 'deg'); });
+  stop.addEventListener('pointerleave', () => stop.style.setProperty('--lean', '0deg'));
 }
  document.addEventListener('visibilitychange', run);
 addEventListener('scroll', () => { if (calm.matches) paint(); }, { passive: true });
