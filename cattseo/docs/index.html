@@ -73,7 +73,7 @@
 
 <h2 id="editions">Lite and Pro</h2>
 <p>CattSEO comes in two editions made from the same code. <b>CattSEO Lite</b> is free, with nothing locked or time-limited; you install it from the <a href="https://wordpress.org/plugins/cattseo/">WordPress.org plugin directory</a>. <b>CattSEO Pro</b> adds the sections marked <span class="pro">Pro</span> in this guide.</p>
-<div class="tbl" tabindex="0" role="region" aria-label="Table"><table>
+<div class="tbl" tabindex="0" role="region" aria-label="Table: Lite and Pro"><table>
 	<tr><th scope="col">Lite (free)</th><th scope="col">Pro adds</th></tr>
 	<tr><td>Any number of languages at <code>/de/</code>-style addresses, hreflang and x-default, translated canonical, meta, Open Graph and structured data, translated sitemaps, the translation editor and site scan, the language switcher, export / import, Yandex Clean-param.</td><td>Translated addresses with 301 redirects, title / description / share image per language, the Overview checks, WooCommerce cart, checkout, payments and e-mails, automatic translation, import from TranslatePress, support by e-mail.</td></tr>
 </table></div>
@@ -104,7 +104,7 @@
 
 <h2 id="languages">1. Languages</h2>
 <p><b>CattSEO → Languages.</b> The main language is the one your content is written in; it has no prefix in the address. Add each extra language:</p>
-<div class="tbl" tabindex="0" role="region" aria-label="Table"><table>
+<div class="tbl" tabindex="0" role="region" aria-label="Table: Languages"><table>
 	<tr><th scope="col">Field</th><th scope="col">Example</th><th scope="col">What it is</th></tr>
 	<tr><td>URL code</td><td><code>ru</code></td><td>The prefix in the address: <code>/ru/</code>. Lowercase letters only.</td></tr>
 	<tr><td>WordPress locale</td><td><code>ru_RU</code></td><td>Used for <code>&lt;html lang&gt;</code>, <code>og:locale</code> and the theme / plugin translations.</td></tr>
@@ -130,7 +130,7 @@
 	<li>Open <b>View translated page</b> to see the result.</li>
 </ol>
 <h3>Statuses</h3>
-<div class="tbl" tabindex="0" role="region" aria-label="Table"><table>
+<div class="tbl" tabindex="0" role="region" aria-label="Table: Statuses"><table>
 	<tr><th scope="col">Status</th><th scope="col">Meaning</th></tr>
 	<tr><td>Not translated</td><td>The original is shown in the other language for now.</td></tr>
 	<tr><td>Translated</td><td>Written or checked by a person.</td></tr>
@@ -196,7 +196,7 @@
 <p>Every finding has a link to the place where it is fixed. Cards at the top show, per language, how much is translated and how many pages have no problems. You can also turn on a check every night at 03:30.</p>
 
 <h2 id="sitemaps">Sitemaps and hreflang</h2>
-<div class="tbl" tabindex="0" role="region" aria-label="Table"><table>
+<div class="tbl" tabindex="0" role="region" aria-label="Table: Sitemaps and hreflang"><table>
 	<tr><th scope="col">Sitemap</th><th scope="col">What CattSEO adds</th></tr>
 	<tr><td>WordPress core (<code>/wp-sitemap.xml</code>)</td><td>A sitemap per language, e.g. <code>/wp-sitemap-cattseo-ru-1.xml</code>, with every translated address.</td></tr>
 	<tr><td>Rank Math (<code>/sitemap_index.xml</code>)</td><td>Translated addresses in the same sitemaps, each with <code>xhtml:link</code> hreflang alternates.</td></tr>
@@ -268,7 +268,7 @@
 
 <h2 id="developers">For developers</h2>
 <h3>Filters</h3>
-<div class="tbl" tabindex="0" role="region" aria-label="Table"><table>
+<div class="tbl" tabindex="0" role="region" aria-label="Table: Filters"><table>
 	<tr><th scope="col">Filter</th><th scope="col">Use</th></tr>
 	<tr><td><code>cattseo_skip_url</code></td><td>Return <code>true</code> to leave an address untouched (no language prefix). Args: <code>$skip</code>, <code>$url</code>.</td></tr>
 	<tr><td><code>cattseo_alternates</code></td><td>Change the hreflang alternates of the current page (array of hreflang ⇒ URL).</td></tr>
@@ -289,7 +289,7 @@
 	<li>Switcher links have <code>data-cattseo-lang="ru"</code> and the classes <code>cattseo-lang cattseo-lang-ru</code>.</li>
 </ul>
 <h3>Turning the engine off</h3>
-<pre><code>// wp-config.php – keep the admin, stop translating and rewriting addresses.
+<pre tabindex="0" role="region" aria-label="Code example"><code>// wp-config.php – keep the admin, stop translating and rewriting addresses.
 define( 'CATTSEO_DISABLE_ENGINE', true );</code></pre>
 
 <h2 id="faq">FAQ</h2>

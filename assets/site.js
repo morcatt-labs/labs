@@ -238,13 +238,16 @@ if (hero) {
     W = root.clientWidth; const h = hero.getBoundingClientRect(), top = h.top + scrollY, c = cat.getBoundingClientRect(), n = els.length;
     if (sea) { H = canvas.clientHeight; dpr = Math.min(devicePixelRatio || 1, small() ? 1 : 1.35); canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); sea.g.viewport(0, 0, canvas.width, canvas.height); }
     const per = n > 6 ? Math.ceil(n / Math.ceil(n / 5)) : n, rows = Math.ceil(n / per);
+    const words = $$('.say h1, .say p').flatMap(e => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; });
+    const wordsRight = Math.max(0, ...words.map(q => q.right)), wordsEnd = Math.max(0, ...words.map(q => q.bottom)) + scrollY;
     drops = els.map((el, i) => {
       let x, y, r;
-      if (small()) { const s = stage.getBoundingClientRect().top + scrollY; r = 54; x = W * (i % 2 ? .74 : .26); y = s + 70 + Math.floor(i / 2) * 200 + (i % 2) * 22; }
+      if (small()) { const s = stage.getBoundingClientRect().top + scrollY; r = 54; x = W * (i % 2 ? .74 : .26); y = s + 76 + Math.floor(i / 2) * 216 + (i % 2) * 22; }
       else {
-        const x0 = Math.max(W * .47, W / 2 - 20), x1 = Math.min(W - 120, W / 2 + 560), col = i % per, k = per > 1 ? col / (per - 1) : .5;
-        r = clamp(W * .052, 54, 76) * (rows > 1 ? .8 : 1);
+        const x0 = W < 1180 ? W * .34 : W / 2 - 20, x1 = Math.min(W - 120, W / 2 + 560), col = i % per, k = per > 1 ? col / (per - 1) : .5;
+        r = clamp(Math.min(W * .052, h.height * .085), 54, 76) * (rows > 1 ? .8 : 1);
         y = top + h.height * (.36 - .17 * Math.sin(Math.PI * k * .92) + (col === 0 && n > 1 ? .10 : 0) - (col === per - 1 && n > 1 ? .05 : 0) + Math.floor(i / per) * .25); x = x0 + (x1 - x0) * k;
+        if (x - 75 < wordsRight + 16) y = Math.max(y, wordsEnd + r + 34);       /* a drop never sits on the title, in any language */
       }
       el.style.setProperty('--d', r * 2 + 'px');
       const o = drops[i]; return { hx: x, hy: y, x: o ? o.x : calm.matches ? x : c.left + c.width * .53, y: o ? o.y : calm.matches ? y : c.top + scrollY + c.height * .5, vx: 0, vy: 0, r };
