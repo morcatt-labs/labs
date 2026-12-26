@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes every page of labs.morcatt.com from content/apps.json.
 
-One page with all the apps, one page for each app, in every language, plus the
-404 page, the sitemap and the redirects from old addresses. The privacy, support
+One page with all the apps, one page for each app and for each of its guides, in
+every language, plus the 404 page, the sitemap and the redirects from old addresses. The privacy, support
 and documentation pages keep their text in their own index.html, between the two
 "text" comments; this script writes only what is around it. To launch an app,
 add it to content/apps.json with its icon and screenshots and run this.
@@ -79,6 +79,12 @@ def load_data():
             for lang in LANGS:
                 if not text.get(lang):
                     fail(f"app {name}: a text is missing in {lang}")
+        for guide in app.get("guides", []):
+            if not ID_RE.match(guide["id"]) or guide["id"] in ("privacy", "support", "docs"):
+                fail(f"app {name}: bad guide id {guide['id']}")
+            shapes = {json.dumps([[sorted(s), len(s.get("dl", [])), len(s.get("rows", [])), len(s.get("steps", []))] for s in guide[lang]["sections"]] + [len(guide[lang]["ask"])]) for lang in LANGS}
+            if len(shapes) > 1:
+                fail(f"guide {guide['id']}: the languages don't have the same parts")
     return data
 
 
@@ -345,8 +351,10 @@ class Page:
         ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "description": a["what"][lang],
               "applicationCategory": a["category"], "operatingSystem": a["os"], "softwareVersion": a["version"], "url": f'{SITE}{self.root}{a["id"]}/',
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Morcatt Labs", "url": SITE + "/"}}
-        extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
-        out = self.head(f'{e(name)}: {e(a["what"][lang]).rstrip(".")}', f'{e(a["what"][lang])} {e(a["state"][lang])}', a["id"] + "/", extra)
+        if a["get"]["href"].startswith("https://play.google.com/"):
+            ld["installUrl"] = a["get"]["href"]
+        seo = a.get("seo", {}).get(lang) or [f'{name}: {a["what"][lang].rstrip(".")}', f'{a["what"][lang]} {a["state"][lang]}']
+        out = self.head(e(seo[0]), e(seo[1]), a["id"] + "/", self.ld(ld))
         links = "".join(f'<a class="lnk" href="{e(l["href"].replace("{lang}", lang))}">{e(l[lang])}</a>' for l in a["links"])
         out += (f'<main id="main" class="one" style="--glow:{a["glow"]}">\n<section class="intro"><div class="wrap"><div class="panel solo">{self.scene(a, lazy=False)}<div class="txt"><p class="kind">{e(a["kind"][lang])}</p><h1>{e(name)}</h1>'
                 f'<p class="what">{e(a["what"][lang])}</p><p class="who">{e(a["who"][lang])}</p><p class="state">{self.state(a)}</p><p class="go">{self.get(a, here=True)}{links}</p></div></div></div></section>\n')
@@ -367,10 +375,53 @@ class Page:
         facts = "".join(f"<div><dt>{e(f[lang][0])}</dt><dd>{e(f[lang][1])}</dd></div>" for f in a["facts"])
         out += (f'<section class="how"><div class="wrap"><div id="install"><h2>{self.t("install")}</h2><ol class="steps">{items}</ol></div><div><h2>{self.t("facts")}</h2><dl class="facts">{facts}</dl></div>'
                 f'<p class="legal">{e(self.data["legal"][a["legal"]][lang].replace("{name}", name))}</p></div></section>\n')
+        if "ask" in a:
+            out += self.asked([q[lang] for q in a["ask"]])
+        out += self.guides(a)
         others = "".join(f'<li><a href="{self.root}{o["id"]}/">{self.icon(o, 56)}<span><b>{e(o["name"])}</b>{e(o["kind"][lang])}</span></a></li>' for o in self.data["apps"] if o is not a)
         if others:
             out += f'<nav class="others" aria-labelledby="others"><div class="wrap"><h2 id="others">{self.t("others")}</h2><ul>{others}</ul></div></nav>\n'
         return out + self.foot()
+
+    def ld(self, data):
+        return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
+
+    def asked(self, items):
+        rows = "".join(f"<div><dt>{e(q)}</dt><dd>{e(answer)}</dd></div>" for q, answer in items)
+        return f'<section class="asked"><div class="wrap"><h2>{self.t("asked")}</h2><dl>{rows}</dl></div></section>\n'
+
+    def guides(self, app, now=None):
+        items = "".join(f'<li><a href="{self.root}{app["id"]}/{g["id"]}/"><b>{e(g[self.lang]["name"])}</b><span>{e(g[self.lang]["about"])}</span></a></li>'
+                        for g in app.get("guides", []) if g is not now)
+        return f'<nav class="guides" aria-labelledby="guides"><div class="wrap"><h2 id="guides">{self.t("guides", name=app["name"])}</h2><ul>{items}</ul></div></nav>\n' if items else ""
+
+    def guide(self, a, g):
+        """One question people search for, answered with what the app really does."""
+        lang, g_ = self.lang, g[self.lang]
+        home, path = f'{self.root}{a["id"]}/', f'{a["id"]}/{g["id"]}/'
+        crumbs = [("Morcatt Labs", self.root), (a["name"], home), (g_["name"], self.root + path)]
+        ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}
+        out = self.head(e(g_["title"]), e(g_["desc"]), path, self.ld(ld))
+        shot = {**g["shot"], lang: g_["shot"]}
+        out += (f'<main id="main" class="one guide" style="--glow:{a["glow"]}">\n<section class="intro"><div class="wrap">\n<p class="back"><a href="{home}">{self.icon(a, 40)}{e(a["name"])}</a></p>\n'
+                f'<div class="open"><div class="txt"><h1>{e(g_["h1"])}</h1><p class="what">{e(g_["lead"])}</p><p class="go">{self.get(a)}<a class="lnk" href="{home}">{self.t("about", name=a["name"])}</a></p></div>'
+                f'<figure class="shot tall">{self.body(shot, "300px", lazy=False)}<figcaption>{e(g_["shot"])}</figcaption></figure></div></div></section>\n')
+        for s in g_["sections"]:
+            out += f'<section class="part"><div class="wrap"><h2>{e(s["h"])}</h2>' + "".join(f"<p>{e(p)}</p>" for p in s.get("p", []))
+            if "dl" in s:
+                out += "<dl>" + "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in s["dl"]) + "</dl>"
+            if "steps" in s:
+                out += '<ol class="steps">' + "".join(f"<li><p>{e(x)}</p></li>" for x in s["steps"]) + "</ol>"
+            if "rows" in s:
+                head = "".join(f'<th scope="col">{e(h)}</th>' for h in s["head"])
+                rows = "".join(f'<tr><th scope="row">{e(r[0])}</th>' + "".join(f"<td>{e(c)}</td>" for c in r[1:]) + "</tr>" for r in s["rows"])
+                out += f"<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>"
+            if "note" in s:
+                out += f'<p class="small">{e(s["note"])}</p>'
+            out += "</div></section>\n"
+        legal = f'<section class="fine"><div class="wrap"><p class="legal">{e(self.data["legal"][a["legal"]][lang].replace("{name}", a["name"]))}</p></div></section>\n'
+        return out + self.asked(g_["ask"]) + self.guides(a, g) + legal + self.foot()
 
     def editions(self, ed):
         lang = self.lang
@@ -413,12 +464,14 @@ class Page:
 def main():
     data = load_data()
     releases(data["apps"], "--offline" in sys.argv[1:])
-    paths = [""] + [a["id"] + "/" for a in data["apps"]]
+    paths = [""] + [p for a in data["apps"] for p in [a["id"] + "/"] + [f'{a["id"]}/{g["id"]}/' for g in a.get("guides", [])]]
     for lang in LANGS:
         page, folder = Page(data, lang), "" if lang == "en" else lang + "/"
         write(folder + "index.html", page.home())
         for a in data["apps"]:
             write(f'{folder}{a["id"]}/index.html', page.app(a))
+            for g in a.get("guides", []):
+                write(f'{folder}{a["id"]}/{g["id"]}/index.html', page.guide(a, g))
         write("404.html" if lang == "en" else folder + "404/index.html", page.lost())
     page, apps = Page(data, "en"), {a["id"]: a for a in data["apps"]}
     alone = [

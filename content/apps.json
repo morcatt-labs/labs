@@ -44,6 +44,7 @@
       "does": [
         { "en": ["Files", "Browse, search, open and send files. Upload photos and make sharing links."], "ro": ["Fișiere", "Răsfoiești, cauți, deschizi și trimiți fișiere. Încarci poze și faci linkuri de partajare."], "ru": ["Файлы", "Просмотр, поиск, открытие и отправка файлов. Загрузка фотографий и ссылки для общего доступа."] },
         { "en": ["Docker and packages", "Start, stop and restart containers, read logs, pull newer images. Install and update DSM packages."], "ro": ["Docker și pachete", "Pornești, oprești și repornești containere, citești jurnale, aduci imagini mai noi. Instalezi și actualizezi pachete DSM."], "ru": ["Docker и пакеты", "Запуск, остановка и перезапуск контейнеров, журналы, обновление образов. Установка и обновление пакетов DSM."] },
+        {"en": ["SSH terminal", "A full terminal for your NAS, with the keys a phone keyboard doesn't have."], "ro": ["Terminal SSH", "Un terminal complet pentru NAS, cu tastele care lipsesc de pe tastatura telefonului."], "ru": ["Терминал SSH", "Полноценный терминал для NAS с клавишами, которых нет на клавиатуре телефона."]},
         { "en": ["Security check", "Shows how your NAS is exposed, who signs in and what needs updating. The check runs on your phone."], "ro": ["Verificare de securitate", "Arată cât de expus e NAS-ul, cine se conectează și ce trebuie actualizat. Verificarea rulează pe telefon."], "ru": ["Проверка безопасности", "Показывает, насколько NAS открыт извне, кто в него входит и что пора обновить. Проверка идёт на телефоне."] },
         { "en": ["Alerts and widgets", "NAS status on your home screen, and alerts from DSM on your phone."], "ro": ["Alerte și widgeturi", "Starea NAS-ului pe ecranul principal și alertele din DSM pe telefon."], "ru": ["Уведомления и виджеты", "Состояние NAS на главном экране и уведомления DSM на телефоне."] },
         { "en": ["It asks first", "Every action that changes the NAS asks you before it runs. Network, ports, SSH and firewall ask twice."], "ro": ["Întreabă întâi", "Orice acțiune care schimbă ceva pe NAS îți cere acordul. Rețeaua, porturile, SSH și firewallul întreabă de două ori."], "ru": ["Сначала спрашивает", "Любое действие, которое меняет что-то на NAS, требует подтверждения. Сеть, порты, SSH и брандмауэр спрашивают дважды."] }
@@ -59,6 +60,1363 @@
         { "en": ["Alerts", "Go from your NAS through a small Morcatt Labs relay and Google's notification service. The relay keeps nothing."], "ro": ["Alerte", "Merg de la NAS printr-un releu mic al Morcatt Labs și prin serviciul de notificări Google. Releul nu păstrează nimic."], "ru": ["Уведомления", "Идут от NAS через небольшой ретранслятор Morcatt Labs и службу уведомлений Google. Ретранслятор ничего не хранит."] },
         { "en": ["Languages", "English, German, Romanian, Russian"], "ro": ["Limbi", "Engleză, germană, română, rusă"], "ru": ["Языки", "Английский, немецкий, румынский, русский"] },
         { "en": ["Price", "Free, no ads"], "ro": ["Preț", "Gratuit, fără reclame"], "ru": ["Цена", "Бесплатно, без рекламы"] }
+      ],
+      "seo": {
+        "en": [
+          "Cattdeck: Synology NAS and Docker app for Android",
+          "Manage your Synology NAS from your Android phone: Docker containers, files, storage, packages, a security check and an SSH terminal. Free, no ads."
+        ],
+        "ro": [
+          "Cattdeck: aplicație Android pentru NAS Synology și Docker",
+          "Administrezi NAS-ul Synology de pe telefonul Android: containere Docker, fișiere, spațiu, pachete, verificare de securitate și terminal SSH. Gratuit."
+        ],
+        "ru": [
+          "Cattdeck: Synology NAS и Docker на Android",
+          "Управляйте Synology NAS с телефона Android: контейнеры Docker, файлы, хранилище, пакеты, проверка безопасности и терминал SSH. Бесплатно, без рекламы."
+        ]
+      },
+      "ask": [
+        {
+          "en": [
+            "Which Synology models does it work with?",
+            "Any Synology NAS that runs DSM 7 or newer. The app talks to DSM, not to a certain model."
+          ],
+          "ro": [
+            "Cu ce modele Synology merge?",
+            "Cu orice NAS Synology care are DSM 7 sau mai nou. Aplicația vorbește cu DSM, nu cu un anumit model."
+          ],
+          "ru": [
+            "С какими моделями Synology работает?",
+            "С любым Synology NAS, на котором стоит DSM 7 или новее. Приложение работает с DSM, а не с определённой моделью."
+          ]
+        },
+        {
+          "en": [
+            "Does it work with QNAP, UGREEN or another server?",
+            "No. Cattdeck is made only for Synology, because it uses the functions of DSM."
+          ],
+          "ro": [
+            "Merge cu QNAP, UGREEN sau alt server?",
+            "Nu. Cattdeck e făcută doar pentru Synology, pentru că folosește funcțiile DSM."
+          ],
+          "ru": [
+            "Работает ли с QNAP, UGREEN или другим сервером?",
+            "Нет. Cattdeck сделан только для Synology, потому что использует функции DSM."
+          ]
+        },
+        {
+          "en": [
+            "Do I need an administrator account?",
+            "Not for files. For Docker, storage, packages and settings, yes, because DSM shows them only to administrators."
+          ],
+          "ro": [
+            "Am nevoie de un cont de administrator?",
+            "Pentru fișiere, nu. Pentru Docker, spațiu, pachete și setări, da, pentru că DSM le arată doar administratorilor."
+          ],
+          "ru": [
+            "Нужна ли учётная запись администратора?",
+            "Для файлов нет. Для Docker, хранилища, пакетов и настроек да: DSM показывает их только администраторам."
+          ]
+        },
+        {
+          "en": [
+            "When does it come to iPhone?",
+            "It's the next one. We don't have a date yet."
+          ],
+          "ro": [
+            "Când vine pe iPhone?",
+            "E următorul pas. Încă nu avem o dată."
+          ],
+          "ru": [
+            "Когда появится на iPhone?",
+            "Это следующий шаг. Даты пока нет."
+          ]
+        }
+      ],
+      "guides": [
+        {
+          "id": "synology-docker-android",
+          "shot": {
+            "file": "cattdeck-docker",
+            "phone": true,
+            "dark": true
+          },
+          "en": {
+            "name": "Synology Docker from your phone",
+            "about": "Start, stop and update containers, and read their logs.",
+            "title": "Manage Synology Docker containers from Android | Cattdeck",
+            "desc": "Start, stop and restart Container Manager containers and projects from your Android phone, read live logs and update images. Free, no ads.",
+            "h1": "Your Synology Docker containers, on your phone",
+            "lead": "A container stopped and you're not at your desk? Cattdeck opens Container Manager on your Android phone, so you can see what happened and start it again.",
+            "shot": "Docker in Cattdeck: every container, with its processor and memory use",
+            "sections": [
+              {
+                "h": "What you can do with your containers",
+                "dl": [
+                  [
+                    "Start, stop, restart",
+                    "One container or several at once. The app asks you before anything stops."
+                  ],
+                  [
+                    "Read the logs",
+                    "Search in them, show only the errors, choose a day, or watch new lines as they come."
+                  ],
+                  [
+                    "See what they use",
+                    "Processor, memory and network for each container, refreshed every 5 seconds while you look."
+                  ],
+                  [
+                    "Run compose projects",
+                    "Start, stop and restart a whole project, and read its compose file."
+                  ],
+                  [
+                    "Update an image",
+                    "When DSM sees a newer image, you can download it and the containers that use it are made again with it."
+                  ],
+                  [
+                    "Clean up",
+                    "Delete images nothing uses any more and get the space back."
+                  ]
+                ]
+              },
+              {
+                "h": "How to set it up",
+                "steps": [
+                  "On the NAS, install Container Manager from Package Center, if it isn't there yet.",
+                  "Install Cattdeck from Google Play and enter the address of your NAS.",
+                  "Sign in with an administrator account from DSM. DSM shows Docker only to administrators.",
+                  "Open the Docker tab. Your containers, projects and networks are there."
+                ]
+              },
+              {
+                "h": "What it doesn't do",
+                "p": [
+                  "Cattdeck doesn't write compose files and doesn't build a new container from scratch. You do that once, in DSM, and use the phone for everything that comes after.",
+                  "Containers that came with a DSM package are shown, but DSM runs them, so you start and stop them from the package."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Do I need Portainer?",
+                "No. Cattdeck talks to Container Manager, the Docker package from Synology. Nothing else has to be installed on the NAS."
+              ],
+              [
+                "Does it work with Docker on another server?",
+                "No. It works with Docker on a Synology NAS, through DSM."
+              ],
+              [
+                "Can I use it away from home?",
+                "Yes, through QuickConnect, a VPN such as Tailscale, or your own domain."
+              ],
+              [
+                "Will updating an image delete my data?",
+                "What you keep in mounted folders stays there. Data kept only inside the container is lost when the container is made again, as with any Docker update."
+              ]
+            ]
+          },
+          "ro": {
+            "name": "Docker de pe Synology, pe telefon",
+            "about": "Pornești, oprești și actualizezi containere și le citești jurnalele.",
+            "title": "Containere Docker pe Synology, de pe Android | Cattdeck",
+            "desc": "Pornești, oprești și repornești containere și proiecte din Container Manager de pe telefonul Android, citești jurnale și actualizezi imagini. Gratuit.",
+            "h1": "Containerele Docker de pe Synology, pe telefon",
+            "lead": "S-a oprit un container și nu ești la birou? Cattdeck îți aduce Container Manager pe telefonul Android: vezi ce s-a întâmplat și îl pornești la loc.",
+            "shot": "Docker în Cattdeck: fiecare container, cu procesorul și memoria folosite",
+            "sections": [
+              {
+                "h": "Ce poți face cu containerele",
+                "dl": [
+                  [
+                    "Pornești, oprești, repornești",
+                    "Un container sau mai multe odată. Aplicația te întreabă înainte să oprească ceva."
+                  ],
+                  [
+                    "Citești jurnalele",
+                    "Cauți în ele, vezi doar erorile, alegi o zi sau urmărești rândurile noi pe măsură ce apar."
+                  ],
+                  [
+                    "Vezi cât consumă",
+                    "Procesorul, memoria și rețeaua fiecărui container, împrospătate la 5 secunde cât te uiți."
+                  ],
+                  [
+                    "Lucrezi cu proiecte compose",
+                    "Pornești, oprești și repornești un proiect întreg și îi citești fișierul compose."
+                  ],
+                  [
+                    "Actualizezi o imagine",
+                    "Când DSM vede o imagine mai nouă, o descarci, iar containerele care o folosesc se refac cu ea."
+                  ],
+                  [
+                    "Faci curat",
+                    "Ștergi imaginile pe care nu le mai folosește nimic și recapeți spațiul."
+                  ]
+                ]
+              },
+              {
+                "h": "Cum pornești",
+                "steps": [
+                  "Pe NAS, instalează Container Manager din Package Center, dacă nu e deja acolo.",
+                  "Instalează Cattdeck din Google Play și scrie adresa NAS-ului.",
+                  "Conectează-te cu un cont de administrator din DSM. DSM arată Docker doar administratorilor.",
+                  "Deschide fila Docker. Acolo sunt containerele, proiectele și rețelele."
+                ]
+              },
+              {
+                "h": "Ce nu face",
+                "p": [
+                  "Cattdeck nu scrie fișiere compose și nu creează un container de la zero. Asta faci o singură dată, în DSM, iar telefonul e pentru tot ce vine după.",
+                  "Containerele venite cu un pachet DSM se văd, dar de ele se ocupă DSM, așa că le pornești și le oprești din pachet."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Am nevoie de Portainer?",
+                "Nu. Cattdeck vorbește cu Container Manager, pachetul Docker de la Synology. Pe NAS nu trebuie instalat nimic altceva."
+              ],
+              [
+                "Merge cu Docker de pe alt server?",
+                "Nu. Merge cu Docker de pe un NAS Synology, prin DSM."
+              ],
+              [
+                "Îl pot folosi când nu sunt acasă?",
+                "Da, prin QuickConnect, printr-un VPN precum Tailscale sau prin domeniul tău."
+              ],
+              [
+                "Îmi pierd datele când actualizez o imagine?",
+                "Ce ții în foldere montate rămâne. Datele ținute doar în interiorul containerului se pierd când acesta se reface, ca la orice actualizare Docker."
+              ]
+            ]
+          },
+          "ru": {
+            "name": "Docker на Synology с телефона",
+            "about": "Запуск, остановка и обновление контейнеров, просмотр журналов.",
+            "title": "Docker на Synology с телефона Android | Cattdeck",
+            "desc": "Запускайте, останавливайте и перезапускайте контейнеры и проекты Container Manager с телефона Android, читайте журналы, обновляйте образы. Бесплатно.",
+            "h1": "Контейнеры Docker на Synology в вашем телефоне",
+            "lead": "Контейнер остановился, а вы не за компьютером? Cattdeck открывает Container Manager на телефоне Android: видно, что случилось, и можно запустить его снова.",
+            "shot": "Docker в Cattdeck: все контейнеры, процессор и память каждого",
+            "sections": [
+              {
+                "h": "Что можно делать с контейнерами",
+                "dl": [
+                  [
+                    "Запуск, остановка, перезапуск",
+                    "Один контейнер или сразу несколько. Перед остановкой приложение спросит вас."
+                  ],
+                  [
+                    "Журналы",
+                    "Поиск, показ только ошибок, выбор дня или новые строки по мере появления."
+                  ],
+                  [
+                    "Расход ресурсов",
+                    "Процессор, память и сеть каждого контейнера, обновление каждые 5 секунд, пока вы смотрите."
+                  ],
+                  [
+                    "Проекты compose",
+                    "Запуск, остановка и перезапуск всего проекта и просмотр его файла compose."
+                  ],
+                  [
+                    "Обновление образа",
+                    "Когда DSM находит новый образ, его можно скачать, и контейнеры, которые его используют, будут созданы заново."
+                  ],
+                  [
+                    "Порядок",
+                    "Удаление образов, которые больше ничем не используются, чтобы освободить место."
+                  ]
+                ]
+              },
+              {
+                "h": "Как начать",
+                "steps": [
+                  "На NAS установите Container Manager из «Центра пакетов», если его ещё нет.",
+                  "Установите Cattdeck из Google Play и введите адрес NAS.",
+                  "Войдите с учётной записью администратора DSM. DSM показывает Docker только администраторам.",
+                  "Откройте вкладку Docker. Там контейнеры, проекты и сети."
+                ]
+              },
+              {
+                "h": "Чего приложение не делает",
+                "p": [
+                  "Cattdeck не пишет файлы compose и не создаёт контейнер с нуля. Это делается один раз в DSM, а телефон нужен для всего, что происходит потом.",
+                  "Контейнеры, установленные вместе с пакетом DSM, видны, но ими управляет DSM: запускать и останавливать их нужно через пакет."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Нужен ли Portainer?",
+                "Нет. Cattdeck работает с Container Manager, пакетом Docker от Synology. Больше ничего на NAS ставить не нужно."
+              ],
+              [
+                "Работает ли с Docker на другом сервере?",
+                "Нет. Только с Docker на Synology NAS, через DSM."
+              ],
+              [
+                "Можно ли пользоваться вне дома?",
+                "Да, через QuickConnect, VPN (например, Tailscale) или собственный домен."
+              ],
+              [
+                "Пропадут ли данные при обновлении образа?",
+                "Всё, что лежит в подключённых папках, останется. Данные, которые хранятся только внутри контейнера, теряются при его пересоздании, как при любом обновлении Docker."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "synology-nas-monitoring",
+          "shot": {
+            "file": "cattdeck-drives",
+            "phone": true
+          },
+          "en": {
+            "name": "Monitoring your Synology NAS",
+            "about": "Temperature, drives, processor and alerts, at a glance.",
+            "title": "Synology NAS monitoring on Android: temperature, drives",
+            "desc": "See your Synology NAS temperature, drive health, processor, memory and storage on your Android phone, with a home screen widget and DSM alerts.",
+            "h1": "Know how your Synology NAS is doing",
+            "lead": "Temperature, drives, processor, memory and free space on one screen. If DSM has something to say, your phone tells you.",
+            "shot": "Storage, drive temperature and UPS on the Home screen",
+            "sections": [
+              {
+                "h": "What you see",
+                "dl": [
+                  [
+                    "Temperature",
+                    "Of the whole NAS and of every drive."
+                  ],
+                  [
+                    "Drive health",
+                    "S.M.A.R.T. values, hours of use, bad sectors and past tests. You can start a quick or an extended test."
+                  ],
+                  [
+                    "Processor, memory, network",
+                    "Refreshed every 5 seconds while the app is open."
+                  ],
+                  [
+                    "Storage",
+                    "How full each volume is and how the storage pools are."
+                  ],
+                  [
+                    "UPS",
+                    "Whether the NAS runs on mains power or on battery, and how much is left."
+                  ],
+                  [
+                    "Your own order",
+                    "Choose which cards stay on the Home screen, and pin the containers you care about."
+                  ]
+                ]
+              },
+              {
+                "h": "When you aren't looking",
+                "dl": [
+                  [
+                    "Home screen widget",
+                    "Status, temperature and used space, and when you make it wider, processor, memory and containers. It refreshes about every 15 minutes; Android may delay it to save battery."
+                  ],
+                  [
+                    "Alerts from DSM",
+                    "A failing drive, a full volume, a power cut: what DSM reports reaches your phone within seconds. You turn it on with one switch. It needs DSM 7.2 or newer and an administrator account."
+                  ]
+                ]
+              },
+              {
+                "h": "What it doesn't do",
+                "p": [
+                  "Cattdeck shows how things are now. It doesn't keep months of graphs; for that, tools such as Grafana are a better fit, and you can check their containers from the app too."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "What temperature is normal for a NAS drive?",
+                "It depends on the drive. The maker's data sheet gives the limits, and DSM warns you when a drive gets too hot. In Cattdeck you see each drive's temperature, so you notice when one runs warmer than the others."
+              ],
+              [
+                "Does it use the phone's battery in the background?",
+                "Only for the widget, about every 15 minutes, if you add it. Alerts are sent by the NAS, so the phone doesn't have to keep asking."
+              ],
+              [
+                "Do the alerts pass through your servers?",
+                "Yes, through a small Morcatt Labs relay and Google's notification service. The relay keeps nothing. If you don't turn the alerts on, neither is used."
+              ],
+              [
+                "Can I watch more than one NAS?",
+                "Yes. Add each one and switch between them with one tap. The widget shows the one you use now."
+              ]
+            ]
+          },
+          "ro": {
+            "name": "Monitorizarea NAS-ului Synology",
+            "about": "Temperatură, discuri, procesor și alerte, dintr-o privire.",
+            "title": "Monitorizare NAS Synology pe Android: temperatură, discuri",
+            "desc": "Vezi pe telefonul Android temperatura NAS-ului Synology, starea discurilor, procesorul, memoria și spațiul, cu widget și alerte din DSM.",
+            "h1": "Știi mereu cum stă NAS-ul tău Synology",
+            "lead": "Temperatura, discurile, procesorul, memoria și spațiul liber, pe un singur ecran. Iar când DSM are ceva de spus, afli pe telefon.",
+            "shot": "Spațiul, temperatura discurilor și UPS-ul pe ecranul Acasă",
+            "sections": [
+              {
+                "h": "Ce vezi",
+                "dl": [
+                  [
+                    "Temperatura",
+                    "A întregului NAS și a fiecărui disc."
+                  ],
+                  [
+                    "Sănătatea discurilor",
+                    "Valorile S.M.A.R.T., orele de folosire, sectoarele defecte și testele trecute. Poți porni un test rapid sau unul extins."
+                  ],
+                  [
+                    "Procesor, memorie, rețea",
+                    "Împrospătate la 5 secunde cât aplicația e deschisă."
+                  ],
+                  [
+                    "Spațiul",
+                    "Cât de plin e fiecare volum și în ce stare sunt grupurile de stocare."
+                  ],
+                  [
+                    "UPS-ul",
+                    "Dacă NAS-ul merge la priză sau pe baterie și cât a mai rămas."
+                  ],
+                  [
+                    "Ordinea ta",
+                    "Alegi ce carduri rămân pe ecranul Acasă și fixezi containerele care te interesează."
+                  ]
+                ]
+              },
+              {
+                "h": "Când nu te uiți",
+                "dl": [
+                  [
+                    "Widget pe ecranul principal",
+                    "Starea, temperatura și spațiul ocupat, iar dacă îl lățești, și procesorul, memoria și containerele. Se împrospătează cam la 15 minute; Android îl poate întârzia ca să economisească bateria."
+                  ],
+                  [
+                    "Alerte din DSM",
+                    "Un disc care cedează, un volum plin, o pană de curent: ce anunță DSM ajunge pe telefon în câteva secunde. Le pornești dintr-un singur comutator. Ai nevoie de DSM 7.2 sau mai nou și de un cont de administrator."
+                  ]
+                ]
+              },
+              {
+                "h": "Ce nu face",
+                "p": [
+                  "Cattdeck arată cum stau lucrurile acum. Nu păstrează grafice pe luni întregi; pentru asta sunt mai potrivite unelte ca Grafana, iar containerele lor le poți verifica tot din aplicație."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Ce temperatură e normală pentru un disc din NAS?",
+                "Depinde de disc. Limitele sunt în fișa producătorului, iar DSM te anunță când un disc se încinge prea tare. În Cattdeck vezi temperatura fiecăruia, deci observi când unul e mai cald decât celelalte."
+              ],
+              [
+                "Consumă bateria telefonului în fundal?",
+                "Doar pentru widget, cam la 15 minute, dacă îl adaugi. Alertele le trimite NAS-ul, deci telefonul nu trebuie să întrebe mereu."
+              ],
+              [
+                "Alertele trec prin serverele voastre?",
+                "Da, printr-un releu mic al Morcatt Labs și prin serviciul de notificări Google. Releul nu păstrează nimic. Dacă nu pornești alertele, nu se folosește niciunul."
+              ],
+              [
+                "Pot urmări mai multe NAS-uri?",
+                "Da. Le adaugi pe fiecare și treci de la unul la altul dintr-o atingere. Widgetul îl arată pe cel folosit acum."
+              ]
+            ]
+          },
+          "ru": {
+            "name": "Мониторинг Synology NAS",
+            "about": "Температура, диски, процессор и уведомления с одного взгляда.",
+            "title": "Мониторинг Synology NAS на Android: температура и диски",
+            "desc": "Температура Synology NAS, состояние дисков, процессор, память и место на телефоне Android. Виджет на главном экране и уведомления DSM.",
+            "h1": "Всегда видно, как дела у вашего Synology NAS",
+            "lead": "Температура, диски, процессор, память и свободное место на одном экране. А если DSM есть что сообщить, вы узнаете об этом с телефона.",
+            "shot": "Место, температура дисков и ИБП на главном экране приложения",
+            "sections": [
+              {
+                "h": "Что видно",
+                "dl": [
+                  [
+                    "Температура",
+                    "Всего NAS и каждого диска."
+                  ],
+                  [
+                    "Состояние дисков",
+                    "Значения S.M.A.R.T., часы работы, повреждённые секторы и прошлые проверки. Можно запустить быструю или расширенную проверку."
+                  ],
+                  [
+                    "Процессор, память, сеть",
+                    "Обновляются каждые 5 секунд, пока приложение открыто."
+                  ],
+                  [
+                    "Место",
+                    "Насколько заполнен каждый том и в каком состоянии пулы хранения."
+                  ],
+                  [
+                    "ИБП",
+                    "Работает ли NAS от сети или от батареи и сколько заряда осталось."
+                  ],
+                  [
+                    "Свой порядок",
+                    "Вы сами выбираете карточки на главном экране и закрепляете нужные контейнеры."
+                  ]
+                ]
+              },
+              {
+                "h": "Когда вы не смотрите",
+                "dl": [
+                  [
+                    "Виджет на главном экране",
+                    "Состояние, температура и занятое место, а если растянуть его шире, ещё процессор, память и контейнеры. Обновляется примерно раз в 15 минут; Android может задержать обновление ради экономии батареи."
+                  ],
+                  [
+                    "Уведомления DSM",
+                    "Сбой диска, заполненный том, отключение питания: то, о чём сообщает DSM, приходит на телефон за несколько секунд. Включается одним переключателем. Нужны DSM 7.2 или новее и учётная запись администратора."
+                  ]
+                ]
+              },
+              {
+                "h": "Чего приложение не делает",
+                "p": [
+                  "Cattdeck показывает, что происходит сейчас. Графики за месяцы оно не хранит; для этого лучше подходят инструменты вроде Grafana, а их контейнеры тоже можно проверить из приложения."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Какая температура нормальна для диска в NAS?",
+                "Зависит от диска. Пределы указаны в документации производителя, а DSM предупредит, если диск перегреется. В Cattdeck видна температура каждого, поэтому заметно, если один теплее остальных."
+              ],
+              [
+                "Расходует ли приложение батарею в фоне?",
+                "Только ради виджета, примерно раз в 15 минут, если вы его добавите. Уведомления отправляет сам NAS, поэтому телефону не нужно постоянно спрашивать."
+              ],
+              [
+                "Проходят ли уведомления через ваши серверы?",
+                "Да, через небольшой ретранслятор Morcatt Labs и службу уведомлений Google. Ретранслятор ничего не хранит. Если уведомления не включены, ни то ни другое не используется."
+              ],
+              [
+                "Можно ли следить за несколькими NAS?",
+                "Да. Добавьте каждый и переключайтесь одним касанием. Виджет показывает тот, которым вы пользуетесь сейчас."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "ds-finder-alternative",
+          "shot": {
+            "file": "cattdeck-control",
+            "phone": true,
+            "dark": true
+          },
+          "en": {
+            "name": "Cattdeck and DS finder",
+            "about": "What each app does, and when you need both.",
+            "title": "DS finder alternative for Android: Cattdeck compared",
+            "desc": "DS finder sets up a Synology NAS and shows its status. Cattdeck adds Docker, files, packages, a security check and an SSH terminal. A fair comparison.",
+            "h1": "Looking for a DS finder alternative?",
+            "lead": "DS finder is Synology's own app for setting up a NAS and checking on it. Cattdeck is for the work that comes after: Docker, files, packages, security and settings, in one place.",
+            "shot": "Control in Cattdeck: storage, backups, packages, logs and the terminal",
+            "sections": [
+              {
+                "h": "The two apps side by side",
+                "head": [
+                  "What you need",
+                  "DS finder",
+                  "Cattdeck"
+                ],
+                "rows": [
+                  [
+                    "Set up a new NAS",
+                    "Yes",
+                    "No"
+                  ],
+                  [
+                    "Turn on a NAS that is off (Wake on LAN)",
+                    "Yes",
+                    "No"
+                  ],
+                  [
+                    "Storage and drive status",
+                    "Yes",
+                    "Yes"
+                  ],
+                  [
+                    "DSM alerts on the phone",
+                    "Yes",
+                    "Yes, with DSM 7.2 or newer"
+                  ],
+                  [
+                    "Users and blocked addresses",
+                    "Yes",
+                    "Yes"
+                  ],
+                  [
+                    "Docker containers and logs",
+                    "Not mentioned",
+                    "Yes"
+                  ],
+                  [
+                    "Files on the NAS",
+                    "Not mentioned",
+                    "Yes"
+                  ],
+                  [
+                    "Install and update packages",
+                    "From DSM on a computer",
+                    "Yes"
+                  ],
+                  [
+                    "Check what is open to the internet",
+                    "Not mentioned",
+                    "Yes"
+                  ],
+                  [
+                    "SSH terminal",
+                    "Not mentioned",
+                    "Yes"
+                  ],
+                  [
+                    "Works with",
+                    "DSM 6.2 or newer",
+                    "DSM 7 or newer"
+                  ]
+                ],
+                "note": "The DS finder column follows Synology's own guide for version 2.5 on Android, read on December 26, 2026. \"Not mentioned\" means the guide says nothing about it."
+              },
+              {
+                "h": "Which one to choose",
+                "dl": [
+                  [
+                    "Keep DS finder",
+                    "If the NAS is new and has no DSM yet, if you have DSM 6, or if you wake the NAS from the phone."
+                  ],
+                  [
+                    "Take Cattdeck",
+                    "If you run containers, install packages, look for files or want to know how exposed your NAS is."
+                  ],
+                  [
+                    "Use both",
+                    "They don't get in each other's way. Each one signs in to DSM by itself."
+                  ]
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Is Cattdeck made by Synology?",
+                "No. It's an independent app by Morcatt Labs. Synology doesn't make it, approve it or support it."
+              ],
+              [
+                "Does it replace DS file?",
+                "For everyday files, often yes: browsing, search, opening, uploading and sharing links with a password and an end date. It doesn't back up your photos by itself and doesn't keep files for offline use."
+              ],
+              [
+                "Does it replace Synology Photos or Surveillance Station?",
+                "No. For photos and cameras, keep Synology's apps."
+              ],
+              [
+                "How much does it cost?",
+                "Nothing. Cattdeck is free, with no ads."
+              ]
+            ]
+          },
+          "ro": {
+            "name": "Cattdeck și DS finder",
+            "about": "Ce face fiecare și când ai nevoie de amândouă.",
+            "title": "Alternativă la DS finder pe Android: Cattdeck, comparat",
+            "desc": "DS finder instalează un NAS Synology și îi arată starea. Cattdeck adaugă Docker, fișiere, pachete, verificare de securitate și terminal SSH.",
+            "h1": "Cauți o alternativă la DS finder?",
+            "lead": "DS finder e aplicația Synology cu care instalezi un NAS și vezi cum stă. Cattdeck e pentru ce urmează: Docker, fișiere, pachete, securitate și setări, într-un singur loc.",
+            "shot": "Control în Cattdeck: spațiu, copii de siguranță, pachete, jurnale și terminal",
+            "sections": [
+              {
+                "h": "Cele două aplicații, alături",
+                "head": [
+                  "Ce îți trebuie",
+                  "DS finder",
+                  "Cattdeck"
+                ],
+                "rows": [
+                  [
+                    "Să instalezi un NAS nou",
+                    "Da",
+                    "Nu"
+                  ],
+                  [
+                    "Să pornești un NAS oprit (Wake on LAN)",
+                    "Da",
+                    "Nu"
+                  ],
+                  [
+                    "Starea spațiului și a discurilor",
+                    "Da",
+                    "Da"
+                  ],
+                  [
+                    "Alerte din DSM pe telefon",
+                    "Da",
+                    "Da, cu DSM 7.2 sau mai nou"
+                  ],
+                  [
+                    "Utilizatori și adrese blocate",
+                    "Da",
+                    "Da"
+                  ],
+                  [
+                    "Containere Docker și jurnale",
+                    "Nu apare",
+                    "Da"
+                  ],
+                  [
+                    "Fișierele de pe NAS",
+                    "Nu apare",
+                    "Da"
+                  ],
+                  [
+                    "Instalarea și actualizarea pachetelor",
+                    "Din DSM, pe calculator",
+                    "Da"
+                  ],
+                  [
+                    "Verificarea a ce se vede din internet",
+                    "Nu apare",
+                    "Da"
+                  ],
+                  [
+                    "Terminal SSH",
+                    "Nu apare",
+                    "Da"
+                  ],
+                  [
+                    "Merge cu",
+                    "DSM 6.2 sau mai nou",
+                    "DSM 7 sau mai nou"
+                  ]
+                ],
+                "note": "Coloana DS finder urmează ghidul Synology pentru versiunea 2.5 de Android, citit pe 26 decembrie 2026. „Nu apare” înseamnă că ghidul nu spune nimic despre asta."
+              },
+              {
+                "h": "Pe care o alegi",
+                "dl": [
+                  [
+                    "Păstrează DS finder",
+                    "Dacă NAS-ul e nou și nu are încă DSM, dacă ai DSM 6 sau dacă pornești NAS-ul de pe telefon."
+                  ],
+                  [
+                    "Ia Cattdeck",
+                    "Dacă ții containere, instalezi pachete, cauți fișiere sau vrei să știi cât de expus e NAS-ul."
+                  ],
+                  [
+                    "Folosește-le pe amândouă",
+                    "Nu se încurcă una pe alta. Fiecare se conectează singură la DSM."
+                  ]
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Cattdeck e făcută de Synology?",
+                "Nu. E o aplicație independentă, făcută de Morcatt Labs. Synology nu o face, nu o aprobă și nu oferă asistență pentru ea."
+              ],
+              [
+                "Înlocuiește DS file?",
+                "Pentru fișierele de zi cu zi, adesea da: răsfoiești, cauți, deschizi, încarci și faci linkuri cu parolă și dată de expirare. Nu face singură copii ale pozelor și nu păstrează fișiere pentru când n-ai internet."
+              ],
+              [
+                "Înlocuiește Synology Photos sau Surveillance Station?",
+                "Nu. Pentru poze și camere păstrează aplicațiile Synology."
+              ],
+              [
+                "Cât costă?",
+                "Nimic. Cattdeck e gratuită și fără reclame."
+              ]
+            ]
+          },
+          "ru": {
+            "name": "Cattdeck и DS finder",
+            "about": "Что умеет каждое приложение и когда нужны оба.",
+            "title": "Альтернатива DS finder для Android: сравнение с Cattdeck",
+            "desc": "DS finder настраивает Synology NAS и показывает его состояние. Cattdeck добавляет Docker, файлы, пакеты, проверку безопасности и терминал SSH.",
+            "h1": "Ищете альтернативу DS finder?",
+            "lead": "DS finder: приложение самой Synology, чтобы настроить NAS и следить за ним. Cattdeck нужен для того, что идёт дальше: Docker, файлы, пакеты, безопасность и настройки в одном месте.",
+            "shot": "Управление в Cattdeck: хранилище, резервные копии, пакеты, журналы и терминал",
+            "sections": [
+              {
+                "h": "Два приложения рядом",
+                "head": [
+                  "Что нужно",
+                  "DS finder",
+                  "Cattdeck"
+                ],
+                "rows": [
+                  [
+                    "Настроить новый NAS",
+                    "Да",
+                    "Нет"
+                  ],
+                  [
+                    "Включить выключенный NAS (Wake on LAN)",
+                    "Да",
+                    "Нет"
+                  ],
+                  [
+                    "Состояние хранилища и дисков",
+                    "Да",
+                    "Да"
+                  ],
+                  [
+                    "Уведомления DSM на телефоне",
+                    "Да",
+                    "Да, с DSM 7.2 или новее"
+                  ],
+                  [
+                    "Пользователи и заблокированные адреса",
+                    "Да",
+                    "Да"
+                  ],
+                  [
+                    "Контейнеры Docker и журналы",
+                    "Не упоминается",
+                    "Да"
+                  ],
+                  [
+                    "Файлы на NAS",
+                    "Не упоминается",
+                    "Да"
+                  ],
+                  [
+                    "Установка и обновление пакетов",
+                    "Из DSM на компьютере",
+                    "Да"
+                  ],
+                  [
+                    "Проверка, что видно из интернета",
+                    "Не упоминается",
+                    "Да"
+                  ],
+                  [
+                    "Терминал SSH",
+                    "Не упоминается",
+                    "Да"
+                  ],
+                  [
+                    "Работает с",
+                    "DSM 6.2 или новее",
+                    "DSM 7 или новее"
+                  ]
+                ],
+                "note": "Столбец DS finder составлен по руководству Synology для версии 2.5 на Android, прочитанному 26 декабря 2026 года. «Не упоминается» значит, что в руководстве об этом ничего не сказано."
+              },
+              {
+                "h": "Что выбрать",
+                "dl": [
+                  [
+                    "Оставьте DS finder",
+                    "Если NAS новый и на нём ещё нет DSM, если у вас DSM 6 или если вы включаете NAS с телефона."
+                  ],
+                  [
+                    "Возьмите Cattdeck",
+                    "Если вы держите контейнеры, ставите пакеты, ищете файлы или хотите знать, насколько NAS открыт извне."
+                  ],
+                  [
+                    "Пользуйтесь обоими",
+                    "Они не мешают друг другу. Каждое входит в DSM само."
+                  ]
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Cattdeck делает Synology?",
+                "Нет. Это независимое приложение Morcatt Labs. Synology его не создаёт, не одобряет и не поддерживает."
+              ],
+              [
+                "Заменяет ли оно DS file?",
+                "Для повседневных файлов часто да: просмотр, поиск, открытие, загрузка и ссылки с паролем и сроком действия. Само копировать фотографии и хранить файлы для работы без сети оно не умеет."
+              ],
+              [
+                "Заменяет ли оно Synology Photos или Surveillance Station?",
+                "Нет. Для фотографий и камер оставьте приложения Synology."
+              ],
+              [
+                "Сколько стоит?",
+                "Нисколько. Cattdeck бесплатен и без рекламы."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "synology-nas-security",
+          "shot": {
+            "file": "cattdeck-security",
+            "phone": true
+          },
+          "en": {
+            "name": "Is your Synology NAS exposed?",
+            "about": "What can be seen from the internet, and how to close it.",
+            "title": "Synology NAS security check from your phone | Cattdeck",
+            "desc": "See what your Synology NAS shows to the internet, which accounts are weak and who tries your password. The check runs on your Android phone. Free.",
+            "h1": "Check how exposed your Synology NAS is",
+            "lead": "An open port, an administrator without two-step sign-in, a forgotten sharing link. Cattdeck looks for them from your phone and tells you what to do about each one.",
+            "shot": "The security check in Cattdeck, with what it found and why it matters",
+            "sections": [
+              {
+                "h": "What it looks at",
+                "dl": [
+                  [
+                    "What the internet can see",
+                    "Open services, DSM without HTTPS, reverse proxies without access rules, sharing links without a password."
+                  ],
+                  [
+                    "Accounts",
+                    "Administrators without two-step sign-in, accounts nobody uses, weak password rules, Auto Block turned off."
+                  ],
+                  [
+                    "Settings",
+                    "Firewall, certificates, old versions of TLS and SMB, SSH on its usual port, open NFS and anonymous FTP."
+                  ],
+                  [
+                    "Software",
+                    "DSM and packages with known flaws, updates turned off."
+                  ],
+                  [
+                    "Docker",
+                    "Containers open to the internet, privileged ones, or with access to the Docker socket or system folders."
+                  ],
+                  [
+                    "Backups",
+                    "Missing snapshots, failed or old backups, copies kept only on the same NAS."
+                  ],
+                  [
+                    "Sign-ins",
+                    "Wrong passwords, a sign-in after many failures, unusual addresses."
+                  ],
+                  [
+                    "Security Advisor",
+                    "Its results from DSM are in the same list, and you can start its scan from the phone."
+                  ]
+                ]
+              },
+              {
+                "h": "Five things to do first",
+                "steps": [
+                  "Turn on two-step sign-in for every administrator.",
+                  "Turn on Auto Block, so an address that keeps guessing is stopped.",
+                  "Close the ports you forwarded in the router and no longer need. Use a VPN or QuickConnect instead.",
+                  "Let DSM install important updates by itself.",
+                  "Keep a backup somewhere other than the NAS, and check that it still runs."
+                ]
+              },
+              {
+                "h": "What it doesn't promise",
+                "p": [
+                  "The check only reads. Nothing changes on the NAS unless you choose to block an address and confirm it.",
+                  "It never says a NAS is safe, only that it found nothing. It isn't an antivirus, and it runs when you open the app, not all the time in the background."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Where do the results go?",
+                "They stay on your phone. The app downloads lists of known flaws and bad addresses from this site, and you can turn that off."
+              ],
+              [
+                "Do I need an administrator account?",
+                "Yes. DSM shows these settings only to administrators."
+              ],
+              [
+                "Is QuickConnect safe to use?",
+                "It doesn't need open ports in your router, which already helps. Strong passwords and two-step sign-in matter just as much, because the sign-in page can still be reached."
+              ],
+              [
+                "Can it block someone who attacks the NAS?",
+                "Yes. You choose the addresses, confirm, and DSM blocks them for 30 days through Auto Block."
+              ]
+            ]
+          },
+          "ro": {
+            "name": "Cât de expus e NAS-ul tău Synology?",
+            "about": "Ce se vede din internet și cum închizi.",
+            "title": "Verificare de securitate pentru NAS Synology | Cattdeck",
+            "desc": "Vezi ce arată NAS-ul Synology spre internet, ce conturi sunt slabe și cine îți încearcă parola. Verificarea rulează pe telefonul Android. Gratuit.",
+            "h1": "Verifică cât de expus e NAS-ul tău Synology",
+            "lead": "Un port deschis, un administrator fără verificare în doi pași, un link de partajare uitat. Cattdeck le caută de pe telefon și îți spune ce să faci cu fiecare.",
+            "shot": "Verificarea de securitate din Cattdeck, cu ce a găsit și de ce contează",
+            "sections": [
+              {
+                "h": "La ce se uită",
+                "dl": [
+                  [
+                    "Ce se vede din internet",
+                    "Servicii deschise, DSM fără HTTPS, reverse proxy fără reguli de acces, linkuri de partajare fără parolă."
+                  ],
+                  [
+                    "Conturile",
+                    "Administratori fără verificare în doi pași, conturi pe care nu le folosește nimeni, reguli slabe pentru parole, Auto Block oprit."
+                  ],
+                  [
+                    "Setările",
+                    "Firewall, certificate, versiuni vechi de TLS și SMB, SSH pe portul obișnuit, NFS deschis și FTP anonim."
+                  ],
+                  [
+                    "Programele",
+                    "DSM și pachete cu breșe cunoscute, actualizări oprite."
+                  ],
+                  [
+                    "Docker",
+                    "Containere deschise spre internet, privilegiate sau cu acces la socketul Docker ori la folderele de sistem."
+                  ],
+                  [
+                    "Copiile de siguranță",
+                    "Snapshot-uri lipsă, copii eșuate sau vechi, copii ținute doar pe același NAS."
+                  ],
+                  [
+                    "Conectările",
+                    "Parole greșite, o intrare după multe încercări, adrese neobișnuite."
+                  ],
+                  [
+                    "Security Advisor",
+                    "Rezultatele lui din DSM sunt în aceeași listă și îi poți porni scanarea de pe telefon."
+                  ]
+                ]
+              },
+              {
+                "h": "Cinci lucruri de făcut întâi",
+                "steps": [
+                  "Pornește verificarea în doi pași pentru fiecare administrator.",
+                  "Pornește Auto Block, ca o adresă care tot ghicește parola să fie oprită.",
+                  "Închide porturile redirecționate în router de care nu mai ai nevoie. Folosește în loc un VPN sau QuickConnect.",
+                  "Lasă DSM să instaleze singur actualizările importante.",
+                  "Ține o copie de siguranță în altă parte decât pe NAS și verifică dacă încă se face."
+                ]
+              },
+              {
+                "h": "Ce nu promite",
+                "p": [
+                  "Verificarea doar citește. Pe NAS nu se schimbă nimic decât dacă alegi tu să blochezi o adresă și confirmi.",
+                  "Nu spune niciodată că un NAS e sigur, doar că n-a găsit nimic. Nu e un antivirus și rulează când deschizi aplicația, nu tot timpul în fundal."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Unde ajung rezultatele?",
+                "Rămân pe telefon. Aplicația descarcă de pe acest site liste cu breșe cunoscute și adrese rău famate, iar descărcarea se poate opri."
+              ],
+              [
+                "Am nevoie de un cont de administrator?",
+                "Da. DSM arată setările acestea doar administratorilor."
+              ],
+              [
+                "E sigur să folosesc QuickConnect?",
+                "Nu cere porturi deschise în router, ceea ce ajută deja. Contează la fel de mult parolele bune și verificarea în doi pași, pentru că pagina de conectare se poate deschide din afară."
+              ],
+              [
+                "Poate bloca pe cineva care atacă NAS-ul?",
+                "Da. Alegi adresele, confirmi, iar DSM le blochează 30 de zile prin Auto Block."
+              ]
+            ]
+          },
+          "ru": {
+            "name": "Насколько открыт ваш Synology NAS?",
+            "about": "Что видно из интернета и как это закрыть.",
+            "title": "Проверка безопасности Synology NAS с телефона | Cattdeck",
+            "desc": "Узнайте, что Synology NAS показывает в интернет, какие учётные записи слабые и кто подбирает пароль. Проверка идёт на телефоне Android. Бесплатно.",
+            "h1": "Проверьте, насколько открыт ваш Synology NAS",
+            "lead": "Открытый порт, администратор без двухэтапной проверки, забытая ссылка общего доступа. Cattdeck ищет их с телефона и подсказывает, что делать с каждой находкой.",
+            "shot": "Проверка безопасности в Cattdeck: что найдено и почему это важно",
+            "sections": [
+              {
+                "h": "Что она проверяет",
+                "dl": [
+                  [
+                    "Что видно из интернета",
+                    "Открытые службы, DSM без HTTPS, обратный прокси без правил доступа, ссылки без пароля."
+                  ],
+                  [
+                    "Учётные записи",
+                    "Администраторы без двухэтапной проверки, неиспользуемые записи, слабые требования к паролям, отключённая автоблокировка."
+                  ],
+                  [
+                    "Настройки",
+                    "Брандмауэр, сертификаты, старые версии TLS и SMB, SSH на обычном порту, открытый NFS и анонимный FTP."
+                  ],
+                  [
+                    "Программы",
+                    "DSM и пакеты с известными уязвимостями, отключённые обновления."
+                  ],
+                  [
+                    "Docker",
+                    "Контейнеры, открытые в интернет, привилегированные или с доступом к сокету Docker и системным папкам."
+                  ],
+                  [
+                    "Резервные копии",
+                    "Нет снимков, копии с ошибками или устаревшие, копии только на том же NAS."
+                  ],
+                  [
+                    "Входы",
+                    "Неверные пароли, вход после многих ошибок, необычные адреса."
+                  ],
+                  [
+                    "Security Advisor",
+                    "Его результаты из DSM попадают в тот же список, а проверку можно запустить с телефона."
+                  ]
+                ]
+              },
+              {
+                "h": "С чего начать: пять шагов",
+                "steps": [
+                  "Включите двухэтапную проверку для каждого администратора.",
+                  "Включите автоблокировку, чтобы адрес, который подбирает пароль, был остановлен.",
+                  "Закройте в роутере проброшенные порты, которые больше не нужны. Вместо них используйте VPN или QuickConnect.",
+                  "Разрешите DSM самостоятельно устанавливать важные обновления.",
+                  "Храните резервную копию не только на NAS и проверяйте, что она по-прежнему создаётся."
+                ]
+              },
+              {
+                "h": "Чего она не обещает",
+                "p": [
+                  "Проверка только читает. На NAS ничего не меняется, пока вы сами не решите заблокировать адрес и не подтвердите это.",
+                  "Она никогда не говорит, что NAS в безопасности, только что ничего не найдено. Это не антивирус, и работает она, когда вы открываете приложение, а не постоянно в фоне."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Куда попадают результаты?",
+                "Они остаются на телефоне. Приложение скачивает с этого сайта списки известных уязвимостей и подозрительных адресов, и это можно отключить."
+              ],
+              [
+                "Нужна ли учётная запись администратора?",
+                "Да. DSM показывает эти настройки только администраторам."
+              ],
+              [
+                "Безопасен ли QuickConnect?",
+                "Ему не нужны открытые порты в роутере, и это уже плюс. Не менее важны надёжные пароли и двухэтапная проверка: страница входа всё равно доступна извне."
+              ],
+              [
+                "Можно ли заблокировать того, кто атакует NAS?",
+                "Да. Выберите адреса, подтвердите, и DSM заблокирует их на 30 дней через автоблокировку."
+              ]
+            ]
+          }
+        },
+        {
+          "id": "synology-remote-access",
+          "shot": {
+            "file": "cattdeck-files",
+            "phone": true,
+            "dark": true
+          },
+          "en": {
+            "name": "Reach your Synology NAS from anywhere",
+            "about": "QuickConnect, Tailscale or your own domain: how to choose.",
+            "title": "Access a Synology NAS remotely from Android | Cattdeck",
+            "desc": "Three ways to reach your Synology NAS from your phone when you're away: QuickConnect, Tailscale or your own domain. How to choose and set up each one.",
+            "h1": "Your Synology NAS, when you aren't at home",
+            "lead": "There are three good ways to reach a Synology NAS from your phone. Here is how they differ, and how to use each one with Cattdeck.",
+            "shot": "Files on the NAS, opened from the phone",
+            "sections": [
+              {
+                "h": "Three ways to connect",
+                "dl": [
+                  [
+                    "QuickConnect",
+                    "The easiest. You choose an ID in DSM and write it in the app, with no ports to open. When a direct link isn't possible, the traffic goes through Synology's relay and is slower."
+                  ],
+                  [
+                    "A VPN such as Tailscale",
+                    "The most closed. The phone and the NAS are in the same private network, and the NAS isn't visible to anyone else on the internet."
+                  ],
+                  [
+                    "Your own domain",
+                    "For people who already have a domain and a reverse proxy. The most freedom, and the most to look after: certificates, access rules and updates."
+                  ]
+                ]
+              },
+              {
+                "h": "With QuickConnect",
+                "steps": [
+                  "In DSM, open Control Panel, External Access, QuickConnect.",
+                  "Turn it on, sign in to your Synology Account and choose an ID.",
+                  "In Cattdeck, write that ID instead of an address, then sign in with your DSM account."
+                ]
+              },
+              {
+                "h": "With Tailscale",
+                "steps": [
+                  "Install Tailscale on the NAS from Package Center, and on the phone from Google Play.",
+                  "Sign in to both with the same account.",
+                  "In Cattdeck, write the NAS address from Tailscale. The first time, the app shows you the certificate of the NAS and asks whether you trust it."
+                ]
+              },
+              {
+                "h": "At home and away, without switching",
+                "p": [
+                  "You can give Cattdeck two addresses for the same NAS: one for home and one for everywhere else. At home it can also find the NAS by itself.",
+                  "Every connection is encrypted. If you write an address with http, the app changes it to https."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Do I have to open ports in the router?",
+                "Not for QuickConnect or Tailscale. With your own domain, usually yes."
+              ],
+              [
+                "Does my data pass through your servers?",
+                "No. Files and passwords go between your phone and your NAS. With QuickConnect, the connection may pass through Synology's relay. Only alerts, if you turn them on, go through our relay."
+              ],
+              [
+                "Does two-step sign-in work?",
+                "Yes, with the 6-digit code. After the first one, the phone is remembered."
+              ],
+              [
+                "Can I turn on a NAS that is off?",
+                "No. Cattdeck can restart it or shut it down, but it can't wake it. DS finder from Synology can do that."
+              ]
+            ]
+          },
+          "ro": {
+            "name": "Ajungi la NAS-ul Synology de oriunde",
+            "about": "QuickConnect, Tailscale sau domeniul tău: cum alegi.",
+            "title": "Acces la NAS Synology de la distanță, de pe Android",
+            "desc": "Trei feluri de a ajunge de pe telefon la NAS-ul Synology când ești plecat: QuickConnect, Tailscale sau domeniul tău. Cum alegi și cum le pornești.",
+            "h1": "NAS-ul tău Synology, când nu ești acasă",
+            "lead": "Sunt trei căi bune de a ajunge la un NAS Synology de pe telefon. Iată prin ce diferă și cum folosești fiecare cu Cattdeck.",
+            "shot": "Fișierele de pe NAS, deschise de pe telefon",
+            "sections": [
+              {
+                "h": "Trei feluri de conectare",
+                "dl": [
+                  [
+                    "QuickConnect",
+                    "Cel mai simplu. Alegi un ID în DSM și îl scrii în aplicație, fără porturi de deschis. Când legătura directă nu e posibilă, traficul trece prin releul Synology și merge mai încet."
+                  ],
+                  [
+                    "Un VPN precum Tailscale",
+                    "Cel mai închis. Telefonul și NAS-ul sunt în aceeași rețea privată, iar NAS-ul nu se vede din internet pentru nimeni altcineva."
+                  ],
+                  [
+                    "Domeniul tău",
+                    "Pentru cine are deja un domeniu și un reverse proxy. Cea mai multă libertate și cele mai multe de îngrijit: certificate, reguli de acces, actualizări."
+                  ]
+                ]
+              },
+              {
+                "h": "Cu QuickConnect",
+                "steps": [
+                  "În DSM, deschide Control Panel, External Access, QuickConnect.",
+                  "Pornește-l, conectează-te la contul Synology și alege un ID.",
+                  "În Cattdeck, scrie acel ID în locul adresei, apoi conectează-te cu contul tău din DSM."
+                ]
+              },
+              {
+                "h": "Cu Tailscale",
+                "steps": [
+                  "Instalează Tailscale pe NAS din Package Center și pe telefon din Google Play.",
+                  "Conectează-te în ambele cu același cont.",
+                  "În Cattdeck, scrie adresa NAS-ului din Tailscale. Prima dată, aplicația îți arată certificatul NAS-ului și te întreabă dacă ai încredere în el."
+                ]
+              },
+              {
+                "h": "Acasă și plecat, fără să schimbi nimic",
+                "p": [
+                  "Poți da aplicației două adrese pentru același NAS: una de acasă și una pentru restul locurilor. Acasă poate găsi NAS-ul și singură.",
+                  "Orice legătură e criptată. Dacă scrii o adresă cu http, aplicația o schimbă în https."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Trebuie să deschid porturi în router?",
+                "Pentru QuickConnect și Tailscale, nu. Cu domeniul tău, de obicei da."
+              ],
+              [
+                "Datele mele trec prin serverele voastre?",
+                "Nu. Fișierele și parolele merg între telefon și NAS. Cu QuickConnect, legătura poate trece prin releul Synology. Doar alertele, dacă le pornești, trec prin releul nostru."
+              ],
+              [
+                "Merge verificarea în doi pași?",
+                "Da, cu codul de 6 cifre. După primul, telefonul e ținut minte."
+              ],
+              [
+                "Pot porni un NAS oprit?",
+                "Nu. Cattdeck îl poate reporni sau opri, dar nu îl poate trezi. DS finder de la Synology poate."
+              ]
+            ]
+          },
+          "ru": {
+            "name": "Synology NAS из любого места",
+            "about": "QuickConnect, Tailscale или свой домен: как выбрать.",
+            "title": "Удалённый доступ к Synology NAS с Android | Cattdeck",
+            "desc": "Три способа подключиться к Synology NAS с телефона вне дома: QuickConnect, Tailscale или свой домен. Как выбрать и как настроить каждый из них.",
+            "h1": "Ваш Synology NAS, когда вы не дома",
+            "lead": "Есть три хороших способа подключиться к Synology NAS с телефона. Вот чем они отличаются и как пользоваться каждым вместе с Cattdeck.",
+            "shot": "Файлы на NAS, открытые с телефона",
+            "sections": [
+              {
+                "h": "Три способа подключения",
+                "dl": [
+                  [
+                    "QuickConnect",
+                    "Самый простой. Вы выбираете ID в DSM и вводите его в приложении, порты открывать не нужно. Если прямое соединение невозможно, трафик идёт через ретранслятор Synology и работает медленнее."
+                  ],
+                  [
+                    "VPN, например Tailscale",
+                    "Самый закрытый. Телефон и NAS находятся в одной частной сети, и больше никто в интернете NAS не видит."
+                  ],
+                  [
+                    "Собственный домен",
+                    "Для тех, у кого уже есть домен и обратный прокси. Больше всего свободы и больше всего забот: сертификаты, правила доступа, обновления."
+                  ]
+                ]
+              },
+              {
+                "h": "Через QuickConnect",
+                "steps": [
+                  "В DSM откройте «Панель управления», «Внешний доступ», QuickConnect.",
+                  "Включите его, войдите в учётную запись Synology и выберите ID.",
+                  "В Cattdeck введите этот ID вместо адреса и войдите с учётной записью DSM."
+                ]
+              },
+              {
+                "h": "Через Tailscale",
+                "steps": [
+                  "Установите Tailscale на NAS из «Центра пакетов» и на телефон из Google Play.",
+                  "Войдите в оба с одной и той же учётной записью.",
+                  "В Cattdeck введите адрес NAS из Tailscale. В первый раз приложение покажет сертификат NAS и спросит, доверяете ли вы ему."
+                ]
+              },
+              {
+                "h": "Дома и в дороге без переключений",
+                "p": [
+                  "Для одного NAS можно указать два адреса: домашний и для всех остальных мест. Дома приложение может найти NAS и само.",
+                  "Любое соединение зашифровано. Если ввести адрес с http, приложение заменит его на https."
+                ]
+              }
+            ],
+            "ask": [
+              [
+                "Нужно ли открывать порты в роутере?",
+                "Для QuickConnect и Tailscale нет. С собственным доменом обычно да."
+              ],
+              [
+                "Проходят ли мои данные через ваши серверы?",
+                "Нет. Файлы и пароли идут между телефоном и NAS. При QuickConnect соединение может идти через ретранслятор Synology. Только уведомления, если вы их включите, проходят через наш ретранслятор."
+              ],
+              [
+                "Работает ли двухэтапная проверка?",
+                "Да, с 6-значным кодом. После первого раза телефон запоминается."
+              ],
+              [
+                "Можно ли включить выключенный NAS?",
+                "Нет. Cattdeck может перезагрузить или выключить NAS, но не разбудить его. Это умеет DS finder от Synology."
+              ]
+            ]
+          }
+        }
       ],
       "legal": "synology"
     },
@@ -509,6 +1867,8 @@
     "facts": { "en": "Good to know", "ro": "Bine de știut", "ru": "Полезно знать" },
     "all": { "en": "All apps", "ro": "Toate aplicațiile", "ru": "Все приложения" },
     "others": { "en": "See the others too", "ro": "Vezi-le și pe celelalte", "ru": "Посмотрите и остальные" },
+    "asked": {"en": "Questions people ask", "ro": "Întrebări frecvente", "ru": "Частые вопросы"},
+    "guides": {"en": "What you can do with {name}", "ro": "Ce poți face cu {name}", "ru": "Что можно делать с {name}"},
     "ask": { "en": "Found a bug or have a question? Write to us.", "ro": "Dacă ai o întrebare sau ai găsit un bug, scrie-ne.", "ru": "Есть вопрос или нашли ошибку? Напишите нам." },
     "still": { "en": "Pause motion", "ro": "Oprește mișcarea", "ru": "Остановить движение" },
     "resume": { "en": "Resume motion", "ro": "Pornește mișcarea", "ru": "Включить движение" },

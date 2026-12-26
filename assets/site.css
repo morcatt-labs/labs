@@ -212,6 +212,33 @@ code { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius:
 .others b { display: block; color: var(--text); font-size: 1.1875rem; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .others a:hover b { color: var(--accent); }
 .others a:active b { color: var(--accent-press); }
+/* Guides: one question, answered */
+.asked, .part { padding: 48px 0; }
+.asked h2, .part h2, .guides h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); max-width: 26ch; }
+.asked dl, .part dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px 56px; margin-top: 32px; }
+.asked dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.asked dd, .part dd, .part p { color: var(--text-2); margin-top: 6px; max-width: 58ch; }
+.part h2 + p { margin-top: 18px; }
+.part p + p { margin-top: 14px; }
+.part .steps p { color: var(--text); margin: 0; }
+.part table { margin-top: 28px; table-layout: fixed; }
+.part th, .part td { overflow-wrap: break-word; hyphens: auto; }
+.part thead th:first-child { width: 38%; }
+.part td { color: var(--text-2); }
+.part .small { margin-top: 20px; }
+.guides { padding: 56px 0 24px; }
+.guides ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px 56px; margin-top: 20px; }
+.guide .guides ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.guides a { display: block; padding: 14px 0; text-decoration: none; }
+.guides b { display: block; font-size: 1.1875rem; line-height: 1.35; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.guides span { display: block; margin-top: 6px; color: var(--text-2); max-width: 46ch; }
+.guides a:hover b { color: var(--accent); }
+.guides a:active b { color: var(--accent-press); }
+.guide .intro { padding-bottom: 32px; }
+.open { display: grid; grid-template-columns: minmax(0, 640px) 340px; gap: 56px clamp(56px, 9vw, 130px); align-items: center; margin-top: 24px; }
+.guide .txt h1 { font-size: clamp(2.125rem, 4.2vw, 3.5rem); line-height: 1.06; letter-spacing: -.035em; max-width: 18ch; }
+.guide .what { max-width: 46ch; }
+.fine { padding: 32px 0 0; }
 .lost section { padding-top: 180px; padding-bottom: 80px; max-width: 1264px; }
 .lost section p { margin-top: 24px; font-size: 1.25rem; color: var(--text-2); max-width: 44ch; }
 
@@ -387,6 +414,8 @@ tbody tr { border-top: 1px solid rgb(238 240 243 / .1); }
   .split { margin-top: 28px; }
   .pics { position: static; }
   .others ul { display: grid; }
+  .open { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .asked, .part { padding: 32px 0; }
   .editions { padding: 44px 0; }
   .editions td, .editions thead th:not(:first-child) { width: 84px; }
   th, td { padding-right: 10px; }

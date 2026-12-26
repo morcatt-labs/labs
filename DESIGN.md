@@ -85,7 +85,7 @@ Rules for all of them:
 
 ## Texts
 
-Short and plain, "we" for the lab, no jokes, no exclamation marks, no long dashes. No numbers that aren't on the app's own page. No fixed number of apps anywhere. English, Romanian and Russian say the same thing. In Russian, "вы" has a small letter. No person, city or country: only "Based in Europe".
+Short and plain, "we" for the lab, no jokes, no exclamation marks, no long dashes. No numbers that aren't on the app's own page. No fixed number of apps anywhere. English, Romanian and Russian say the same thing. In Russian, "вы" has a small letter. No person, city, country or continent.
 
 Screenshots are real, with made-up data from the apps themselves. A CattSEO screen that shows the Pro edition says so.
 
@@ -98,6 +98,15 @@ Privacy, support and documentation are plain pages with the same header and foot
 - Their text is in their own `index.html`, between the two `text` comments. Edit it there, then run the script.
 - The names on the receipt come from `morcatt.com/cattdeck/support/`, where the donation server writes them. That page must keep its `supporters` block.
 - Prices and the free and Pro table are in `content/apps.json`, under `editions`.
+
+## Guides
+
+A guide answers one question that people search for, such as Docker on a Synology NAS or an alternative to DS finder. It has its own address under the app, `cattdeck/<guide>/`, in all three languages.
+
+- The text is in `content/apps.json`, under `guides`, and only says what the app really does. Each guide also says what the app doesn't do.
+- Two pages never answer the same question. The page of the app itself answers "Synology app for Android".
+- A comparison with another app follows that app's own documentation, and names the version and the day it was read.
+- `seo` holds the title and the description of the app's page for search engines: a title of at most 60 characters, a description of at most 158.
 
 ## Adding an app
 

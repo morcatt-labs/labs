@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synology NAS monitoring on Android: temperature, drives</title>
+<meta name="description" content="See your Synology NAS temperature, drive health, processor, memory and storage on your Android phone, with a home screen widget and DSM alerts.">
+<link rel="canonical" href="https://labs.morcatt.com/cattdeck/synology-nas-monitoring/">
+<link rel="alternate" hreflang="en" href="https://labs.morcatt.com/cattdeck/synology-nas-monitoring/">
+<link rel="alternate" hreflang="ro" href="https://labs.morcatt.com/ro/cattdeck/synology-nas-monitoring/">
+<link rel="alternate" hreflang="ru" href="https://labs.morcatt.com/ru/cattdeck/synology-nas-monitoring/">
+<link rel="alternate" hreflang="x-default" href="https://labs.morcatt.com/cattdeck/synology-nas-monitoring/">
+<script>
+/* Language: a first visit goes to the visitor's own language, when the site has it. English is
+   the default. A language picked by hand is remembered and wins. */
+(function () {
+  var d = document.documentElement, have = ['ro', 'ru'], lost = d.hasAttribute('data-lost'), want = '', list, i, code;
+  d.classList.add('js');
+  if (lost) want = (location.pathname.match(/^\/([a-z]{2})\//) || [])[1] || '';
+  if (have.indexOf(want) < 0) {
+    want = '';
+    try { want = localStorage.getItem('lang') || ''; } catch (e) {}
+  }
+  if (!want) {
+    list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (i = 0; i < list.length && !want; i++) {
+      code = String(list[i]).slice(0, 2).toLowerCase();
+      if (code === 'mo') code = 'ro';
+      if (code === 'en' || have.indexOf(code) > -1) want = code;
+    }
+  }
+  if (have.indexOf(want) > -1) location.replace('/' + want + (lost ? '/404/' : location.pathname + location.search + location.hash));
+})();
+</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morcatt Labs">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Synology NAS monitoring on Android: temperature, drives">
+<meta property="og:description" content="See your Synology NAS temperature, drive health, processor, memory and storage on your Android phone, with a home screen widget and DSM alerts.">
+<meta property="og:url" content="https://labs.morcatt.com/cattdeck/synology-nas-monitoring/">
+<meta property="og:image" content="https://labs.morcatt.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Morcatt Labs", "item": "https://labs.morcatt.com/"}, {"@type": "ListItem", "position": 2, "name": "Cattdeck", "item": "https://labs.morcatt.com/cattdeck/"}, {"@type": "ListItem", "position": 3, "name": "Monitoring your Synology NAS", "item": "https://labs.morcatt.com/cattdeck/synology-nas-monitoring/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="mark" href="/"><svg width="28" height="23" viewBox="16 22 68 56" aria-hidden="true"><path fill="#eef0f3" d="M16 22h19l28 27H44z"/><path fill="#eef0f3" opacity=".56" d="M44 51h19L35 78H16z"/><path fill="#3fd08a" d="M57 67h27v11H57z"/></svg>Morcatt Labs</a><nav class="langs" aria-label="Language"><a href="/cattdeck/synology-nas-monitoring/" hreflang="en" lang="en" data-lang="en" aria-current="true"><span aria-hidden="true">EN</span><span class="sr">English</span></a><a href="/ro/cattdeck/synology-nas-monitoring/" hreflang="ro" lang="ro" data-lang="ro"><span aria-hidden="true">RO</span><span class="sr">Română</span></a><a href="/ru/cattdeck/synology-nas-monitoring/" hreflang="ru" lang="ru" data-lang="ru"><span aria-hidden="true">RU</span><span class="sr">Русский</span></a></nav></div></header>
+<main id="main" class="one guide" style="--glow:#3f8cff">
+<section class="intro"><div class="wrap">
+<p class="back"><a href="/cattdeck/"><img class="icon" src="/img/cattdeck.webp" alt="" width="40" height="40">Cattdeck</a></p>
+<div class="open"><div class="txt"><h1>Know how your Synology NAS is doing</h1><p class="what">Temperature, drives, processor, memory and free space on one screen. If DSM has something to say, your phone tells you.</p><p class="go"><a class="btn" href="https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck">Get it on Google Play</a><a class="lnk" href="/cattdeck/">More about Cattdeck</a></p></div><figure class="shot tall"><span class="body phone"><span class="edge"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="glass"><img src="/img/shots/cattdeck-drives-420.webp" srcset="/img/shots/cattdeck-drives-420.webp 420w, /img/shots/cattdeck-drives-720.webp 720w" sizes="300px" width="720" height="1560" alt="Storage, drive temperature and UPS on the Home screen" decoding="async"></span></span><figcaption>Storage, drive temperature and UPS on the Home screen</figcaption></figure></div></div></section>
+<section class="part"><div class="wrap"><h2>What you see</h2><dl><div><dt>Temperature</dt><dd>Of the whole NAS and of every drive.</dd></div><div><dt>Drive health</dt><dd>S.M.A.R.T. values, hours of use, bad sectors and past tests. You can start a quick or an extended test.</dd></div><div><dt>Processor, memory, network</dt><dd>Refreshed every 5 seconds while the app is open.</dd></div><div><dt>Storage</dt><dd>How full each volume is and how the storage pools are.</dd></div><div><dt>UPS</dt><dd>Whether the NAS runs on mains power or on battery, and how much is left.</dd></div><div><dt>Your own order</dt><dd>Choose which cards stay on the Home screen, and pin the containers you care about.</dd></div></dl></div></section>
+<section class="part"><div class="wrap"><h2>When you aren&#x27;t looking</h2><dl><div><dt>Home screen widget</dt><dd>Status, temperature and used space, and when you make it wider, processor, memory and containers. It refreshes about every 15 minutes; Android may delay it to save battery.</dd></div><div><dt>Alerts from DSM</dt><dd>A failing drive, a full volume, a power cut: what DSM reports reaches your phone within seconds. You turn it on with one switch. It needs DSM 7.2 or newer and an administrator account.</dd></div></dl></div></section>
+<section class="part"><div class="wrap"><h2>What it doesn&#x27;t do</h2><p>Cattdeck shows how things are now. It doesn&#x27;t keep months of graphs; for that, tools such as Grafana are a better fit, and you can check their containers from the app too.</p></div></section>
+<section class="asked"><div class="wrap"><h2>Questions people ask</h2><dl><div><dt>What temperature is normal for a NAS drive?</dt><dd>It depends on the drive. The maker&#x27;s data sheet gives the limits, and DSM warns you when a drive gets too hot. In Cattdeck you see each drive&#x27;s temperature, so you notice when one runs warmer than the others.</dd></div><div><dt>Does it use the phone&#x27;s battery in the background?</dt><dd>Only for the widget, about every 15 minutes, if you add it. Alerts are sent by the NAS, so the phone doesn&#x27;t have to keep asking.</dd></div><div><dt>Do the alerts pass through your servers?</dt><dd>Yes, through a small Morcatt Labs relay and Google&#x27;s notification service. The relay keeps nothing. If you don&#x27;t turn the alerts on, neither is used.</dd></div><div><dt>Can I watch more than one NAS?</dt><dd>Yes. Add each one and switch between them with one tap. The widget shows the one you use now.</dd></div></dl></div></section>
+<nav class="guides" aria-labelledby="guides"><div class="wrap"><h2 id="guides">What you can do with Cattdeck</h2><ul><li><a href="/cattdeck/synology-docker-android/"><b>Synology Docker from your phone</b><span>Start, stop and update containers, and read their logs.</span></a></li><li><a href="/cattdeck/ds-finder-alternative/"><b>Cattdeck and DS finder</b><span>What each app does, and when you need both.</span></a></li><li><a href="/cattdeck/synology-nas-security/"><b>Is your Synology NAS exposed?</b><span>What can be seen from the internet, and how to close it.</span></a></li><li><a href="/cattdeck/synology-remote-access/"><b>Reach your Synology NAS from anywhere</b><span>QuickConnect, Tailscale or your own domain: how to choose.</span></a></li></ul></div></nav>
+<section class="fine"><div class="wrap"><p class="legal">Synology and DSM are trademarks of Synology Inc. Android and Google Play are trademarks of Google LLC. Cattdeck is an independent app.</p></div></section>
+<section class="end"><div class="wrap"><svg class="cat peek" viewBox="250 160 432 300" aria-hidden="true" focusable="false" data-cat>
+<defs>
+<linearGradient id="pfur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222a33"/><stop offset=".55" stop-color="#0c0f13"/></linearGradient>
+<radialGradient id="piris" cx=".5" cy=".62" r=".62"><stop stop-color="#b9ffdc"/><stop offset=".45" stop-color="#3fd08a"/><stop offset="1" stop-color="#0f6a43"/></radialGradient>
+<clipPath id="pel"><path data-p="lidl" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath><clipPath id="per"><path data-p="lidr" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z"/></clipPath>
+</defs>
+
+<g data-p="head">
+<g data-p="earl"><path d="M318 312C298 262 292 200 316 180C352 188 400 214 428 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M332 276C320 244 318 220 326 208C350 216 372 230 388 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<g data-p="earr"><path d="M614 312C634 262 640 200 616 180C580 188 532 214 504 248Z" fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/><path d="M600 276C612 244 614 220 606 208C582 216 560 230 544 246Z" fill="#3fd08a" fill-opacity=".2"/></g>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330C628 408 578 456 466 456S304 408 314 330Z" fill="url(#pfur)"/>
+<path d="M314 330C296 256 370 230 466 230S636 256 618 330" fill="none" stroke="#8df0c1" stroke-opacity=".34" stroke-width="3"/>
+<g data-p="face">
+<g transform="translate(390 330)"><g clip-path="url(#pel)"><circle r="54" fill="url(#piris)"/><g data-p="pupl"><ellipse data-p="pl" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rimt" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(542 330)"><g clip-path="url(#per)"><circle r="54" fill="url(#piris)"/><g data-p="pupr"><ellipse data-p="pr" rx="15" ry="31" fill="#05080a"/><circle cx="-9" cy="-14" r="8" fill="#fff"/><circle cx="8" cy="12" r="4" fill="#fff" fill-opacity=".7"/></g></g><path data-p="rims" d="M-48 0Q0 -72 48 0Q0 64 -48 0Z" fill="none" stroke="#dffbee" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M451 374h30q6 0 2 6l-12 12q-5 4-10 0l-12-12q-4-6 2-6z" fill="#dffbee"/>
+<path data-p="mouth" d="M466 390v8M466 398q-6 8 -18 8t-13.6 -6.4M466 398q6 8 18 8t13.6 -6.4" fill="none" stroke="#dffbee" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse data-p="oh" cx="466" cy="414" rx="0" ry="0" fill="#05080a" stroke="#dffbee" stroke-width="5"/>
+<g data-p="whl"><path d="M352 384l-66-12M354 402l-62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+<g data-p="whr"><path d="M580 384l66-12M578 402l62 8" stroke="#dffbee" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+</g></g>
+<g fill="url(#pfur)" stroke="#8df0c1" stroke-opacity=".5" stroke-width="3"><path d="M296 462c-8-46 74-46 70 0z"/><path d="M566 462c-4-46 78-46 70 0z"/></g>
+</svg>
+<h2>Found a bug or have a question? Write to us.</h2><a class="mail" href="mailto:contact@morcatt.com">contact@morcatt.com</a></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>© 2026 Morcatt Labs</p><p><button class="stop" type="button" hidden><span class="ball" aria-hidden="true"><svg viewBox="0 0 64 64"><g class="liq"><path class="w1" d="M-64 20q16 -7 32 0t32 0t32 0t32 0t32 0t32 0V110H-64Z"/><path class="w2" d="M-64 24q16 -7 32 0t32 0t32 0t32 0t32 0t32 0V110H-64Z"/><circle class="b1" cx="22" cy="58" r="2.6"/><circle class="b2" cx="42" cy="60" r="1.9"/></g><g class="ice"><path fill="#b9ecd2" d="M0 22L13 17L27 24L41 16L64 23V64H0Z"/><path fill="#e2f9ee" d="M13 17L27 24L18 40L0 34V22Z"/><path fill="#8fdcb8" d="M41 16L64 23V44L46 38Z"/><path fill="#d2f4e3" d="M27 24L41 16L46 38L32 50L18 40Z"/><path fill="#7fcfa9" d="M18 40L32 50L28 64H0V34Z"/><path fill="#a5e4c6" d="M32 50L46 38L64 44V64H28Z"/></g><path class="stopsign" d="M26 27v14M38 27v14"/><path class="gosign" d="M27 26L41 34L27 42Z"/><path class="shine" d="M12 24A24 24 0 0 1 26 10"/></svg></span><span class="says"><span class="flows">Pause motion</span><span class="frozen">Resume motion</span></span></button><a href="https://morcatt.com/">Custom software: morcatt.com</a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>
+</body>
+</html>
