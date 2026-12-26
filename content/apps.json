@@ -31,14 +31,14 @@
         { "href": "/cattdeck/support/#{lang}", "en": "Support Cattdeck", "ro": "Susține Cattdeck", "ru": "Поддержать Cattdeck" }
       ],
       "shots": [
-        { "file": "cattdeck-3", "translated": true, "en": "Docker containers, with the memory each one uses", "ro": "Containerele Docker, cu memoria folosită de fiecare", "ru": "Контейнеры Docker и память, которую занимает каждый" },
-        { "file": "cattdeck-2", "translated": true, "en": "Files on the NAS, with search and sorting", "ro": "Fișierele de pe NAS, cu căutare și sortare", "ru": "Файлы на NAS с поиском и сортировкой" },
-        { "file": "cattdeck-4", "translated": true, "en": "Control, with what needs your attention first", "ro": "Control, cu ce cere atenție pus primul", "ru": "Раздел управления: сначала то, что требует внимания" }
+        { "file": "cattdeck-home", "phone": true, "en": "The NAS at a glance: health, network, storage", "ro": "NAS-ul dintr-o privire: stare, rețea, spațiu", "ru": "NAS с первого взгляда: состояние, сеть, место" },
+        { "file": "cattdeck-files", "phone": true, "dark": true, "en": "Files on the NAS, with search and sorting", "ro": "Fișierele de pe NAS, cu căutare și sortare", "ru": "Файлы на NAS с поиском и сортировкой" },
+        { "file": "cattdeck-docker", "phone": true, "dark": true, "en": "Docker containers, with the memory each one uses", "ro": "Containerele Docker, cu memoria folosită de fiecare", "ru": "Контейнеры Docker и память, которую занимает каждый" }
       ],
       "more": {
         "title": { "en": "The things you'd open DSM for", "ro": "Lucrurile pentru care ai deschide DSM", "ru": "То, ради чего вы открываете DSM" },
         "row": [
-          { "file": "cattdeck-6", "translated": true, "en": "Disk health, with temperature and SMART tests", "ro": "Sănătatea discurilor, cu temperatură și teste SMART", "ru": "Состояние дисков: температура и тесты SMART" }
+          { "file": "cattdeck-drives", "phone": true, "en": "Storage and drives, with temperature and health", "ro": "Spațiul și discurile, cu temperatură și stare", "ru": "Место и диски: температура и состояние" }
         ]
       },
       "does": [

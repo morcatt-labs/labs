@@ -88,6 +88,7 @@ if (list) {
   });
   const fromHash = () => { const i = panels.findIndex(p => '#' + p.id === location.hash); if (i > -1) { select(i); shelf.scrollIntoView({ behavior: 'instant' }); } };
   shelf.classList.add('tabbed');
+  panels.forEach(p => { p.style.scrollMarginTop = p.getBoundingClientRect().top - shelf.getBoundingClientRect().top - 56 + 'px'; });   /* a link to an app lands on the title of the section */
   select(0); fromHash(); addEventListener('hashchange', fromHash);
   addEventListener('load', () => requestAnimationFrame(fromHash), { once: true });   /* after the browser's own jump */
   $$('.drop a').forEach((a, i) => a.addEventListener('click', e => {

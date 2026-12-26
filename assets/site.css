@@ -95,7 +95,7 @@ h1 { font-size: clamp(2.75rem, 6.2vw, 5.375rem); line-height: 1; letter-spacing:
 .world, .lean, .slabs { pointer-events: none; }
 .pick { pointer-events: auto; }
 .lean { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(6deg + var(--rx, 0deg))) rotateY(calc(-20deg + var(--ry, 0deg))); }
-.phones .world { height: 74cqw; }
+.phones .world { height: 76cqw; }
 .phones .lean { transform: rotateX(calc(3deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg)); }
 .slabs { position: absolute; inset: 0; transform-style: preserve-3d; }
 .slab { position: absolute; left: 50%; top: 50%; width: 76cqw; transform-style: preserve-3d; transform: translate(-50%, -50%) var(--at); }
@@ -103,19 +103,48 @@ h1 { font-size: clamp(2.75rem, 6.2vw, 5.375rem); line-height: 1; letter-spacing:
 .windows .slab[data-slot="1"] { --at: translate3d(1cqw, -5cqw, -14cqw); }
 .windows .slab[data-slot="2"] { --at: translate3d(10cqw, -17cqw, -38cqw); }
 .windows .slab[data-slot="3"] { --at: translate3d(19cqw, -29cqw, -62cqw); }
-.phones .slab { width: 30cqw; }
-.phones .slab[data-slot="0"] { --at: translate3d(0, 0, 9cqw); }
-.phones .slab[data-slot="1"] { --at: translate3d(-32cqw, 2cqw, -9cqw) rotateY(24deg); }
-.phones .slab[data-slot="2"] { --at: translate3d(32cqw, 2cqw, -9cqw) rotateY(-24deg); }
-.slab img { position: relative; width: 100%; border-radius: 1.6cqw; box-shadow: 0 0 0 1px rgb(238 240 243 / .22); }
-.phones .slab img { border-radius: 0; box-shadow: none; }
+.phones .slab { width: 30cqw; --u: .3cqw; }
+.phones .slab[data-slot="0"] { --at: translate3d(0, 0, 10cqw) rotateY(-15deg); }
+.phones .slab[data-slot="1"] { --at: translate3d(-34cqw, 2cqw, -9cqw) rotateY(36deg); }
+.phones .slab[data-slot="2"] { --at: translate3d(35cqw, 2cqw, -9cqw) rotateY(-36deg); }
+.body { display: block; position: relative; transform-style: preserve-3d; transition: transform .25s var(--ease); }
+.win img { position: relative; width: 100%; border-radius: 1.6cqw; box-shadow: 0 0 0 1px rgb(238 240 243 / .22); transition: box-shadow .2s; }
 .plate { position: absolute; inset: 0; border-radius: 1.6cqw; background: #2b3038; transform: translateZ(-1.3cqw); box-shadow: 0 5cqw 9cqw rgb(0 0 0 / .55), inset 0 0 0 1px rgb(238 240 243 / .25); }
 .plate::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #0b0d10; transform: translateZ(.65cqw); }
-.phones .plate { inset: -3.6cqw -1.1cqw -2.6cqw; border-radius: 4.4cqw; background: #0a0c0f; transform: translateZ(-.1cqw); }
+
+/* A phone. --u is a hundredth of its width. The edge is eight layers, one behind the other. */
+.phone { width: calc(100 * var(--u)); padding: calc(3.4 * var(--u)); }
+.edge, .edge i, .edge b { position: absolute; inset: 0; }
+.edge { transform-style: preserve-3d; }
+.edge i { border-radius: calc(12 * var(--u)); background: linear-gradient(118deg, #aab2bc, #59616b 22%, #3b4149 50%, #59616b 78%, #969ea8); transition: background-color .2s; }
+.edge i:nth-child(1) { inset: calc(.5 * var(--u)); transform: translateZ(calc(-10.4 * var(--u))); background: #23272d; box-shadow: 0 calc(16 * var(--u)) calc(26 * var(--u)) rgb(0 0 0 / .6); }
+.edge i:nth-child(2) { transform: translateZ(calc(-9.3 * var(--u))); }
+.edge i:nth-child(3) { transform: translateZ(calc(-8 * var(--u))); }
+.edge i:nth-child(4) { transform: translateZ(calc(-6.7 * var(--u))); }
+.edge i:nth-child(5) { transform: translateZ(calc(-5.4 * var(--u))); }
+.edge i:nth-child(6) { transform: translateZ(calc(-4.1 * var(--u))); }
+.edge i:nth-child(7) { transform: translateZ(calc(-2.8 * var(--u))); }
+.edge i:nth-child(8) { transform: translateZ(calc(-1.5 * var(--u))); }
+.edge b { inset: calc(38 * var(--u)) calc(-1 * var(--u)) auto auto; width: calc(3 * var(--u)); height: calc(25 * var(--u)); transform: translateZ(calc(-4.8 * var(--u))); transform-style: preserve-3d; }
+.edge b, .edge b::before, .edge b::after { border-radius: calc(1 * var(--u)); background: linear-gradient(#b4bcc6 0 58%, transparent 58% 66%, #b4bcc6 66%); }
+.edge b::before, .edge b::after { content: ""; position: absolute; inset: 0; }
+.edge b::before { transform: translateZ(calc(-1.2 * var(--u))); }
+.edge b::after { transform: translateZ(calc(-2.4 * var(--u))); }
+.glass { display: block; position: relative; overflow: hidden; padding-top: calc(2.6 * var(--u)); border-radius: calc(9 * var(--u)); background: #f1f0ef; box-shadow: 0 0 0 calc(2.5 * var(--u)) #07080a; }
+.dark .glass { background: #111113; }
+.glass img { width: 100%; }
+.glass::before { content: ""; position: absolute; z-index: 1; left: 50%; top: calc(2.4 * var(--u)); width: calc(4.4 * var(--u)); height: calc(4.4 * var(--u)); margin-left: calc(-2.2 * var(--u)); border-radius: 50%; background: radial-gradient(circle at 42% 38%, #33507a 0 12%, #07080a 34%); }
+.glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(112deg, rgb(255 255 255 / .16), transparent 24%); }
 .pick { position: absolute; inset: 0; width: 100%; border: 0; border-radius: 1.6cqw; background: none; cursor: pointer; transform: translateZ(1px); }
-.pick:hover { box-shadow: 0 0 0 3px var(--accent); }
-.pick:active { background: rgb(63 208 138 / .18); }
-.phones .pick { inset: -3.6cqw -1.1cqw -2.6cqw; border-radius: 4.4cqw; }
+.pick:focus-visible { outline: 0; }      /* the body itself lights up, below */
+.phones .pick { border-radius: calc(12 * var(--u)); }
+/* Under the pointer or in focus, the edge of the body turns green and the body comes forward. The button stays where it is, so it can't slip from under the pointer. */
+.slab:has(.pick:is(:hover, :focus-visible)) .body { transform: translate3d(0, -1cqw, 3cqw); }
+.slab:has(.pick:active) .body { transform: none; }
+.slab:has(.pick:is(:hover, :focus-visible)) .edge i { background: var(--accent); }
+.slab:has(.pick:is(:hover, :focus-visible)) .plate::before { background: var(--accent); }
+.slab:has(.pick:is(:hover, :focus-visible)) .edge i:last-of-type { box-shadow: 0 0 0 calc(.9 * var(--u)) var(--accent); }
+.slab:has(.pick:is(:hover, :focus-visible)) .win img { box-shadow: 0 0 0 3px var(--accent); }
 .tile { position: absolute; left: 0; bottom: 0; width: 15cqw; aspect-ratio: 1; transform-style: preserve-3d; transform: translate3d(6cqw, 0, 22cqw) rotateY(calc(14deg + var(--spin, 0deg))) rotateX(-6deg); }
 .phones .tile { transform: translate3d(6cqw, -1cqw, 20cqw) rotateY(calc(18deg + var(--spin, 0deg))) rotateX(-6deg); }
 .tile i, .tile img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 24%; }
@@ -157,13 +186,13 @@ dt { font-weight: 700; font-size: 1.1875rem; line-height: 1.35; }
 .pics { position: sticky; top: 32px; display: grid; gap: 32px; }
 .slim .pics { position: static; }
 figure { margin: 0; min-width: 0; }
-figcaption { color: var(--text-2); font-size: .9375rem; margin-top: 14px; }
+figcaption { position: relative; color: var(--text-2); font-size: .9375rem; margin-top: 14px; }
 .pour { position: relative; }
 .pour img, .shot img { width: 100%; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); }
 .pour canvas { position: absolute; left: 0; top: 0; width: 100%; border-radius: 16px; }
+.shot.tall { --u: min(2.9px, .76vw); max-width: 340px; perspective: 1300px; }
+.shot.tall .phone { margin: 8px 0 40px 14px; transform: rotateX(4deg) rotateY(-24deg); }
 .shot.tall img { border-radius: 0; box-shadow: none; }
-.shot.tall { max-width: 340px; }
-.shot.tall img { border: solid #0a0c0f; border-width: 26px 10px 20px; border-radius: 34px; background: #0a0c0f; }
 .how .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 72px; }
 .how h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
 #install { scroll-margin-top: 48px; }
@@ -318,10 +347,10 @@ tbody tr { border-top: 1px solid rgb(238 240 243 / .1); }
   .windows .slab[data-slot="0"] { --at: translate3d(0, 12cqw, 4cqw); }
   .windows .slab[data-slot="1"] { --at: translate3d(4cqw, -8cqw, -14cqw); }
   .windows .slab[data-slot="2"] { --at: translate3d(10cqw, -30cqw, -34cqw); }
-  .phones .world { height: 104cqw; }
-  .phones .slab { width: 46cqw; }
-  .phones .slab[data-slot="1"] { --at: translate3d(-31cqw, 0, -16cqw) rotateY(26deg); }
-  .phones .slab[data-slot="2"] { --at: translate3d(31cqw, 0, -16cqw) rotateY(-26deg); }
+  .phones .world { height: 112cqw; }
+  .phones .slab { width: 45cqw; --u: .45cqw; }
+  .phones .slab[data-slot="1"] { --at: translate3d(-34cqw, 0, -18cqw) rotateY(36deg); }
+  .phones .slab[data-slot="2"] { --at: translate3d(34cqw, 0, -18cqw) rotateY(-36deg); }
   .txt .what { font-size: 1.25rem; margin-top: 12px; }
   .txt .btn { width: 100%; }
   .intro { padding: 88px 0 32px; }

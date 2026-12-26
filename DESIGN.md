@@ -43,7 +43,7 @@ Lines of text stay under 75 characters.
 
 - Width 1264px, with 32px at the sides, 24px on a phone. The phone layout starts at 860px.
 - Buttons: 52px high, radius 26px. App buttons: 60px high, radius 30px. Everything that can be pressed is at least 44px high.
-- Screenshots: radius 16px, or 1.6% of the scene's width in the 3D scene. A phone screen keeps square corners inside a dark body with round ones, so nothing in it is cut.
+- Screenshots: radius 16px, or 1.6% of the scene's width in the 3D scene. A phone is a body with a metal edge, buttons and a camera. The screenshot is a whole phone screen, 9:19.5, with its own status bar; CSS only adds the camera. Under the pointer the edge of the body itself turns green, not a separate outline.
 - App icons: radius 24%. An icon that is a stamp has `"square": true` and stays square.
 
 ## The logo and the cat
@@ -102,7 +102,7 @@ Privacy, support and documentation are plain pages with the same header and foot
 ## Adding an app
 
 1. Put the icon in `img/<id>.webp` (256×256).
-2. Put the screenshots in `img/shots/`: `<file>-800.webp` and `<file>-1400.webp`, or for a phone app `<file>-<language>-420.webp` and `<file>-<language>-720.webp`.
+2. Put the screenshots in `img/shots/`: `<file>-800.webp` and `<file>-1400.webp`, or for a phone app `<file>-420.webp` and `<file>-720.webp`, 9:19.5, with `"phone": true` in the data, and `"dark": true` for a dark screen.
 3. Add the app to `content/apps.json`, in all three languages.
 4. Run `python3 -I .github/site/build.py`. It stops and says what is missing.
 
