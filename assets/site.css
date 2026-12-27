@@ -87,7 +87,10 @@ h1 { font-size: clamp(2.75rem, 6.2vw, 5.375rem); line-height: 1; letter-spacing:
 .txt .kind { color: var(--text-2); font-weight: 600; }
 .txt h3, .txt h1 { font-size: clamp(2.5rem, 4.8vw, 4rem); line-height: 1.02; letter-spacing: -.04em; margin-top: 4px; }
 .txt .what { font-size: 1.375rem; line-height: 1.38; letter-spacing: -.01em; margin-top: 18px; text-wrap: pretty; }
-.txt .who, .txt .state { color: var(--text-2); margin-top: 14px; max-width: 46ch; }
+.txt .who { color: var(--text-2); margin-top: 14px; max-width: 46ch; }
+/* the price and the version, for those who look for them; the version stays in one piece */
+.txt .state { color: var(--text-2); margin-top: 18px; font-size: .9375rem; line-height: 1.5; }
+.state span { display: inline-block; }
 
 /* The screens, taken apart in depth */
 .scene { container-type: inline-size; position: relative; min-width: 0; perspective: 1500px; touch-action: pan-y pinch-zoom; }

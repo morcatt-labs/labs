@@ -21,11 +21,11 @@
         "ru": "Для всех, у кого дома стоит Synology NAS. Приложение общается с NAS напрямую. Регистрироваться у нас не нужно, и мы не следим за вами."
       },
       "state": {
-        "en": "Free. Out on Android, iPhone comes next.",
-        "ro": "Gratuit. Disponibil pe Android, urmează iPhone.",
-        "ru": "Бесплатно. Уже на Android, следующим будет iPhone."
+        "en": "Free. iPhone comes next.",
+        "ro": "Gratuit. Urmează iPhone.",
+        "ru": "Бесплатно. Следующим будет iPhone."
       },
-      "get": { "href": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck", "en": "Get it on Google Play", "ro": "Ia-o din Google Play", "ru": "Скачать в Google Play" },
+      "get": { "href": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck", "en": "Get it on Google Play", "ro": "Descarcă din Google Play", "ru": "Скачать в Google Play" },
       "links": [
         { "href": "https://github.com/morcatt-labs/cattdeck-releases/releases/latest", "en": "APK on GitHub", "ro": "APK pe GitHub", "ru": "APK на GitHub" },
         { "href": "/cattdeck/privacy/#{lang}", "en": "Privacy policy", "ro": "Politica de confidențialitate", "ru": "Политика конфиденциальности" },
@@ -1575,7 +1575,7 @@
         "ru": "Для сайтов с посетителями на разных языках. Переводы остаются у вас, и по умолчанию у посетителей не загружается ничего лишнего."
       },
       "state": { "en": "Free edition on WordPress.org, plus a paid Pro edition.", "ro": "Ediție gratuită pe WordPress.org și o ediție Pro, plătită.", "ru": "Бесплатная версия на WordPress.org и платная Pro." },
-      "get": { "href": "https://wordpress.org/plugins/cattseo/", "en": "Get it on WordPress.org", "ro": "Ia-l de pe WordPress.org", "ru": "Скачать на WordPress.org" },
+      "get": { "href": "https://wordpress.org/plugins/cattseo/", "en": "Get it on WordPress.org", "ro": "Descarcă de pe WordPress.org", "ru": "Скачать на WordPress.org" },
       "links": [
         { "href": "#pricing", "en": "Pro features and prices", "ro": "Funcțiile Pro și prețuri", "ru": "Возможности Pro и цены" },
         { "href": "/cattseo/docs/", "en": "Documentation", "ro": "Documentație (engleză)", "ru": "Документация (на английском)" }

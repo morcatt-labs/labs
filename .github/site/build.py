@@ -322,7 +322,7 @@ class Page:
                 f'<p class="cap" aria-hidden="true">{e(app["shots"][0][self.lang])}</p></div>')
 
     def state(self, app):
-        return f'{self.t("version", v=app["version"], d=day(app["date"], self.lang))} {e(app["state"][self.lang])}'
+        return f'<p class="state">{e(app["state"][self.lang])} <span>{self.t("version", v=app["version"], d=day(app["date"], self.lang))}</span></p>'
 
     def get(self, app, here=False):
         href = app["get"]["href"]
@@ -342,8 +342,8 @@ class Page:
                 f'<div class="tabs" aria-label="{self.t("drops")}" data-prev="{self.t("prev")}" data-next="{self.t("next")}">{tabs}</div>\n<div class="panels">\n')
         for a in apps:
             out += (f'<section class="panel" id="{a["id"]}" style="--glow:{a["glow"]}">{self.scene(a)}<div class="txt"><p class="kind">{e(a["kind"][self.lang])}</p><h3>{e(a["name"])}</h3>'
-                    f'<p class="what">{e(a["what"][self.lang])}</p><p class="who">{e(a["who"][self.lang])}</p><p class="state">{self.state(a)}</p>'
-                    f'<p class="go">{self.get(a)}<a class="lnk" href="{self.root}{a["id"]}/">{self.t("about", name=a["name"])}</a></p></div></section>\n')
+                    f'<p class="what">{e(a["what"][self.lang])}</p><p class="who">{e(a["who"][self.lang])}</p>'
+                    f'<p class="go">{self.get(a)}<a class="lnk" href="{self.root}{a["id"]}/">{self.t("about", name=a["name"])}</a></p>{self.state(a)}</div></section>\n')
         return out + "</div></div></section>\n" + self.foot()
 
     def app(self, a):
@@ -357,7 +357,7 @@ class Page:
         out = self.head(e(seo[0]), e(seo[1]), a["id"] + "/", self.ld(ld))
         links = "".join(f'<a class="lnk" href="{e(l["href"].replace("{lang}", lang))}">{e(l[lang])}</a>' for l in a["links"])
         out += (f'<main id="main" class="one" style="--glow:{a["glow"]}">\n<section class="intro"><div class="wrap"><div class="panel solo">{self.scene(a, lazy=False)}<div class="txt"><p class="kind">{e(a["kind"][lang])}</p><h1>{e(name)}</h1>'
-                f'<p class="what">{e(a["what"][lang])}</p><p class="who">{e(a["who"][lang])}</p><p class="state">{self.state(a)}</p><p class="go">{self.get(a, here=True)}{links}</p></div></div></div></section>\n')
+                f'<p class="what">{e(a["what"][lang])}</p><p class="who">{e(a["who"][lang])}</p><p class="go">{self.get(a, here=True)}{links}</p>{self.state(a)}</div></div></div></section>\n')
         more = a["more"]
         does = "".join(f"<div><dt>{e(d[lang][0])}</dt><dd>{e(d[lang][1])}</dd></div>" for d in a["does"])
         if "pair" in more:
