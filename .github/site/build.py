@@ -271,7 +271,13 @@ class Page:
         if index:
             out += f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Morcatt Labs">\n<meta property="og:locale" content="{LOCALES[lang]}">\n'
             out += f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{url}">\n'
-            out += f'<meta property="og:image" content="{SITE}/assets/og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
+            # The picture a shared link shows: the app's own on every page about an app, the lab's elsewhere.
+            app = next((a for a in self.data["apps"] if path.startswith(a["id"] + "/")), None)
+            cover = f'assets/og-{app["id"]}-{lang}.jpg' if app else "assets/og.png"
+            if not os.path.isfile(os.path.join(ROOT, cover)):
+                fail(f"{cover} not found")
+            alt = f'{app["name"]}: {app["what"][lang]}' if app else self.t("title")
+            out += f'<meta property="og:image" content="{SITE}/{cover}">\n<meta property="og:image:alt" content="{e(alt) if app else alt}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n'
         out += '<link rel="icon" href="/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
         out += '<link rel="stylesheet" href="/assets/site.css">\n<script src="/assets/site.js" defer></script>\n' + extra
         links = "".join(
