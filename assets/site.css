@@ -419,7 +419,15 @@ tbody tr { border-top: 1px solid rgb(238 240 243 / .1); }
   .open { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .asked, .part { padding: 32px 0; }
   .editions { padding: 44px 0; }
-  .editions td, .editions thead th:not(:first-child) { width: 84px; }
+  /* Free and Pro move under the feature when the text is large; every row breaks the same way */
+  .editions table, .editions thead, .editions tbody { display: block; }
+  .editions tr { display: flex; flex-wrap: wrap; padding: 12px 0; }
+  .editions th, .editions td { min-width: 0; padding: 0; }
+  .editions tr > :first-child { flex: 1 1 8rem; padding-right: 12px; overflow-wrap: break-word; hyphens: auto; }
+  .editions tr > :nth-child(2) { flex: 0 0 5.9rem; width: auto; }
+  .editions tr > :nth-child(3) { flex: 0 0 2.3rem; width: auto; }
+  /* the names of the columns stay in view along the list */
+  .editions thead { position: sticky; top: 0; z-index: 1; background: var(--bg); box-shadow: 0 1px rgb(238 240 243 / .1); }
   th, td { padding-right: 10px; }
   .plans { grid-template-columns: minmax(0, 1fr); }
   .letter, .manual { padding-top: 5.5rem; }
@@ -442,7 +450,6 @@ tbody tr { border-top: 1px solid rgb(238 240 243 / .1); }
 }
 @media (max-width: 359px) {
   .foot p:last-child { grid-template-columns: auto; justify-items: center; row-gap: 4px; }
-  .editions td, .editions thead th:not(:first-child) { width: 76px; }
 }
 @media (min-width: 720px) and (max-width: 860px) {
   .tab { flex: none; padding-right: 18px; }

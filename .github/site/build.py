@@ -424,14 +424,15 @@ class Page:
         return out + self.asked(g_["ask"]) + self.guides(a, g) + legal + self.foot()
 
     def editions(self, ed):
+        # On phones the rows are laid out with flex, so the roles say it is still a table.
         lang = self.lang
-        mark = lambda yes: f'<td class="{"yes" if yes else "no"}">{e(ed["yes" if yes else "no"][lang])}</td>'
-        head = "".join(f'<th scope="col">{e(h)}</th>' for h in ed["head"][lang])
-        rows = "".join(f'<tr><th scope="row">{e(r[lang])}</th>{mark(r["free"])}{mark(True)}</tr>' for r in ed["rows"])
+        mark = lambda yes: f'<td role="cell" class="{"yes" if yes else "no"}">{e(ed["yes" if yes else "no"][lang])}</td>'
+        head = "".join(f'<th role="columnheader" scope="col">{e(h)}</th>' for h in ed["head"][lang])
+        rows = "".join(f'<tr role="row"><th role="rowheader" scope="row">{e(r[lang])}</th>{mark(r["free"])}{mark(True)}</tr>' for r in ed["rows"])
         plans = "".join(f'<li><h3>{e(p[lang][0])}</h3><p><b>{e(p[lang][1])}</b>{e(p[lang][2])}</p><a class="btn" href="{e(p["href"])}">{e(p[lang][3])}</a></li>' for p in ed["plans"])
         ask = "".join(f"<div><dt>{e(q[lang][0])}</dt><dd>{e(q[lang][1])}</dd></div>" for q in ed["ask"])
         return (f'<section class="editions" id="pricing"><div class="wrap"><h2>{e(ed["title"][lang])}</h2><p class="sub">{e(ed["intro"][lang])}</p>'
-                f'<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table><ul class="plans">{plans}</ul>'
+                f'<table role="table"><thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">{rows}</tbody></table><ul class="plans">{plans}</ul>'
                 f'<p class="sub">{e(ed["terms"][lang])}</p><p class="sub">{e(ed["pay"][lang])} <a href="{e(ed["eula"]["href"])}">{e(ed["eula"][lang])}</a></p><dl>{ask}</dl></div></section>\n')
 
     def back(self, app):
