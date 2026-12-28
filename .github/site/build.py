@@ -299,7 +299,7 @@ class Page:
 
     def img(self, shot, sizes, lazy=True, alt=True):
         phone = shot.get("phone")
-        stem = f'/img/shots/{shot["file"]}'
+        stem = f'/img/shots/{shot["file"]}{"-" + self.lang if shot.get("langs") else ""}'
         small, big = (420, 720) if phone else (800, 1400)
         w, h = (720, 1560) if phone else (shot["w"], shot["h"])
         for size in (small, big):
@@ -311,20 +311,28 @@ class Page:
     def icon(self, app, size):
         return f'<img class="icon{" square" if app.get("square") else ""}" src="/img/{app["id"]}.webp" alt="" width="{size}" height="{size}">'
 
-    def body(self, shot, sizes, lazy=True):
+    def body(self, shot, sizes, lazy=True, lift=False):
         """The screenshot in its body: a phone with an edge, buttons and a camera, or a window with a back."""
         if not shot.get("phone"):
             return f'<span class="body win"><span class="plate"></span>{self.img(shot, sizes, lazy)}</span>'
+        # The cards that rise off the glass: a slice of the same picture, over the hole it leaves.
+        # Each is [left, top, width, height, corner, depth], in pixels of the 720 px picture.
+        holes = cards = ""
+        for x, y, w, h, corner, z in shot.get("lift", []) if lift else []:
+            box = ";".join(f"--{k}:{round(v * 93.2 / 720, 2):g}" for k, v in zip("xywhc", (x, y, w, h, corner)))
+            holes += f'<i class="hole" style="{box}"></i>'
+            cards += f'<span class="up" style="{box};--z:{z}" aria-hidden="true"><i></i><i></i><b>{self.img(shot, sizes, lazy, alt=False)}</b></span>'
         return (f'<span class="body phone{" dark" if shot.get("dark") else ""}"><span class="edge">{"<i></i>" * 8}<b></b></span>'
-                f'<span class="glass">{self.img(shot, sizes, lazy)}</span></span>')
+                f'<span class="glass">{self.img(shot, sizes, lazy)}{holes}</span>{cards}</span>')
 
     def scene(self, app, lazy=True):
         phone = app["screen"] == "phone"
-        sizes = "(max-width: 860px) 46vw, 230px" if phone else "(max-width: 860px) 88vw, 620px"
+        sizes = "(max-width: 860px) 46vw, 270px" if phone else "(max-width: 860px) 88vw, 620px"
         slabs = "".join(
-            f'<li class="slab" data-slot="{i}">{self.body(s, sizes, lazy)}</li>'
+            f'<li class="slab" data-slot="{i}">{self.body(s, sizes, lazy, lift=True)}</li>'
             for i, s in enumerate(app["shots"]))
-        return (f'<div class="scene {app["screen"]}s" data-front="{self.t("front")}"><div class="world"><div class="lean"><ul class="slabs">{slabs}</ul>'
+        toys = f'<div class="toys" aria-hidden="true">{"<i></i>" * 5}</div>' if phone else ""
+        return (f'<div class="scene {app["screen"]}s" data-front="{self.t("front")}"><div class="world"><div class="lean"><ul class="slabs">{slabs}</ul>{toys}'
                 f'<div class="tile{" square" if app.get("square") else ""}" aria-hidden="true"><i></i><i></i><i></i><img src="/img/{app["id"]}.webp" alt="" width="128" height="128"></div></div></div>'
                 f'<p class="cap" aria-hidden="true">{e(app["shots"][0][self.lang])}</p></div>')
 
@@ -362,9 +370,9 @@ class Page:
             ld["installUrl"] = a["get"]["href"]
         seo = a.get("seo", {}).get(lang) or [f'{name}: {a["what"][lang].rstrip(".")}', f'{a["what"][lang]} {a["state"][lang]}']
         out = self.head(e(seo[0]), e(seo[1]), a["id"] + "/", self.ld(ld))
-        links = "".join(f'<a class="lnk" href="{e(l["href"].replace("{lang}", lang))}">{e(l[lang])}</a>' for l in a["links"])
+        links = "".join(f'<a href="{e(l["href"].replace("{lang}", lang))}">{e(l[lang])}</a>' for l in a["links"])
         out += (f'<main id="main" class="one" style="--glow:{a["glow"]}">\n<section class="intro"><div class="wrap"><div class="panel solo">{self.scene(a, lazy=False)}<div class="txt"><p class="kind">{e(a["kind"][lang])}</p><h1>{e(name)}</h1>'
-                f'<p class="what">{e(a["what"][lang])}</p><p class="who">{e(a["who"][lang])}</p><p class="go">{self.get(a, here=True)}{links}</p>{self.state(a)}</div></div></div></section>\n')
+                f'<p class="what">{e(a["what"][lang])}</p><p class="who">{e(a["who"][lang])}</p><p class="go">{self.get(a, here=True)}</p>{self.state(a)}<p class="more">{links}</p></div></div></div></section>\n')
         more = a["more"]
         does = "".join(f"<div><dt>{e(d[lang][0])}</dt><dd>{e(d[lang][1])}</dd></div>" for d in a["does"])
         if "pair" in more:

@@ -73,6 +73,7 @@ It blinks every 2.4 to 6 seconds and winks when an app is chosen. On a phone it 
 | Drops and liquid | one WebGL shader on `#sea`; the drops run from the pointer and stick together | up to 16 drops; pixel ratio at most 1.35, on a phone 1 and every other frame; stops when out of view |
 | Changing apps | CSS 3D transitions, .4 s each, at most .1 s apart | works with buttons, arrow keys, swipe and `#cattport` addresses |
 | Leaning screens | the scene turns up to 13° towards the pointer; on a phone it sways 5° | only the open app moves |
+| Cards off the glass | the cards of a phone screen rise in .7s and leave a hole behind; soft shapes float around the phones | the cards are slices of the same screenshot, not other pictures |
 | Light and dark theme | a second shader pours the dark screenshot over the light one, and under the pointer | only on the page of an app that has a `pair` |
 
 Rules for all of them:
@@ -115,8 +116,8 @@ A guide answers one question that people search for, such as Docker on a Synolog
 ## Adding an app
 
 1. Put the icon in `img/<id>.webp` (256×256).
-2. Put the screenshots in `img/shots/`: `<file>-800.webp` and `<file>-1400.webp`, or for a phone app `<file>-420.webp` and `<file>-720.webp`, 9:19.5, with `"phone": true` in the data, and `"dark": true` for a dark screen.
+2. Put the screenshots in `img/shots/`: `<file>-800.webp` and `<file>-1400.webp`, or for a phone app `<file>-420.webp` and `<file>-720.webp`, 9:19.5, with `"phone": true` in the data, and `"dark": true` for a dark screen. With `"langs": true` there is one set for each language: `<file>-<language>-420.webp` and `<file>-<language>-720.webp`.
 3. Add the app to `content/apps.json`, in all three languages.
 4. Run `python3 -I .github/site/build.py`. It stops and says what is missing.
 
-Two to four screens for a scene. The first one is in front.
+Two to four screens for a scene. The first one is in front. On a phone screen `"lift"` names the cards that rise off the glass, each as left, top, width, height, corner and depth, in pixels of the 720 px picture. They have the same place in every language.

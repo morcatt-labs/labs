@@ -32,14 +32,14 @@
         { "href": "/cattdeck/support/#{lang}", "en": "Support Cattdeck", "ro": "Susține Cattdeck", "ru": "Поддержать Cattdeck" }
       ],
       "shots": [
-        { "file": "cattdeck-home", "phone": true, "en": "The NAS at a glance: temperature, storage, network", "ro": "NAS-ul dintr-o privire: temperatură, spațiu, rețea", "ru": "NAS с первого взгляда: температура, место, сеть" },
-        { "file": "cattdeck-files", "phone": true, "dark": true, "en": "Files on the NAS, with search and sorting", "ro": "Fișierele de pe NAS, cu căutare și sortare", "ru": "Файлы на NAS с поиском и сортировкой" },
-        { "file": "cattdeck-docker", "phone": true, "dark": true, "en": "Docker containers, with the memory each one uses", "ro": "Containerele Docker, cu memoria folosită de fiecare", "ru": "Контейнеры Docker и память, которую занимает каждый" }
+        { "file": "cattdeck-home", "langs": true, "phone": true, "lift": [[28, 169, 664, 284, 33, 20], [30, 483, 660, 785, 33, 9], [25, 1411, 671, 130, 65, 17], [610, 59, 80, 80, 40, 13]], "en": "Home: how the NAS is doing, and what needs a look", "ro": "Acasă: cum stă NAS-ul și ce merită văzut", "ru": "Главная: как дела у NAS и на что взглянуть" },
+        { "file": "cattdeck-container", "langs": true, "phone": true, "lift": [[33, 151, 655, 212, 23, 8], [33, 453, 655, 287, 23, 22], [33, 768, 655, 179, 23, 13]], "en": "A Docker container: its use right now, restart and stop", "ro": "Un container Docker: cât consumă acum, repornire și oprire", "ru": "Контейнер Docker: сколько потребляет сейчас, перезапуск и остановка" },
+        { "file": "cattdeck-control", "langs": true, "phone": true, "lift": [[29, 429, 317, 101, 20, 9], [373, 429, 317, 101, 20, 15], [29, 753, 205, 177, 20, 17], [256, 753, 206, 177, 20, 11], [485, 753, 205, 177, 20, 17]], "en": "Control: the DSM settings, on the phone", "ro": "Control: setările din DSM, pe telefon", "ru": "Управление: настройки DSM на телефоне" }
       ],
       "more": {
         "title": { "en": "The things you'd open DSM for", "ro": "Lucrurile pentru care ai deschide DSM", "ru": "То, ради чего вы открываете DSM" },
         "row": [
-          { "file": "cattdeck-drives", "phone": true, "en": "Storage pools and volumes, with the state of each drive", "ro": "Grupurile de stocare și volumele, cu starea fiecărui disc", "ru": "Пулы хранения и тома с состоянием каждого диска" }
+          { "file": "cattdeck-drives", "langs": true, "phone": true, "en": "Storage pools and volumes, with the state of each drive", "ro": "Grupurile de stocare și volumele, cu starea fiecărui disc", "ru": "Пулы хранения и тома с состоянием каждого диска" }
         ]
       },
       "does": [
@@ -139,8 +139,8 @@
           "id": "synology-docker-android",
           "shot": {
             "file": "cattdeck-docker",
-            "phone": true,
-            "dark": true
+            "langs": true,
+            "phone": true
           },
           "en": {
             "name": "Synology Docker from your phone",
@@ -368,7 +368,8 @@
         {
           "id": "synology-nas-monitoring",
           "shot": {
-            "file": "cattdeck-home",
+            "file": "cattdeck-monitor",
+            "langs": true,
             "phone": true
           },
           "en": {
@@ -378,7 +379,7 @@
             "desc": "See your Synology NAS temperature, drive health, processor, memory and storage on your Android phone, with a home screen widget and DSM alerts.",
             "h1": "Know how your Synology NAS is doing",
             "lead": "Temperature, drives, processor, memory and free space on one screen. If DSM has something to say, your phone tells you.",
-            "shot": "Temperature, UPS, storage and network on the Home screen",
+            "shot": "Temperature, storage, drives and UPS on the Home screen",
             "sections": [
               {
                 "h": "What you see",
@@ -455,7 +456,7 @@
             "desc": "Vezi pe telefonul Android temperatura NAS-ului Synology, starea discurilor, procesorul, memoria și spațiul, cu widget și alerte din DSM.",
             "h1": "Știi mereu cum stă NAS-ul tău Synology",
             "lead": "Temperatura, discurile, procesorul, memoria și spațiul liber, pe un singur ecran. Iar când DSM are ceva de spus, afli pe telefon.",
-            "shot": "Temperatura, UPS-ul, spațiul și rețeaua pe ecranul Acasă",
+            "shot": "Temperatura, spațiul, discurile și UPS-ul pe ecranul Acasă",
             "sections": [
               {
                 "h": "Ce vezi",
@@ -532,7 +533,7 @@
             "desc": "Температура Synology NAS, состояние дисков, процессор, память и место на телефоне Android. Виджет на главном экране и уведомления DSM.",
             "h1": "Всегда видно, как дела у вашего Synology NAS",
             "lead": "Температура, диски, процессор, память и свободное место на одном экране. А если DSM есть что сообщить, вы узнаете об этом с телефона.",
-            "shot": "Температура, ИБП, место и сеть на главном экране приложения",
+            "shot": "Температура, место, диски и ИБП на главном экране приложения",
             "sections": [
               {
                 "h": "Что видно",
@@ -606,9 +607,9 @@
         {
           "id": "ds-finder-alternative",
           "shot": {
-            "file": "cattdeck-control",
-            "phone": true,
-            "dark": true
+            "file": "cattdeck-attention",
+            "langs": true,
+            "phone": true
           },
           "en": {
             "name": "Cattdeck and DS finder",
@@ -951,6 +952,7 @@
           "id": "synology-nas-security",
           "shot": {
             "file": "cattdeck-security",
+            "langs": true,
             "phone": true
           },
           "en": {
@@ -1207,8 +1209,8 @@
           "id": "synology-remote-access",
           "shot": {
             "file": "cattdeck-files",
-            "phone": true,
-            "dark": true
+            "langs": true,
+            "phone": true
           },
           "en": {
             "name": "Reach your Synology NAS from anywhere",
