@@ -315,6 +315,7 @@ tbody tr { border-top: 1px solid rgb(238 240 243 / .1); }
 .yours summary:active { color: var(--accent-press); }
 .give { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 24px 0; max-width: 520px; }
 .give a { display: flex; flex-direction: column; justify-content: center; min-height: 76px; padding: 12px 22px; border-radius: 24px; background: #22382f; text-decoration: none; transition: background-color .15s; }
+.give a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .give a:hover { background: #2b4a3d; }
 .give a:active { background: #1b2d26; }
 .give span { color: var(--text-2); font-size: .9375rem; }
