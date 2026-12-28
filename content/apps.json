@@ -1913,6 +1913,7 @@
     "asked": {"en": "Questions people ask", "ro": "Întrebări frecvente", "ru": "Частые вопросы"},
     "guides": {"en": "What you can do with {name}", "ro": "Ce poți face cu {name}", "ru": "Что можно делать с {name}"},
     "ask": { "en": "Found a bug or have a question? Write to us.", "ro": "Dacă ai o întrebare sau ai găsit un bug, scrie-ne.", "ru": "Есть вопрос или нашли ошибку? Напишите нам." },
+    "news": { "en": "News and releases on Telegram:", "ro": "Noutăți și versiuni pe Telegram:", "ru": "Новости и версии в Telegram:" },
     "still": { "en": "Pause motion", "ro": "Oprește mișcarea", "ru": "Остановить движение" },
     "resume": { "en": "Resume motion", "ro": "Pornește mișcarea", "ru": "Включить движение" },
     "parent": { "en": "Custom software: morcatt.com", "ro": "Programe la comandă: morcatt.com", "ru": "Разработка на заказ: morcatt.com" },

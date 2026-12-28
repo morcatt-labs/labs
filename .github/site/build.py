@@ -28,6 +28,7 @@ DATA = os.path.join(ROOT, "content", "apps.json")
 RELEASES = os.path.join(ROOT, "content", "releases.json")
 SITE = "https://labs.morcatt.com"
 MAIL = "contact@morcatt.com"
+NEWS = "t.me/morcattlabs"
 LANGS = ("en", "ro", "ru")
 NAMES = {"en": "English", "ro": "Română", "ru": "Русский"}
 LOCALES = {"en": "en_US", "ro": "ro_RO", "ru": "ru_RU"}
@@ -289,7 +290,7 @@ class Page:
         return out
 
     def foot(self):
-        return (f'<section class="end"><div class="wrap">{cat(peek=True)}<h2>{self.t("ask")}</h2><a class="mail" href="mailto:{MAIL}">{MAIL}</a></div></section>\n</main>\n'
+        return (f'<section class="end"><div class="wrap">{cat(peek=True)}<h2>{self.t("ask")}</h2><a class="mail" href="mailto:{MAIL}">{MAIL}</a><p class="news">{self.t("news")} <a href="https://{NEWS}" rel="noopener">{NEWS}</a></p></div></section>\n</main>\n'
                 f'<footer class="foot"><div class="wrap"><p>© {self.year} Morcatt Labs</p><p><button class="stop" type="button" hidden>{BALL}<span class="says"><span class="flows">{self.t("still")}</span><span class="frozen">{self.t("resume")}</span></span></button><a href="https://morcatt.com/">{self.t("parent")}</a><a href="https://github.com/morcatt-labs">GitHub</a></p></div></footer>\n</body>\n</html>\n')
 
     @property
@@ -449,7 +450,7 @@ class Page:
         path = f'{app["id"]}/{slug}/'
         out = self.head(e(title), e(desc), path, script, only="all")
         out += f'<main id="main" class="letter {slug}">\n<div class="wrap">\n{self.back(app)}<div class="multi">\n<!-- text -->\n{kept(path)}\n<!-- /text -->\n</div>\n</div>\n' + self.foot()
-        for key in ("skip", "ask", "still", "resume", "parent"):
+        for key in ("skip", "ask", "news", "still", "resume", "parent"):
             words = "".join(f'<span lang="{c}">{e(self.data["ui"][key][c])}</span>' for c in LANGS)
             out = out.replace(self.t(key), f'<span class="multi">{words}</span>')
         write(path + "index.html", out)
