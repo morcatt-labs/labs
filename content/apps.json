@@ -1466,6 +1466,37 @@
         { "en": ["Works at home and from outside", "Each tile can have a local address and a domain address."], "ro": ["Merge acasă și din afară", "Fiecare placă poate avea o adresă locală și una de domeniu."], "ru": ["Работает дома и снаружи", "У каждой плитки может быть локальный адрес и адрес домена."] },
         { "en": ["Brings your links along", "Imports them from Homepage, Homarr, Dashy, Homer or your browser bookmarks."], "ro": ["Îți aduce linkurile", "Le importă din Homepage, Homarr, Dashy, Homer sau din marcajele browserului."], "ru": ["Переносит ваши ссылки", "Импорт из Homepage, Homarr, Dashy, Homer или закладок браузера."] }
       ],
+      "fresh": {
+        "version": "1.0.1",
+        "text": {
+          "en": "We recommend it to everyone. Install it over any earlier version, your apps stay.",
+          "ro": "O recomandăm tuturor. Se instalează peste orice versiune dinainte, iar aplicațiile rămân.",
+          "ru": "Советуем обновиться всем. Ставится поверх любой прежней версии, ваши приложения останутся."
+        },
+        "tile": { "en": "Router", "ro": "Router", "ru": "Роутер" },
+        "items": [
+          {
+            "en": ["No more false red dots", "Routers and other devices with their own certificate no longer show red by mistake."],
+            "ro": ["Fără puncte roșii din greșeală", "Routerele și alte dispozitive cu certificat propriu nu mai apar cu roșu când merg."],
+            "ru": ["Больше нет ложных красных точек", "Роутеры и другие устройства с собственным сертификатом больше не отмечаются красным по ошибке."]
+          },
+          {
+            "en": ["Patient with slow services", "They get more time to answer."],
+            "ro": ["Răbdare cu serviciile lente", "Au mai mult timp să răspundă."],
+            "ru": ["Терпение к медленным сервисам", "У них больше времени на ответ."]
+          },
+          {
+            "en": ["Undo knows which is which", "It no longer mixes up two apps with the same name."],
+            "ro": ["Anularea nu mai încurcă aplicațiile", "Două aplicații cu același nume rămân fiecare la locul ei."],
+            "ru": ["Отмена больше не путает приложения", "Даже если у двух приложений одинаковое имя."]
+          },
+          {
+            "en": ["Safer", "Opening tiles, searching for icons and keeping your app addresses."],
+            "ro": ["Mai sigur", "La deschiderea plăcilor, la căutarea pictogramelor și la păstrarea adreselor."],
+            "ru": ["Безопаснее", "Открытие плиток, поиск значков и хранение адресов ваших приложений."]
+          }
+        ]
+      },
       "steps": "package",
       "facts": [
         { "en": ["Needs", "DSM 7.0 or newer and an administrator account"], "ro": ["Are nevoie de", "DSM 7.0 sau mai nou și un cont de administrator"], "ru": ["Требования", "DSM 7.0 или новее и учётная запись администратора"] },
@@ -1907,6 +1938,7 @@
     "next": { "en": "Next app", "ro": "Aplicația următoare", "ru": "Следующее приложение" },
     "front": { "en": "Bring to the front", "ro": "Adu în față", "ru": "На передний план" },
     "about": { "en": "More about {name}", "ro": "Mai multe despre {name}", "ru": "Подробнее о {name}" },
+    "fresh": { "en": "New in {v}", "ro": "Ce e nou în {v}", "ru": "Что нового в {v}" },
     "version": { "en": "Version {v}, {d}.", "ro": "Versiunea {v}, {d}.", "ru": "Версия {v}, {d}." },
     "install": { "en": "How to install it", "ro": "Cum se instalează", "ru": "Как установить" },
     "facts": { "en": "Good to know", "ro": "Bine de știut", "ru": "Полезно знать" },
