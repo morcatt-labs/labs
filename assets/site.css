@@ -224,7 +224,7 @@ figcaption { position: relative; color: var(--text-2); font-size: .9375rem; marg
 .shot.tall { --u: min(2.9px, .76vw); max-width: 340px; perspective: 1300px; }
 .shot.tall .phone { margin: 8px 0 40px 14px; transform: rotateX(4deg) rotateY(-24deg); }
 .shot.tall img { border-radius: 0; box-shadow: none; }
-/* What the newest version brings: a NAS that gets a new address, and its dot turns from red to green as it comes into view */
+/* What the newest version brings: an old value that gives way to the new one, while the dot turns from red to green as it comes into view */
 .fresh { padding: 24px 0 40px; overflow-x: clip; }
 .fresh .card { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px 72px; padding: 52px; border-radius: 32px; background: radial-gradient(90% 130% at 0 0, color-mix(in srgb, var(--glow) 20%, transparent), transparent 70%), var(--surface); }
 .fresh h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
@@ -237,6 +237,10 @@ figcaption { position: relative; color: var(--text-2); font-size: .9375rem; marg
 .chip i::before, .chip i::after { content: ""; position: absolute; top: 11px; width: 14px; height: 30px; border-radius: 5px; background: linear-gradient(#d9f0fd, #a5d6f2); box-shadow: 0 2px 3px rgb(0 0 0 / .25); }
 .chip i::before { left: 10px; }
 .chip i::after { right: 10px; }
+.chip.sheet i { width: 48px; border-radius: 9px 20px 9px 9px; background: radial-gradient(circle at 24% 12%, #ffb3a6, transparent 48%), linear-gradient(#e8594c, #a82c22); box-shadow: inset 0 -4px 7px rgb(0 0 0 / .22), 0 7px 11px rgb(110 30 22 / .3); }
+.chip.sheet i::before, .chip.sheet i::after { left: 9px; right: auto; height: 7px; border-radius: 4px; background: #ffe3de; }
+.chip.sheet i::before { top: 20px; width: 22px; }
+.chip.sheet i::after { top: 34px; width: 30px; }
 .chip b { display: grid; justify-items: center; font-size: .9375rem; font-variant-numeric: tabular-nums; }
 .chip b > * { grid-area: 1 / 1; }
 .chip s { opacity: 0; color: #a3281d; }

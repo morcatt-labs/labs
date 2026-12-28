@@ -1564,6 +1564,38 @@
         { "en": ["Tells you what's left to do", "Notes at the top of the file say what to create first on the other NAS."], "ro": ["Îți spune ce mai ai de făcut", "Notele din capul fișierului spun ce trebuie creat întâi pe celălalt NAS."], "ru": ["Подсказывает, что ещё сделать", "Заметки в начале файла говорят, что сначала создать на другом NAS."] },
         { "en": ["What it doesn't save", "The data in your folders and volumes, and the images. You move the data yourself."], "ro": ["Ce nu salvează", "Datele din foldere și volume și imaginile. Datele le muți tu."], "ru": ["Чего он не сохраняет", "Данные в папках и томах, а также образы. Данные вы переносите сами."] }
       ],
+      "fresh": {
+        "version": "1.0.1",
+        "text": {
+          "en": "Safer and more complete files.",
+          "ro": "Fișiere mai sigure și mai complete.",
+          "ru": "Файлы стали безопаснее и полнее."
+        },
+        "art": "sheet",
+        "tile": ["s3cret", "${PASS}"],
+        "items": [
+          {
+            "en": ["Hides more secrets", "Hide secrets now also covers commands, health checks, log settings and addresses in labels."],
+            "ro": ["Ascunde mai multe secrete", "„Ascunde secretele” acoperă acum și comenzile, verificările de stare, setările jurnalului și adresele din etichete."],
+            "ru": ["Скрывает больше секретов", "«Скрывать секреты» теперь охватывает и команды, проверки состояния, настройки журнала и адреса в метках."]
+          },
+          {
+            "en": ["Nothing gets mixed up", "One file for all keeps every container and its own passwords, even when names are alike."],
+            "ro": ["Nimic nu se amestecă", "„Un fișier pentru toate” păstrează fiecare container cu parolele lui, chiar dacă numele seamănă."],
+            "ru": ["Ничего не путается", "«Один файл для всех» сохраняет каждый контейнер с его паролями, даже если имена похожи."]
+          },
+          {
+            "en": ["Saving you can trust", "Save to NAS stops when you cancel, and Keep both never overwrites an older copy."],
+            "ro": ["Salvezi fără griji", "Salvarea pe NAS se oprește când anulezi, iar „Păstrează-le pe amândouă” nu scrie niciodată peste o copie mai veche."],
+            "ru": ["Сохранение без сюрпризов", "Запись на NAS останавливается при отмене, а «Оставить оба» никогда не заменяет старую копию."]
+          },
+          {
+            "en": ["Nothing left out", "Folders added with --mount are exported, and containers that share another one's network start correctly."],
+            "ro": ["Nu lipsește nimic", "Folderele adăugate cu --mount sunt exportate, iar containerele care folosesc rețeaua altuia pornesc corect."],
+            "ru": ["Ничего не пропущено", "Папки, добавленные через --mount, экспортируются, а контейнеры с общей сетью запускаются правильно."]
+          }
+        ]
+      },
       "steps": "package",
       "facts": [
         { "en": ["Needs", "DSM 7.2 or newer with Container Manager, and an administrator account"], "ro": ["Are nevoie de", "DSM 7.2 sau mai nou cu Container Manager și un cont de administrator"], "ru": ["Требования", "DSM 7.2 или новее с Container Manager и учётная запись администратора"] },

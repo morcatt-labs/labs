@@ -449,7 +449,7 @@ class Page:
             return ""
         items = "".join(f"<div><dt>{e(i[self.lang][0])}</dt><dd>{e(i[self.lang][1])}</dd></div>" for i in new["items"])
         return (f'<section class="fresh"><div class="wrap"><div class="card"><div class="lede"><h2>{self.t("fresh", v=new["version"])}</h2><p>{e(new["text"][self.lang])}</p>'
-                f'<div class="chip" aria-hidden="true"><i></i><b><s>{e(new["tile"][0])}</s><span>{e(new["tile"][1])}</span></b><u></u></div></div><dl>{items}</dl></div></div></section>\n')
+                f'<div class="chip {new.get("art", "nas")}" aria-hidden="true"><i></i><b><s>{e(new["tile"][0])}</s><span>{e(new["tile"][1])}</span></b><u></u></div></div><dl>{items}</dl></div></div></section>\n')
 
     def editions(self, ed):
         # On phones the rows are laid out with flex, so the roles say it is still a table.
