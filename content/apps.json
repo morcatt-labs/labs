@@ -1467,33 +1467,33 @@
         { "en": ["Brings your links along", "Imports them from Homepage, Homarr, Dashy, Homer or your browser bookmarks."], "ro": ["Îți aduce linkurile", "Le importă din Homepage, Homarr, Dashy, Homer sau din marcajele browserului."], "ru": ["Переносит ваши ссылки", "Импорт из Homepage, Homarr, Dashy, Homer или закладок браузера."] }
       ],
       "fresh": {
-        "version": "1.0.1",
+        "version": "1.0.2",
         "text": {
-          "en": "We recommend it to everyone. Install it over any earlier version, your apps stay.",
-          "ro": "O recomandăm tuturor. Se instalează peste orice versiune dinainte, iar aplicațiile rămân.",
-          "ru": "Советуем обновиться всем. Ставится поверх любой прежней версии, ваши приложения останутся."
+          "en": "Install it over any earlier version, your apps stay.",
+          "ro": "Se instalează peste orice versiune dinainte, iar aplicațiile rămân.",
+          "ru": "Ставится поверх любой прежней версии, ваши приложения останутся."
         },
-        "tile": { "en": "Router", "ro": "Router", "ru": "Роутер" },
+        "tile": ["192.168.1.10", "192.168.1.20"],
         "items": [
           {
-            "en": ["No more false red dots", "Routers and other devices with their own certificate no longer show red by mistake."],
-            "ro": ["Fără puncte roșii din greșeală", "Routerele și alte dispozitive cu certificat propriu nu mai apar cu roșu când merg."],
-            "ru": ["Больше нет ложных красных точек", "Роутеры и другие устройства с собственным сертификатом больше не отмечаются красным по ошибке."]
+            "en": ["Your NAS got a new address?", "Cattport tells you and fixes the affected tiles in one go."],
+            "ro": ["NAS-ul are altă adresă?", "Cattport te anunță și repară dintr-o dată plăcile afectate."],
+            "ru": ["У NAS новый адрес?", "Cattport сообщит об этом и разом исправит нужные плитки."]
           },
           {
-            "en": ["Patient with slow services", "They get more time to answer."],
-            "ro": ["Răbdare cu serviciile lente", "Au mai mult timp să răspundă."],
-            "ru": ["Терпение к медленным сервисам", "У них больше времени на ответ."]
+            "en": ["Checked before it's offered", "You get a new address only after the NAS has seen a web page answer there."],
+            "ro": ["Întâi verifică, apoi propune", "Primești o adresă nouă doar după ce NAS-ul a văzut că acolo răspunde o pagină web."],
+            "ru": ["Сначала проверка, потом предложение", "Новый адрес появится, только если NAS убедился, что там отвечает веб-страница."]
           },
           {
-            "en": ["Undo knows which is which", "It no longer mixes up two apps with the same name."],
-            "ro": ["Anularea nu mai încurcă aplicațiile", "Două aplicații cu același nume rămân fiecare la locul ei."],
-            "ru": ["Отмена больше не путает приложения", "Даже если у двух приложений одинаковое имя."]
+            "en": ["Says it in words", "An app that doesn't respond now says so, not just with a dot."],
+            "ro": ["Îți spune în cuvinte", "Când o aplicație nu răspunde, scrie asta, nu doar arată un punct."],
+            "ru": ["Говорит словами", "Если приложение не отвечает, это теперь написано, а не только показано точкой."]
           },
           {
-            "en": ["Safer", "Opening tiles, searching for icons and keeping your app addresses."],
-            "ro": ["Mai sigur", "La deschiderea plăcilor, la căutarea pictogramelor și la păstrarea adreselor."],
-            "ru": ["Безопаснее", "Открытие плиток, поиск значков и хранение адресов ваших приложений."]
+            "en": ["Easier to read", "Larger text and buttons, better contrast and a better fit on phones."],
+            "ro": ["Se citește mai ușor", "Text și butoane mai mari, contrast mai bun și ecrane mai potrivite pe telefon."],
+            "ru": ["Легче читать", "Текст и кнопки крупнее, контраст лучше, на телефоне удобнее."]
           }
         ]
       },

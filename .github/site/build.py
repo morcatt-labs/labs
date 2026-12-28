@@ -80,7 +80,7 @@ def load_data():
             for lang in LANGS:
                 if not text.get(lang):
                     fail(f"app {name}: a text is missing in {lang}")
-        for text in [app["fresh"]["text"], app["fresh"]["tile"], *app["fresh"]["items"]] if "fresh" in app else []:
+        for text in [app["fresh"]["text"], *app["fresh"]["items"]] if "fresh" in app else []:
             if not all(text.get(lang) for lang in LANGS):
                 fail(f"app {name}: a text about the new version is missing")
         for guide in app.get("guides", []):
@@ -449,7 +449,7 @@ class Page:
             return ""
         items = "".join(f"<div><dt>{e(i[self.lang][0])}</dt><dd>{e(i[self.lang][1])}</dd></div>" for i in new["items"])
         return (f'<section class="fresh"><div class="wrap"><div class="card"><div class="lede"><h2>{self.t("fresh", v=new["version"])}</h2><p>{e(new["text"][self.lang])}</p>'
-                f'<div class="chip" aria-hidden="true"><i></i><b>{e(new["tile"][self.lang])}</b><u></u></div></div><dl>{items}</dl></div></div></section>\n')
+                f'<div class="chip" aria-hidden="true"><i></i><b><s>{e(new["tile"][0])}</s><span>{e(new["tile"][1])}</span></b><u></u></div></div><dl>{items}</dl></div></div></section>\n')
 
     def editions(self, ed):
         # On phones the rows are laid out with flex, so the roles say it is still a table.
