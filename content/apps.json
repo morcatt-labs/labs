@@ -32,9 +32,9 @@
         { "href": "/cattdeck/support/#{lang}", "en": "Support Cattdeck", "ro": "Susține Cattdeck", "ru": "Поддержать Cattdeck" }
       ],
       "shots": [
-        { "file": "cattdeck-home", "langs": true, "phone": true, "lift": [[28, 169, 664, 284, 33, 20], [30, 483, 660, 785, 33, 9], [25, 1411, 671, 130, 65, 17], [610, 59, 80, 80, 40, 13]], "en": "Home: how the NAS is doing, and what needs a look", "ro": "Acasă: cum stă NAS-ul și ce merită văzut", "ru": "Главная: как дела у NAS и на что взглянуть" },
+        { "file": "cattdeck-home", "langs": true, "phone": true, "lift": [[28, 169, 664, 416, 30, 11], [28, 613, 318, 284, 30, 20], [374, 613, 318, 128, 30, 13], [374, 769, 318, 128, 30, 24], [608, 57, 84, 84, 42, 15]], "en": "Home: how the NAS is doing, and what needs a look", "ro": "Acasă: cum stă NAS-ul și ce merită văzut", "ru": "Главная: как дела у NAS и на что взглянуть" },
         { "file": "cattdeck-container", "langs": true, "phone": true, "lift": [[33, 151, 655, 212, 23, 8], [33, 453, 655, 287, 23, 22], [33, 768, 655, 179, 23, 13]], "en": "A Docker container: its use right now, restart and stop", "ro": "Un container Docker: cât consumă acum, repornire și oprire", "ru": "Контейнер Docker: сколько потребляет сейчас, перезапуск и остановка" },
-        { "file": "cattdeck-control", "langs": true, "phone": true, "lift": [[29, 429, 317, 101, 20, 9], [373, 429, 317, 101, 20, 15], [29, 753, 205, 177, 20, 17], [256, 753, 206, 177, 20, 11], [485, 753, 205, 177, 20, 17]], "en": "Control: the DSM settings, on the phone", "ro": "Control: setările din DSM, pe telefon", "ru": "Управление: настройки DSM на телефоне" }
+        { "file": "cattdeck-control", "langs": true, "phone": true, "lift": [[28, 401, 664, 119, 30, 9], [28, 545, 664, 137, 30, 18], [28, 779, 208, 182, 30, 13], [255, 779, 209, 182, 30, 22], [482, 779, 210, 182, 30, 13]], "en": "Control: the DSM settings, on the phone", "ro": "Control: setările din DSM, pe telefon", "ru": "Управление: настройки DSM на телефоне" }
       ],
       "more": {
         "title": { "en": "The things you'd open DSM for", "ro": "Lucrurile pentru care ai deschide DSM", "ru": "То, ради чего вы открываете DSM" },
