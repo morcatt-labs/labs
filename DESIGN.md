@@ -91,6 +91,10 @@ Short and plain, "we" for the lab, no jokes, no exclamation marks, no long dashe
 
 Screenshots are real, with made-up data from the apps themselves. A CattSEO screen that shows the Pro edition says so.
 
+## Official downloads and terms
+
+A quiet row at the end of "How to install it", from `fine` in the data. The source of the downloads and what is allowed stay in sight; the certificate and the rest of the terms open on a press. The English text is the reference. Check the certificate against the published APK before changing it.
+
 ## Covers for shared links
 
 Every page about an app has that app's cover, `assets/og-<app>-<language>.jpg`, 1200 by 630: the lab's mark, the icon, the name, the "what" sentence and one to three screens, on a glow in the app's color. The other pages have `assets/og.png`. When the "what" sentence or the screens change, the covers change too. A new app needs three. A CattSEO cover shows no Pro screen, because it has no place to say so.

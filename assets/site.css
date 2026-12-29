@@ -268,6 +268,22 @@ code { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius:
 .facts { margin-top: 28px; display: grid; gap: 20px; }
 .facts dt { font-size: 1.0625rem; }
 .facts dd { color: var(--text-2); }
+/* Official downloads and terms: quiet, but whole */
+.fine { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; gap: 32px 72px; padding-top: 40px; border-top: 1px solid var(--line); color: var(--text-2); font-size: .9375rem; }
+.fine h3 { font-size: 1.0625rem; color: var(--text); }
+.fine p { margin-top: 8px; max-width: 62ch; }
+.fine a { color: var(--text); text-underline-offset: 4px; text-decoration-color: rgb(169 177 186 / .6); }
+.fine a:hover { text-decoration-color: var(--accent); }
+.fine a:active { color: var(--accent); }
+.fine summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 4px 0 0 -8px; padding: 0 8px; outline-offset: -4px; color: var(--text); font-weight: 600; cursor: pointer; list-style: none; }
+.fine summary::-webkit-details-marker { display: none; }
+.fine summary::after { content: ""; width: 8px; height: 8px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.fine details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.fine summary:hover { color: var(--accent); }
+.fine summary:active { color: var(--accent-press); }
+.fine details p { margin-top: 0; }
+.fine details p + p { margin-top: 12px; }
+.fine code { font-size: .875rem; }
 .legal { grid-column: 1 / -1; color: var(--text-2); font-size: .9375rem; max-width: 75ch; }
 .others { padding: 56px 0 24px; }
 .others h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }

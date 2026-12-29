@@ -83,6 +83,11 @@ def load_data():
         for text in [app["fresh"]["text"], *app["fresh"]["items"]] if "fresh" in app else []:
             if not all(text.get(lang) for lang in LANGS):
                 fail(f"app {name}: a text about the new version is missing")
+        if "fine" in app:
+            if not re.fullmatch(r"([0-9A-F]{2}:){31}[0-9A-F]{2}", app["fine"]["sha256"]):
+                fail(f"app {name}: bad certificate")
+            if len({json.dumps([[k, len(v)] for k, v in app["fine"][lang].items() if k != "page"]) for lang in LANGS}) > 1:
+                fail(f"app {name}: the terms don't have the same parts in every language")
         for guide in app.get("guides", []):
             if not ID_RE.match(guide["id"]) or guide["id"] in ("privacy", "support", "docs"):
                 fail(f"app {name}: bad guide id {guide['id']}")
@@ -393,7 +398,7 @@ class Page:
         items = "".join("<li><p>" + e(s[lang].replace("{name}", name)) + (f' <code>{e(s["code"])}</code>' if "code" in s else "") + "</p></li>" for s in steps)
         facts = "".join(f"<div><dt>{e(f[lang][0])}</dt><dd>{e(f[lang][1])}</dd></div>" for f in a["facts"])
         out += (f'<section class="how"><div class="wrap"><div id="install"><h2>{self.t("install")}</h2><ol class="steps">{items}</ol></div><div><h2>{self.t("facts")}</h2><dl class="facts">{facts}</dl></div>'
-                f'<p class="legal">{e(self.data["legal"][a["legal"]][lang].replace("{name}", name))}</p></div></section>\n')
+                f'{self.fine(a)}<p class="legal">{e(self.data["legal"][a["legal"]][lang].replace("{name}", name))}</p></div></section>\n')
         if "ask" in a:
             out += self.asked([q[lang] for q in a["ask"]])
         out += self.guides(a)
@@ -441,6 +446,15 @@ class Page:
             out += "</div></section>\n"
         legal = f'<section class="fine"><div class="wrap"><p class="legal">{e(self.data["legal"][a["legal"]][lang].replace("{name}", a["name"]))}</p></div></section>\n'
         return out + self.asked(g_["ask"]) + self.guides(a, g) + legal + self.foot()
+
+    def fine(self, a):
+        """Where the app really comes from, and the terms of use."""
+        if "fine" not in a:
+            return ""
+        f, t = a["fine"], a["fine"][self.lang]
+        said = e(t["from"][1]).format(play=f'<a href="{e(f["play"])}">Google Play</a>', github=f'<a href="{e(f["github"])}">{e(t["page"])}</a>')
+        return (f'<div class="fine" id="terms"><div><h3>{e(t["from"][0])}</h3><p>{said}</p><details><summary>{e(t["check"][0])}</summary><p>{e(t["check"][1])}</p><code>{e(f["sha256"])}</code></details></div>'
+                f'<div><h3>{e(t["terms"][0])}</h3><p>{e(t["terms"][1])}</p><details><summary>{e(t["rest"][0])}</summary>{"".join(f"<p>{e(x)}</p>" for x in t["rest"][1:])}</details></div></div>')
 
     def fresh(self, a):
         """What the newest version brings. It goes away by itself when a newer one is out."""

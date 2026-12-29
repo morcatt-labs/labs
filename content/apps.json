@@ -1421,6 +1421,32 @@
           }
         }
       ],
+      "fine": {
+        "play": "https://play.google.com/store/apps/details?id=labs.morcatt.cattdeck",
+        "github": "https://github.com/morcatt-labs/cattdeck-releases",
+        "sha256": "63:5A:6A:ED:09:80:16:6A:BD:78:0F:64:E7:39:DB:D3:C8:A7:7A:8C:4E:EA:65:AE:1B:DB:AF:B6:EA:5F:32:3A",
+        "en": {
+          "from": ["Official downloads", "Cattdeck is published only on {play} and on {github}. It is free. If you paid for it, it did not come from us."],
+          "page": "our GitHub page",
+          "check": ["Check the APK", "APK signing certificate (SHA-256):"],
+          "terms": ["Terms of use", "© Morcatt Labs. All rights reserved. You may install and use Cattdeck for free, at home or at work, and inspect it to check what it does."],
+          "rest": ["What needs our permission", "Without our written permission you may not sell it, modify it, redistribute it, add ads or payments to it, or collect money or donations for it.", "The Cattdeck name, logo and cat belong to Morcatt Labs. Nothing here limits rights given to you by law. Third-party components keep their own licenses."]
+        },
+        "ro": {
+          "from": ["Descărcări oficiale", "Cattdeck se publică doar pe {play} și pe {github}. E gratuită. Dacă ai plătit pentru ea, nu vine de la noi."],
+          "page": "pagina noastră de GitHub",
+          "check": ["Verifică APK-ul", "Certificatul cu care e semnat APK-ul (SHA-256):"],
+          "terms": ["Condiții de folosire", "© Morcatt Labs. Toate drepturile rezervate. Poți instala și folosi Cattdeck gratuit, acasă sau la serviciu, și o poți examina ca să vezi ce face."],
+          "rest": ["Pentru ce îți trebuie acordul nostru", "Fără acordul nostru scris nu ai voie să o vinzi, să o modifici, să o redistribui, să îi adaugi reclame sau plăți și nici să strângi bani sau donații pentru ea.", "Numele Cattdeck, logoul și pisica aparțin Morcatt Labs. Nimic de aici nu îți limitează drepturile date de lege. Componentele altor autori își păstrează licențele."]
+        },
+        "ru": {
+          "from": ["Официальные загрузки", "Cattdeck публикуется только в {play} и на {github}. Приложение бесплатное. Если вы за него заплатили, оно не от нас."],
+          "page": "нашей странице GitHub",
+          "check": ["Проверить APK", "Сертификат подписи APK (SHA-256):"],
+          "terms": ["Условия использования", "© Morcatt Labs. Все права защищены. Вы можете бесплатно устанавливать и использовать Cattdeck дома и на работе, а также изучать его, чтобы проверить, что он делает."],
+          "rest": ["На что нужно наше разрешение", "Без нашего письменного разрешения нельзя продавать приложение, изменять его, распространять, добавлять в него рекламу или платежи, а также собирать за него деньги или пожертвования.", "Название Cattdeck, логотип и кот принадлежат Morcatt Labs. Эти условия не ограничивают права, которые даёт вам закон. Сторонние компоненты сохраняют свои лицензии."]
+        }
+      },
       "legal": "synology"
     },
     {
