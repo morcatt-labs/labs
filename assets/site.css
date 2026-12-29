@@ -241,6 +241,9 @@ figcaption { position: relative; color: var(--text-2); font-size: .9375rem; marg
 .chip.sheet i::before, .chip.sheet i::after { left: 9px; right: auto; height: 7px; border-radius: 4px; background: #ffe3de; }
 .chip.sheet i::before { top: 20px; width: 22px; }
 .chip.sheet i::after { top: 34px; width: 30px; }
+.chip.shield i { width: 50px; border-radius: 14px 14px 25px 25px / 14px 14px 38px 38px; }
+.chip.shield i::before { left: 17px; top: 13px; width: 15px; height: 25px; border: solid #eaf7ff; border-width: 0 6px 6px 0; border-radius: 3px; background: none; box-shadow: none; transform: rotate(42deg); }
+.chip.shield i::after { content: none; }
 .chip b { display: grid; justify-items: center; font-size: .9375rem; font-variant-numeric: tabular-nums; }
 .chip b > * { grid-area: 1 / 1; }
 .chip s { opacity: 0; color: #a3281d; }

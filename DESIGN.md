@@ -74,7 +74,7 @@ It blinks every 2.4 to 6 seconds and winks when an app is chosen. On a phone it 
 | Changing apps | CSS 3D transitions, .4 s each, at most .1 s apart | works with buttons, arrow keys, swipe and `#cattport` addresses |
 | Leaning screens | the scene turns up to 13° towards the pointer; on a phone it sways 5° | only the open app moves |
 | Cards off the glass | the cards of a phone screen rise in .7s and leave a hole behind; soft shapes float around the phones | the cards are slices of the same screenshot, not other pictures |
-| New version | in the "New in" card a small object, a NAS or a sheet (`art`), turns to face the reader, an old value gives way to the new one (`tile`) and the dot goes from red to green, tied to scrolling | only while `fresh.version` in the data is the newest release; the card hides itself after that. Without scroll timelines the dot is simply green |
+| New version | in the "New in" card a small object, a NAS, a sheet or a shield (`art`), turns to face the reader, an old value gives way to the new one (`tile`) and the dot goes from red to green, tied to scrolling | only while `fresh.version` in the data is the newest release; the card hides itself after that. Without scroll timelines the dot is simply green |
 | Arriving through a link with `#` | when the page has stopped moving, a drop falls at the end of that part's title, sends rings over the part and becomes the cursor from the logo, which blinks and goes away | under 2.6 s, once per arrival; never on back and forward, on the language sections or on "skip to content"; takes no clicks and doesn't move the page |
 | Light and dark theme | a second shader pours the dark screenshot over the light one, and under the pointer | only on the page of an app that has a `pair` |
 

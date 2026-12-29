@@ -6,8 +6,8 @@
       "glow": "#3f8cff",
       "category": "UtilitiesApplication",
       "os": "Android 8+",
-      "version": "1.1.0",
-      "date": "2026-12-28",
+      "version": "1.1.1",
+      "date": "2026-12-29",
       "screen": "phone",
       "kind": { "en": "Android app", "ro": "Aplicație Android", "ru": "Приложение для Android" },
       "what": {
@@ -50,6 +50,38 @@
         { "en": ["Alerts and widgets", "NAS status on your home screen, and alerts from DSM on your phone."], "ro": ["Alerte și widgeturi", "Starea NAS-ului pe ecranul principal și alertele din DSM pe telefon."], "ru": ["Уведомления и виджеты", "Состояние NAS на главном экране и уведомления DSM на телефоне."] },
         { "en": ["It asks first", "Every action that changes the NAS asks you before it runs. Network, ports, SSH and firewall ask twice."], "ro": ["Întreabă întâi", "Orice acțiune care schimbă ceva pe NAS îți cere acordul. Rețeaua, porturile, SSH și firewallul întreabă de două ori."], "ru": ["Сначала спрашивает", "Любое действие, которое меняет что-то на NAS, требует подтверждения. Сеть, порты, SSH и брандмауэр спрашивают дважды."] }
       ],
+      "fresh": {
+        "version": "1.1.1",
+        "text": {
+          "en": "More security checks and a tidier Home.",
+          "ro": "Mai multe verificări de securitate și o pagină principală mai ordonată.",
+          "ru": "Больше проверок безопасности и более удобная главная."
+        },
+        "art": "shield",
+        "tile": ["1.1.0", "1.1.1"],
+        "items": [
+          {
+            "en": ["Security checks more", "It looks for signs of a known attack in the sign-in log, and warns you if the default admin account is on or if scheduled snapshots never run."],
+            "ro": ["Securitatea verifică mai mult", "Caută în jurnalul de conectări semnele unui atac cunoscut și te anunță dacă e pornit contul admin implicit sau dacă snapshot-urile programate nu se fac."],
+            "ru": ["Больше проверок безопасности", "Приложение ищет в журнале входов следы известной атаки и предупреждает, если включена стандартная учётная запись admin или запланированные снимки не создаются."]
+          },
+          {
+            "en": ["One card for your NAS", "Status and security now share a card on Home. Almost any card can take half the width."],
+            "ro": ["Un singur card pentru NAS", "Starea și securitatea stau acum împreună pe pagina principală. Aproape orice card poate ocupa jumătate din lățime."],
+            "ru": ["Одна карточка для NAS", "Состояние и безопасность теперь на одной карточке главной. Почти любую карточку можно сделать в половину ширины."]
+          },
+          {
+            "en": ["Apps have their own page", "Docker, Hyper Backup, VPN Server and other Synology packages are in Control, then Apps. You see only the ones installed on your NAS."],
+            "ro": ["Aplicațiile au pagina lor", "Docker, Hyper Backup, VPN Server și alte pachete Synology sunt în Control, apoi Aplicații. Le vezi doar pe cele instalate pe NAS."],
+            "ru": ["У приложений своя страница", "Docker, Hyper Backup, VPN Server и другие пакеты Synology теперь в «Управление», затем «Приложения». Видны только установленные на NAS."]
+          },
+          {
+            "en": ["Package updates on your phone", "Your phone tells you when a package has a new version. At most one check a day, no sound, and you can turn it off."],
+            "ro": ["Afli de pachetele noi", "Telefonul te anunță când un pachet are o versiune nouă. Verifică cel mult o dată pe zi, fără sunet, și se poate opri."],
+            "ru": ["Обновления пакетов на телефоне", "Телефон сообщает о новой версии пакета. Проверка не чаще раза в день, без звука, и её можно выключить."]
+          }
+        ]
+      },
       "steps": [
         { "en": "Install Cattdeck from Google Play.", "ro": "Instalează Cattdeck din Google Play.", "ru": "Установите Cattdeck из Google Play." },
         { "en": "Enter your NAS address and sign in with your DSM account.", "ro": "Scrie adresa NAS-ului și conectează-te cu contul tău din DSM.", "ru": "Введите адрес NAS и войдите с учётной записью DSM." },
@@ -1430,21 +1462,21 @@
           "page": "our GitHub page",
           "check": ["Check the APK", "APK signing certificate (SHA-256):"],
           "terms": ["Terms of use", "© Morcatt Labs. All rights reserved. You may install and use Cattdeck for free, at home or at work, and inspect it to check what it does."],
-          "rest": ["What needs our permission", "Without our written permission you may not sell it, modify it, redistribute it, add ads or payments to it, or collect money or donations for it.", "The Cattdeck name, logo and cat belong to Morcatt Labs. Nothing here limits rights given to you by law. Third-party components keep their own licenses."]
+          "rest": ["What needs our permission", "Without our written permission you may not sell it, modify it, redistribute it, add ads or payments to it, or collect money for it.", "The Cattdeck name, logo and cat belong to Morcatt Labs. Nothing here limits rights given to you by law. Third-party components keep their own licenses."]
         },
         "ro": {
           "from": ["Descărcări oficiale", "Cattdeck se publică doar pe {play} și pe {github}. E gratuită. Dacă ai plătit pentru ea, nu vine de la noi."],
           "page": "pagina noastră de GitHub",
           "check": ["Verifică APK-ul", "Certificatul cu care e semnat APK-ul (SHA-256):"],
           "terms": ["Condiții de folosire", "© Morcatt Labs. Toate drepturile rezervate. Poți instala și folosi Cattdeck gratuit, acasă sau la serviciu, și o poți examina ca să vezi ce face."],
-          "rest": ["Pentru ce îți trebuie acordul nostru", "Fără acordul nostru scris nu ai voie să o vinzi, să o modifici, să o redistribui, să îi adaugi reclame sau plăți și nici să strângi bani sau donații pentru ea.", "Numele Cattdeck, logoul și pisica aparțin Morcatt Labs. Nimic de aici nu îți limitează drepturile date de lege. Componentele altor autori își păstrează licențele."]
+          "rest": ["Pentru ce îți trebuie acordul nostru", "Fără acordul nostru scris nu ai voie să o vinzi, să o modifici, să o redistribui, să îi adaugi reclame sau plăți și nici să strângi bani pentru ea.", "Numele Cattdeck, logoul și pisica aparțin Morcatt Labs. Nimic de aici nu îți limitează drepturile date de lege. Componentele altor autori își păstrează licențele."]
         },
         "ru": {
           "from": ["Официальные загрузки", "Cattdeck публикуется только в {play} и на {github}. Приложение бесплатное. Если вы за него заплатили, оно не от нас."],
           "page": "нашей странице GitHub",
           "check": ["Проверить APK", "Сертификат подписи APK (SHA-256):"],
           "terms": ["Условия использования", "© Morcatt Labs. Все права защищены. Вы можете бесплатно устанавливать и использовать Cattdeck дома и на работе, а также изучать его, чтобы проверить, что он делает."],
-          "rest": ["На что нужно наше разрешение", "Без нашего письменного разрешения нельзя продавать приложение, изменять его, распространять, добавлять в него рекламу или платежи, а также собирать за него деньги или пожертвования.", "Название Cattdeck, логотип и кот принадлежат Morcatt Labs. Эти условия не ограничивают права, которые даёт вам закон. Сторонние компоненты сохраняют свои лицензии."]
+          "rest": ["На что нужно наше разрешение", "Без нашего письменного разрешения нельзя продавать приложение, изменять его, распространять, добавлять в него рекламу или платежи, а также собирать за него деньги.", "Название Cattdeck, логотип и кот принадлежат Morcatt Labs. Эти условия не ограничивают права, которые даёт вам закон. Сторонние компоненты сохраняют свои лицензии."]
         }
       },
       "legal": "synology"
