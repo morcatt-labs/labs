@@ -326,6 +326,42 @@ async function pour(f) {
 const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); pour(e.target); } }), { rootMargin: '200px' });
 $$('.pour').forEach(f => near.observe(f));
 
+/* ---------- Arriving at a part of the page through a link with # ---------- */
+/* A drop falls at the end of the title, sends rings over that part and stays for a moment as the cursor from the logo */
+let landing = 0;
+const splash = (el, title) => {
+  $$('.land').forEach(o => o.remove());
+  const box = el.getBoundingClientRect(), wide = root.clientWidth, range = document.createRange();
+  range.selectNodeContents(title);
+  const line = [...range.getClientRects()].pop() || title.getBoundingClientRect();
+  let end = box.bottom;
+  if (el === title) { let n = el; while ((n = n.nextElementSibling) && !/^H[1-3]$/.test(n.tagName)) end = n.getBoundingClientRect().bottom; }
+  const left = Math.max(6, box.left - 28), right = Math.min(wide - 6, box.right + 28), top = Math.min(box.top, line.top) - 24, tall = Math.min(end + 24 - top, innerHeight);
+  const em = Math.min(line.height, 60), x = Math.min(line.right + em * .3, wide - em * .6 - 10) - left, y = line.bottom - em * .24 - top;
+  const land = document.createElement('div'); land.className = 'land'; land.setAttribute('aria-hidden', 'true');
+  land.style.cssText = `left:${left}px;top:${top + scrollY}px;width:${right - left}px;height:${tall}px;--x:${x}px;--y:${y}px;--em:${em}px;--far:${Math.hypot(Math.max(x, right - left - x), tall) / 120}`;
+  land.innerHTML = '<p><i></i><i></i><i></i></p><b></b><u></u>';
+  document.body.append(land);
+  title.animate({ color: ['#3fd08a', '#3fd08a', getComputedStyle(title).color] }, { duration: 1100, delay: 330, easing: 'ease-out' });
+  setTimeout(() => land.remove(), 2600);
+};
+const arrive = () => {
+  let el = null; try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+  const turn = ++landing;
+  if (!el || calm.matches || el.id === 'main' || el.matches('[lang]')) return;
+  const title = el.matches('h1, h2, h3') ? el : $('h1, h2, h3', el), begun = seconds();
+  if (!title) return;
+  let last = -1, still = 0;
+  const wait = () => {                   /* until the page stops moving, then only if the title is in view */
+    if (turn !== landing || seconds() - begun > 5) return;
+    still = scrollY === last && document.readyState === 'complete' ? still + 1 : 0; last = scrollY;
+    if (still < 8) return requestAnimationFrame(wait);
+    const r = title.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight && !calm.matches) splash(el, title);
+  };
+  requestAnimationFrame(wait);
+};
+
 /* ---------- Pointer, focus and the one clock ---------- */
 const seconds = () => performance.now() / 1000;
 const point = (x, y) => { mouse.x = x; mouse.y = y; mouse.moved = seconds(); };
@@ -349,4 +385,8 @@ if (stop) {
  document.addEventListener('visibilitychange', run);
 addEventListener('scroll', () => { if (calm.matches) paint(); }, { passive: true });
 run();
+const came = performance.getEntriesByType('navigation')[0];
+if (!came || came.type !== 'back_forward') arrive();
+addEventListener('hashchange', arrive);
+document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (a && !e.defaultPrevented && a.hash === location.hash) arrive(); });
 })();
