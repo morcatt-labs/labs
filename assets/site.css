@@ -40,10 +40,11 @@ a, button, summary { touch-action: manipulation; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border-radius: 26px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; transition: background-color .15s; }
 .btn:hover { background: var(--accent-hover); }
 .btn:active { background: var(--accent-press); }
-.lnk { display: inline-flex; max-width: 100%; overflow-wrap: anywhere; align-items: center; min-height: 44px; font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.lnk:hover { color: var(--accent); }
-.lnk:active { color: var(--accent-press); }
-.go { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; margin-top: 26px; }
+/* the second choice: same shape, only an outline */
+.btn.soft { padding: 10px 21px; background: none; color: var(--text); box-shadow: inset 0 0 0 2px rgb(238 240 243 / .4); }
+.btn.soft:hover { background: rgb(238 240 243 / .1); box-shadow: inset 0 0 0 2px var(--text); }
+.btn.soft:active { background: rgb(238 240 243 / .2); }
+.go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; }
 
 /* First screen */
 #sea { position: absolute; left: 0; top: 0; width: 100%; height: 100lvh; z-index: -1; pointer-events: none; }

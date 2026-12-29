@@ -366,7 +366,7 @@ class Page:
         for a in apps:
             out += (f'<section class="panel" id="{a["id"]}" style="--glow:{a["glow"]}">{self.scene(a)}<div class="txt"><p class="kind">{e(a["kind"][self.lang])}</p><h3>{e(a["name"])}</h3>'
                     f'<p class="what">{e(a["what"][self.lang])}</p><p class="who">{e(a["who"][self.lang])}</p>'
-                    f'<p class="go">{self.get(a)}<a class="lnk" href="{self.root}{a["id"]}/">{self.t("about", name=a["name"])}</a></p>{self.state(a)}</div></section>\n')
+                    f'<p class="go">{self.get(a)}{self.details(a)}</p>{self.state(a)}</div></section>\n')
         return out + "</div></div></section>\n" + self.foot()
 
     def app(self, a):
@@ -429,7 +429,7 @@ class Page:
         out = self.head(e(g_["title"]), e(g_["desc"]), path, self.ld(ld))
         shot = {**g["shot"], lang: g_["shot"]}
         out += (f'<main id="main" class="one guide" style="--glow:{a["glow"]}">\n<section class="intro"><div class="wrap">\n<p class="back"><a href="{home}">{self.icon(a, 40)}{e(a["name"])}</a></p>\n'
-                f'<div class="open"><div class="txt"><h1>{e(g_["h1"])}</h1><p class="what">{e(g_["lead"])}</p><p class="go">{self.get(a)}<a class="lnk" href="{home}">{self.t("about", name=a["name"])}</a></p></div>'
+                f'<div class="open"><div class="txt"><h1>{e(g_["h1"])}</h1><p class="what">{e(g_["lead"])}</p><p class="go">{self.get(a)}{self.details(a)}</p></div>'
                 f'<figure class="shot tall">{self.body(shot, "300px", lazy=False)}<figcaption>{e(g_["shot"])}</figcaption></figure></div></div></section>\n')
         for s in g_["sections"]:
             out += f'<section class="part"><div class="wrap"><h2>{e(s["h"])}</h2>' + "".join(f"<p>{e(p)}</p>" for p in s.get("p", []))
@@ -446,6 +446,10 @@ class Page:
             out += "</div></section>\n"
         legal = f'<section class="fine"><div class="wrap"><p class="legal">{e(self.data["legal"][a["legal"]][lang].replace("{name}", a["name"]))}</p></div></section>\n'
         return out + self.asked(g_["ask"]) + self.guides(a, g) + legal + self.foot()
+
+    def details(self, a):
+        """The second button. On the screen one word, for screen readers and search the whole link."""
+        return f'<a class="btn soft" href="{self.root}{a["id"]}/">{self.t("details")}<span class="sr"> {self.t("about", name=a["name"])}</span></a>'
 
     def fine(self, a):
         """Where the app really comes from, and the terms of use."""

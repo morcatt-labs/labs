@@ -42,7 +42,7 @@ Lines of text stay under 75 characters.
 ## Space and shape
 
 - Width 1264px, with 32px at the sides, 24px on a phone. The phone layout starts at 860px.
-- Buttons: 52px high, radius 26px. App buttons: 60px high, radius 30px. Everything that can be pressed is at least 44px high.
+- Buttons: 52px high, radius 26px. The second choice, "Details", has the same shape next to the first, with an outline instead of the fill. App buttons: 60px high, radius 30px. Everything that can be pressed is at least 44px high.
 - Screenshots: radius 16px, or 1.6% of the scene's width in the 3D scene. A phone is a body with a metal edge, buttons and a camera. The screenshot is a whole phone screen, 9:19.5, with its own status bar; CSS only adds the camera. Under the pointer the edge of the body itself turns green, not a separate outline.
 - App icons: radius 24%. An icon that is a stamp has `"square": true` and stays square.
 
