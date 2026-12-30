@@ -6,8 +6,8 @@
       "glow": "#3f8cff",
       "category": "UtilitiesApplication",
       "os": "Android 8+",
-      "version": "1.1.1",
-      "date": "2026-12-29",
+      "version": "1.1.2",
+      "date": "2026-12-30",
       "screen": "phone",
       "kind": { "en": "Android app", "ro": "Aplicație Android", "ru": "Приложение для Android" },
       "what": {
@@ -51,34 +51,34 @@
         { "en": ["It asks first", "Every action that changes the NAS asks you before it runs. Network, ports, SSH and firewall ask twice."], "ro": ["Întreabă întâi", "Orice acțiune care schimbă ceva pe NAS îți cere acordul. Rețeaua, porturile, SSH și firewallul întreabă de două ori."], "ru": ["Сначала спрашивает", "Любое действие, которое меняет что-то на NAS, требует подтверждения. Сеть, порты, SSH и брандмауэр спрашивают дважды."] }
       ],
       "fresh": {
-        "version": "1.1.1",
+        "version": "1.1.2",
         "text": {
-          "en": "More security checks and a tidier Home.",
-          "ro": "Mai multe verificări de securitate și o pagină principală mai ordonată.",
-          "ru": "Больше проверок безопасности и более удобная главная."
+          "en": "Your NAS on the home screen, and containers that tell you why they won't start.",
+          "ro": "NAS-ul tău pe ecranul telefonului și containere care spun de ce nu pornesc.",
+          "ru": "Ваш NAS на экране телефона и понятная причина, если контейнер не запускается."
         },
-        "art": "shield",
-        "tile": ["1.1.0", "1.1.1"],
+        "art": "nas",
+        "tile": ["1.1.1", "1.1.2"],
         "items": [
           {
-            "en": ["Security checks more", "It looks for signs of a known attack in the sign-in log, and warns you if the default admin account is on or if scheduled snapshots never run."],
-            "ro": ["Securitatea verifică mai mult", "Caută în jurnalul de conectări semnele unui atac cunoscut și te anunță dacă e pornit contul admin implicit sau dacă snapshot-urile programate nu se fac."],
-            "ru": ["Больше проверок безопасности", "Приложение ищет в журнале входов следы известной атаки и предупреждает, если включена стандартная учётная запись admin или запланированные снимки не создаются."]
+            "en": ["Four widgets", "NAS status, the whole NAS, storage and containers. Your NAS is drawn with its drive bays and how full they are."],
+            "ro": ["Patru widgeturi", "Starea NAS-ului, tot NAS-ul, stocarea și containerele. NAS-ul tău e desenat cu sertarele lui de discuri și se vede cât de pline sunt."],
+            "ru": ["Четыре виджета", "Состояние NAS, весь NAS, хранилище и контейнеры. NAS нарисован с отсеками для дисков, и видно, насколько они заполнены."]
           },
           {
-            "en": ["One card for your NAS", "Status and security now share a card on Home. Almost any card can take half the width."],
-            "ro": ["Un singur card pentru NAS", "Starea și securitatea stau acum împreună pe pagina principală. Aproape orice card poate ocupa jumătate din lățime."],
-            "ru": ["Одна карточка для NAS", "Состояние и безопасность теперь на одной карточке главной. Почти любую карточку можно сделать в половину ширины."]
+            "en": ["Why a container won't start", "You see the reason right on the screen when DSM passes it on, without searching the logs."],
+            "ro": ["De ce nu pornește un container", "Vezi motivul direct pe ecran, când DSM îl trimite, fără să cauți în jurnale."],
+            "ru": ["Почему контейнер не запускается", "Причина сразу видна на экране, если DSM её передаёт. Искать в журналах не нужно."]
           },
           {
-            "en": ["Apps have their own page", "Docker, Hyper Backup, VPN Server and other Synology packages are in Control, then Apps. You see only the ones installed on your NAS."],
-            "ro": ["Aplicațiile au pagina lor", "Docker, Hyper Backup, VPN Server și alte pachete Synology sunt în Control, apoi Aplicații. Le vezi doar pe cele instalate pe NAS."],
-            "ru": ["У приложений своя страница", "Docker, Hyper Backup, VPN Server и другие пакеты Synology теперь в «Управление», затем «Приложения». Видны только установленные на NAS."]
+            "en": ["Container Manager from the app", "Install it from Package Center on your phone. For packages without a Synology signature you get a warning first."],
+            "ro": ["Container Manager din aplicație", "Îl instalezi din Centrul de pachete, de pe telefon. La pachetele fără semnătura Synology apare întâi un avertisment."],
+            "ru": ["Container Manager из приложения", "Его можно установить с телефона, в Центре пакетов. Для пакетов без подписи Synology сначала будет предупреждение."]
           },
           {
-            "en": ["Package updates on your phone", "Your phone tells you when a package has a new version. At most one check a day, no sound, and you can turn it off."],
-            "ro": ["Afli de pachetele noi", "Telefonul te anunță când un pachet are o versiune nouă. Verifică cel mult o dată pe zi, fără sunet, și se poate opri."],
-            "ru": ["Обновления пакетов на телефоне", "Телефон сообщает о новой версии пакета. Проверка не чаще раза в день, без звука, и её можно выключить."]
+            "en": ["A name for each NAS", "The lists are sorted by it, and it also shows in the widget and in the alerts. DSM doesn't change."],
+            "ro": ["Un nume pentru fiecare NAS", "Listele se așază după el și apare și în widget, și în alerte. În DSM nu se schimbă nimic."],
+            "ru": ["Имя для каждого NAS", "Списки сортируются по имени, оно видно и в виджете, и в уведомлениях. В DSM ничего не меняется."]
           }
         ]
       },
