@@ -6,8 +6,8 @@
       "glow": "#3f8cff",
       "category": "UtilitiesApplication",
       "os": "Android 8+",
-      "version": "1.1.2",
-      "date": "2026-12-30",
+      "version": "1.1.3",
+      "date": "2026-12-31",
       "screen": "phone",
       "kind": { "en": "Android app", "ro": "Aplicație Android", "ru": "Приложение для Android" },
       "what": {
@@ -51,34 +51,34 @@
         { "en": ["It asks first", "Every action that changes the NAS asks you before it runs. Network, ports, SSH and firewall ask twice."], "ro": ["Întreabă întâi", "Orice acțiune care schimbă ceva pe NAS îți cere acordul. Rețeaua, porturile, SSH și firewallul întreabă de două ori."], "ru": ["Сначала спрашивает", "Любое действие, которое меняет что-то на NAS, требует подтверждения. Сеть, порты, SSH и брандмауэр спрашивают дважды."] }
       ],
       "fresh": {
-        "version": "1.1.2",
+        "version": "1.1.3",
         "text": {
-          "en": "Your NAS on the home screen, and containers that tell you why they won't start.",
-          "ro": "NAS-ul tău pe ecranul telefonului și containere care spun de ce nu pornesc.",
-          "ru": "Ваш NAS на экране телефона и понятная причина, если контейнер не запускается."
+          "en": "Your photo in the app, and package pages that keep up with DSM.",
+          "ro": "Poza ta în aplicație și pagini care țin pasul cu DSM.",
+          "ru": "Ваше фото в приложении и страницы пакетов, которые не отстают от DSM."
         },
-        "art": "nas",
-        "tile": ["1.1.1", "1.1.2"],
+        "art": "shield",
+        "tile": ["1.1.2", "1.1.3"],
         "items": [
           {
-            "en": ["Four widgets", "NAS status, the whole NAS, storage and containers. Your NAS is drawn with its drive bays and how full they are."],
-            "ro": ["Patru widgeturi", "Starea NAS-ului, tot NAS-ul, stocarea și containerele. NAS-ul tău e desenat cu sertarele lui de discuri și se vede cât de pline sunt."],
-            "ru": ["Четыре виджета", "Состояние NAS, весь NAS, хранилище и контейнеры. NAS нарисован с отсеками для дисков, и видно, насколько они заполнены."]
+            "en": ["Your own profile photo", "Pick one from your gallery, the one from DSM, your letter or a drawing from the app."],
+            "ro": ["Poza ta de profil", "Alegi una din galerie, cea din DSM, litera ta sau un desen din aplicație."],
+            "ru": ["Своё фото профиля", "Снимок из галереи, фото из DSM, ваша буква или рисунок из приложения."]
           },
           {
-            "en": ["Why a container won't start", "You see the reason right on the screen when DSM passes it on, without searching the logs."],
-            "ro": ["De ce nu pornește un container", "Vezi motivul direct pe ecran, când DSM îl trimite, fără să cauți în jurnale."],
-            "ru": ["Почему контейнер не запускается", "Причина сразу видна на экране, если DSM её передаёт. Искать в журналах не нужно."]
+            "en": ["Pages keep up with DSM", "Start or stop a package in DSM, and its page appears or disappears in the app too, without signing in again."],
+            "ro": ["Pagini la zi cu DSM", "Pornești sau oprești un pachet din DSM, iar pagina lui apare ori dispare și în aplicație, fără să te reconectezi."],
+            "ru": ["Страницы в ногу с DSM", "Запустите или остановите пакет в DSM, и его страница появится или исчезнет и в приложении, без повторного входа."]
           },
           {
-            "en": ["Container Manager from the app", "Install it from Package Center on your phone. For packages without a Synology signature you get a warning first."],
-            "ro": ["Container Manager din aplicație", "Îl instalezi din Centrul de pachete, de pe telefon. La pachetele fără semnătura Synology apare întâi un avertisment."],
-            "ru": ["Container Manager из приложения", "Его можно установить с телефона, в Центре пакетов. Для пакетов без подписи Synology сначала будет предупреждение."]
+            "en": ["It asks you first", "The app asks before it opens your gallery or downloads the list of known flaws."],
+            "ro": ["Te întreabă întâi", "Aplicația îți cere acordul înainte să deschidă galeria sau să descarce lista de breșe cunoscute."],
+            "ru": ["Сначала спрашивает", "Приложение спрашивает, прежде чем открыть галерею или загрузить список известных уязвимостей."]
           },
           {
-            "en": ["A name for each NAS", "The lists are sorted by it, and it also shows in the widget and in the alerts. DSM doesn't change."],
-            "ro": ["Un nume pentru fiecare NAS", "Listele se așază după el și apare și în widget, și în alerte. În DSM nu se schimbă nimic."],
-            "ru": ["Имя для каждого NAS", "Списки сортируются по имени, оно видно и в виджете, и в уведомлениях. В DSM ничего не меняется."]
+            "en": ["Quiet while it's locked", "While the lock screen is shown, the app's pages ask the NAS for nothing. The widget keeps working."],
+            "ro": ["Liniște cât e blocată", "Cât se vede ecranul de blocare, paginile aplicației nu cer nimic de la NAS. Widgetul merge mai departe."],
+            "ru": ["Тишина под блокировкой", "Пока виден экран блокировки, страницы приложения ничего не запрашивают у NAS. Виджет работает дальше."]
           }
         ]
       },
@@ -1054,7 +1054,7 @@
             "ask": [
               [
                 "Where do the results go?",
-                "They stay on your phone. The app downloads lists of known flaws and bad addresses from this site, and you can turn that off."
+                "They stay on your phone. If you agree, the app downloads lists of known flaws and bad addresses from this site. You can turn that off at any time."
               ],
               [
                 "Do I need an administrator account?",
@@ -1137,7 +1137,7 @@
             "ask": [
               [
                 "Unde ajung rezultatele?",
-                "Rămân pe telefon. Aplicația descarcă de pe acest site liste cu breșe cunoscute și adrese rău famate, iar descărcarea se poate opri."
+                "Rămân pe telefon. Dacă ești de acord, aplicația descarcă de pe acest site liste cu breșe cunoscute și adrese rău famate. Descărcarea se poate opri oricând."
               ],
               [
                 "Am nevoie de un cont de administrator?",
@@ -1220,7 +1220,7 @@
             "ask": [
               [
                 "Куда попадают результаты?",
-                "Они остаются на телефоне. Приложение скачивает с этого сайта списки известных уязвимостей и подозрительных адресов, и это можно отключить."
+                "Они остаются на телефоне. Если вы согласитесь, приложение скачивает с этого сайта списки известных уязвимостей и подозрительных адресов. Это можно отключить в любой момент."
               ],
               [
                 "Нужна ли учётная запись администратора?",
